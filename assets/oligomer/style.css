@@ -1,0 +1,58 @@
+#group-site .tg-oligomer-model{--om-green:#3e6534;--om-line:#cbd5c8;font-size:1rem;line-height:1.65;color:#27312d;margin:2rem 0 3rem}
+#group-site .tg-oligomer-model *{box-sizing:border-box}
+#group-site .tg-oligomer-model [hidden]{display:none!important}
+#group-site .tg-oligomer-model p{margin:.4rem 0 1rem;max-width:85ch}
+#group-site .tg-oligomer-model .om-intro{display:flex;gap:1.5rem;align-items:baseline;margin:1rem 0}
+#group-site .tg-oligomer-model .om-tag{white-space:nowrap;font-size:.85rem;color:var(--om-green);font-weight:700}
+#group-site .tg-oligomer-model .om-panel{border:1px solid var(--om-line);border-radius:8px;margin:1rem 0;background:#fff;overflow:hidden}
+#group-site .tg-oligomer-model summary{padding:.85rem 1.2rem;cursor:pointer;font-weight:700;background:#f3f6f1;font-size:1.05rem;list-style:disclosure-closed}
+#group-site .tg-oligomer-model details[open]>summary{list-style:disclosure-open;border-bottom:1px solid var(--om-line)}
+#group-site .tg-oligomer-model .om-panel-body{padding:1.1rem 1.3rem}
+#group-site .tg-oligomer-model button{font:inherit;font-size:.95rem;font-weight:650;background:#fff;color:#355b2d;border:1px solid #9eaf98;border-radius:5px;padding:.5rem .85rem;cursor:pointer;min-height:44px;line-height:1.3;white-space:normal}
+#group-site .tg-oligomer-model button:hover{background:#eef4ea;border-color:#3e6534}
+#group-site .tg-oligomer-model button[aria-pressed=true],#group-site .tg-oligomer-model .om-primary{background:#3e6534;color:#fff;border-color:#3e6534}
+#group-site .tg-oligomer-model button:disabled{opacity:.55;cursor:default}
+#group-site .tg-oligomer-model :focus-visible{outline:3px solid #a43c68;outline-offset:3px}
+#group-site .tg-oligomer-model .om-examples,#group-site .tg-oligomer-model .om-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}
+#group-site .tg-oligomer-model .om-description{border-left:3px solid #a43c68;padding:.6rem 1rem;background:#f8f5f7;max-width:none}
+#group-site .tg-oligomer-model .om-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem 1.3rem;margin:1.3rem 0 .8rem}
+#group-site .tg-oligomer-model label{display:block;font-size:.95rem;font-weight:650}
+#group-site .tg-oligomer-model .om-wide{grid-column:span 2}
+#group-site .tg-oligomer-model input:not([type=range]),#group-site .tg-oligomer-model select{display:block;width:100%;min-width:0;font:inherit;font-weight:400;margin:.35rem 0 0;border:1px solid #8c9c87;border-radius:4px;background:#fff;color:#27312d;padding:.55rem .7rem;min-height:44px}
+#group-site .tg-oligomer-model small{display:block;font-size:.85rem;font-weight:400;line-height:1.5;color:#566252;margin-top:.4rem}
+#group-site .tg-oligomer-model .om-hint{font-size:.9rem;color:#53604f}
+#group-site .tg-oligomer-model #om-status{font-weight:650;color:#355b2d;min-height:1.7rem}
+#group-site .tg-oligomer-model #om-error{padding:.8rem 1rem;border:1px solid #a43c68;background:#fff1f5;color:#822d50;border-radius:4px}
+#group-site .tg-oligomer-model .om-result-heading{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.7rem}
+#group-site .tg-oligomer-model h2{font-size:1.6rem;margin:0;line-height:1.3}
+#group-site .tg-oligomer-model .om-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--om-line);border:1px solid var(--om-line);border-radius:6px;overflow:hidden;margin:1.2rem 0}
+#group-site .tg-oligomer-model .om-metrics>div{background:#f5f8f3;padding:.9rem 1.1rem}
+#group-site .tg-oligomer-model .om-metrics span{display:block;font-size:.85rem;color:#53604f}
+#group-site .tg-oligomer-model .om-metrics strong{display:block;font-size:1.65rem;font-variant-numeric:tabular-nums;color:#2d4c26}
+#group-site .tg-oligomer-model .om-chart{width:100%;min-width:0}
+#group-site .tg-oligomer-model svg{display:block;width:100%;height:auto;overflow:visible}
+#group-site .tg-oligomer-model svg text{font:14px system-ui,sans-serif;fill:#4a5546}
+#group-site .tg-oligomer-model .om-grid{stroke:#dfe5dc;stroke-width:1}
+#group-site .tg-oligomer-model .om-coordinate{display:grid;grid-template-columns:1fr auto;gap:.4rem 1rem;align-items:center;margin:.8rem 0}
+#group-site .tg-oligomer-model input[type=range]{grid-column:1/-1;display:block;width:100%;min-height:36px;accent-color:#3e6534;margin:.5rem 0}
+#group-site .tg-oligomer-model .om-coordinate button{justify-self:start;grid-column:1/-1}
+#group-site .tg-oligomer-model output{font-variant-numeric:tabular-nums;font-weight:700;color:#3e6534}
+#group-site .tg-oligomer-model .om-legend{display:flex;flex-wrap:wrap;gap:1.5rem;font-size:.9rem}
+#group-site .tg-oligomer-model .om-ground{color:#3e6534}
+#group-site .tg-oligomer-model .om-excited{color:#a43c68}
+#group-site .tg-oligomer-model .om-table-wrap{overflow-x:auto}
+#group-site .tg-oligomer-model table{width:100%;border-collapse:collapse;font-size:.9rem;white-space:nowrap;margin:0}
+#group-site .tg-oligomer-model th,#group-site .tg-oligomer-model td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid #dfe5dc;font-variant-numeric:tabular-nums;background:#fff}
+#group-site .tg-oligomer-model caption{text-align:left;color:#53604f;margin-bottom:.6rem;white-space:normal}
+#group-site .tg-oligomer-model .om-charge-row{display:grid;grid-template-columns:70px 1fr;gap:1rem;align-items:end;padding:.65rem 0;border-bottom:1px solid #dfe5dc}
+#group-site .tg-oligomer-model .om-charge-row strong{font-size:.9rem;align-self:center}
+#group-site .tg-oligomer-model .om-mini-bars{height:90px;display:grid;align-items:end;gap:3px;background:repeating-linear-gradient(to top,#edf1ea 0,#edf1ea 1px,transparent 1px,transparent 22.5px)}
+#group-site .tg-oligomer-model .om-mini-bars span{width:100%;background:#4d7542;min-height:1px}
+#group-site .tg-oligomer-model .om-equation{overflow-x:auto;padding:.3rem 0}
+@media(max-width:900px){#group-site .tg-oligomer-model .om-fields{grid-template-columns:repeat(2,minmax(0,1fr))}#group-site .tg-oligomer-model .om-intro{display:block}}
+@media(max-width:550px){#group-site .tg-oligomer-model .om-panel-body{padding:1rem .7rem}#group-site .tg-oligomer-model .om-fields{grid-template-columns:1fr}#group-site .tg-oligomer-model .om-wide{grid-column:auto}#group-site .tg-oligomer-model .om-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#group-site .tg-oligomer-model .om-result-heading{align-items:start;flex-direction:column}#group-site .tg-oligomer-model .om-metrics strong{font-size:1.4rem}#group-site .tg-oligomer-model .om-tag{white-space:normal}#group-site .tg-oligomer-model .om-coordinate label{font-size:.88rem}#group-site .tg-oligomer-model summary{padding:.85rem .8rem}}
+
+#group-site .tg-oligomer-model summary{list-style:none;display:flex;gap:.65rem;align-items:center}
+#group-site .tg-oligomer-model summary::-webkit-details-marker{display:none}
+#group-site .tg-oligomer-model summary::before{content:"▸";color:#3e6534;display:inline-block;width:1rem;flex-shrink:0}
+#group-site .tg-oligomer-model details[open]>summary::before{content:"▾"}
