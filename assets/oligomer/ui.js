@@ -11,7 +11,7 @@
   longrange:{label:'Beyond nearest neighbors',n:8,couplings:[-1,-.3],ends:[0,0],text:'The second coupling links units two positions apart. Compare with the uncapped chain to see how longer-range electronic interaction changes the distribution and energy curves.'}
  };
  const fmt=(v,n=4)=>Number(v).toFixed(n).replace(/^-0\.0+$/,Number(0).toFixed(n));
- root.innerHTML=`<div class="om-intro"><span class="om-tag">Browser calculation · no upload</span><p>Build your own chain, or start with an example. All energies and couplings are expressed relative to the reorganization-energy scale λ.</p></div>
+ root.innerHTML=`<div class="om-intro"><p>Build your own chain, or start with an example. All energies and couplings are expressed relative to the reorganization-energy scale λ.</p></div>
  <details class="om-panel om-setup" open><summary>Model and examples</summary><div class="om-panel-body">
  <div class="om-examples" role="group" aria-label="Model examples">${Object.entries(presets).map(([k,p])=>`<button type="button" data-preset="${k}" aria-pressed="${k==='balanced'}">${p.label}</button>`).join('')}</div>
  <p id="om-description" class="om-description">${presets.balanced.text}</p>

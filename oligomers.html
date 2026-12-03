@@ -30,9 +30,9 @@
 <script src="assets/katex/katex.min.js" defer></script>
 <script src="assets/katex/contrib/auto-render.min.js" defer></script>
 <script src="assets/math-render.js" defer></script>
-<link rel="stylesheet" href="assets/oligomer/style.css">
+<link rel="stylesheet" href="assets/oligomer/style.css?v=20261203-2">
 <script src="assets/oligomer/core.js" defer></script>
-<script src="assets/oligomer/ui.js" defer></script>
+<script src="assets/oligomer/ui.js?v=20261203-2" defer></script>
 <link rel="canonical" href="https://talipovlab.github.io/oligomers.html">
 <meta name="description" content="Computational chemistry, research, publications, and interactive teaching tools from the Talipov Lab at New Mexico State University.">
 <meta name="robots" content="index,follow">
@@ -58,13 +58,162 @@ Charge localization and delocalization
 <p>
 Explore how chain length, electronic coupling, and end groups shape the charge distribution in a conjugated oligomer.
 </p>
-</div></div>
+</div></div><div class="actions plugin_wrap">
 <p>
-Calculate one oligomer or compare a series of chain lengths. The quadratic multistate model runs entirely in your browser, with no account or calculation server.
+<span class="button "><a href="#oligomer-model" title="world:oligomers ↵" class="wikilink1">Use the calculator</a></span>
+<a href="#how_the_calculation_works" title="world:oligomers ↵" class="wikilink1">How it works</a> · <a href="#development_and_applications" title="world:oligomers ↵" class="wikilink1">Development and applications</a>
 </p>
-<div class="tg-block plugin_wrap" id="oligomer-model">
+</div><div class="tg-block plugin_wrap" id="oligomer-overview">
+<h2 class="sectionedit12" id="what_is_the_multistate_model">What is the multistate model?</h2>
+
+<p>
+Adding an electron to a conjugated molecule, or removing one to create a hole, does not necessarily spread the extra charge over the whole chain. The <strong>multistate parabolic model (MPM)</strong> explains its distribution through two competing effects: electronic coupling mixes charge-localized states, while relaxation of the molecular framework and its environment can favor localization.
+</p>
+
+<p>
+The MPM extends the two-state Marcus picture of electron transfer to many linked units. Each state places the excess charge on a different monomer and has a parabolic energy curve along a collective relaxation coordinate. Couplings connect these states; shifts in the terminal state energies represent end-group effects. The model was <a href="https://doi.org/10.1021/jp5082752" class="urlextern" title="https://doi.org/10.1021/jp5082752">developed for poly-p-phenylene cation radicals</a> and later <a href="https://doi.org/10.1021/acs.jpcc.4c02528" class="urlextern" title="https://doi.org/10.1021/acs.jpcc.4c02528">applied to negatively charged oligomers</a>.
+</p>
+
+<p>
+Here you can vary the chain length, couplings, and end shifts, then inspect the resulting charge populations and energy curves. Start with an example or enter your own parameters.
+</p>
+</div><div class="tg-block plugin_wrap" id="oligomer-model">
 <p>
 Enable JavaScript to use the multistate oligomer calculator. Model equations and source: <a href="https://github.com/TalipovLab/charge-distribution-oligomers" class="urlextern" title="https://github.com/TalipovLab/charge-distribution-oligomers">original model repository</a>.
+</p>
+</div><div class="tg-block plugin_wrap" id="oligomer-explanation">
+<h2 class="sectionedit17" id="how_the_calculation_works">How the calculation works</h2>
+<ol>
+<li class="level1"><div class="li"> <strong>Construct the Hamiltonian.</strong> The diagonal entries contain each localized state&#039;s parabolic relaxation energy and any end-group shift. The off-diagonal entries are the couplings between units at each separation along the chain.</div>
+</li>
+<li class="level1"><div class="li"> <strong>Mix the localized states.</strong> Diagonalizing the Hamiltonian at each coordinate gives the ground- and excited-state energies. Squared ground-state coefficients give the fraction of the excess charge on each unit; the fractions sum to one.</div>
+</li>
+<li class="level1"><div class="li"> <strong>Locate the favored distribution.</strong> The calculator scans the relaxation coordinate and refines the lowest-energy wells. The charge plot shows the distribution at the lowest minimum found. Moving the slider shows how that distribution changes away from the minimum.</div>
+</li>
+</ol>
+
+<p>
+The coordinate is a simplified description of structural relaxation, not time or a literal distance traveled by an electron. All entered energies are scaled by the reorganization parameter λ. The effective number of occupied units summarizes how broadly the charge is distributed: one means complete localization, while N corresponds to equal populations over an N-unit chain.
+</p>
+
+<p>
+This calculator uses the <strong>quadratic, open-chain MPM</strong>. Its examples illustrate parameter effects rather than reproduce a fit to a particular compound. The papers below also discuss cyclic systems and modified reorganization functions. Detailed equations and numerical conventions are available in the calculator&#039;s expandable panel.
+</p>
+</div><div class="tg-block plugin_wrap" id="oligomer-reading">
+<h2 class="sectionedit20" id="development_and_applications">Development and applications</h2>
+
+<p>
+These papers develop the model and connect it with experimental and electronic-structure studies. Each entry explains what that study adds.
+</p>
+
+<h3 class="sectionedit21" id="development_of_the_parabolic_model">2014 · Development of the parabolic model</h3>
+
+<p>
+<a href="https://doi.org/10.1021/jp5082752" class="urlextern" title="https://doi.org/10.1021/jp5082752">Key Role of End-Capping Groups in Optoelectronic Properties of Poly-p-phenylene Cation Radicals</a>
+</p>
+
+<p>
+Marat R. Talipov; Anitha Boddeda; Qadir K. Timerghazin; Rajendra Rathore. <em>The Journal of Physical Chemistry C</em> <strong>2014</strong>, 118, 21400–21408.
+</p>
+
+<p>
+Introduces and validates the MPM to explain how end-capping groups reshape hole distributions and the redox and optical properties of poly-p-phenylene cation radicals.
+</p>
+
+<p>
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4170815/" class="urlextern" title="https://pmc.ncbi.nlm.nih.gov/articles/PMC4170815/">Read the open full text</a>
+</p>
+
+<h3 class="sectionedit22" id="cyclic_and_linear_molecular_wires">2015 · Cyclic and linear molecular wires</h3>
+
+<p>
+<a href="https://doi.org/10.1021/jacs.5b09596" class="urlextern" title="https://doi.org/10.1021/jacs.5b09596">A Circle Has No End: Role of Cyclic Topology and Accompanying Structural Reorganization on the Hole Distribution in Cyclic and Linear Poly-p-phenylene Molecular Wires</a>
+</p>
+
+<p>
+Marat R. Talipov; Ramesh Jasti; Rajendra Rathore. <em>Journal of the American Chemical Society</em> <strong>2015</strong>, 137, 14999–15006.
+</p>
+
+<p>
+Applies the MPM to compare charge localization and structural reorganization in cyclic and linear poly-p-phenylenes. Cyclic topology is part of the published study, not this open-chain calculator.
+</p>
+
+<p>
+<a href="https://epublications.marquette.edu/chem_fac/456/" class="urlextern" title="https://epublications.marquette.edu/chem_fac/456/">Read the open full text</a>
+</p>
+
+<h3 class="sectionedit23" id="beyond_parabolic_reorganization">2016 · Beyond parabolic reorganization</h3>
+
+<p>
+<a href="https://doi.org/10.1021/acs.jpcc.6b00514" class="urlextern" title="https://doi.org/10.1021/acs.jpcc.6b00514">Inclusion of Asymptotic Dependence of Reorganization Energy in the Modified Marcus-Based Multistate Model Accurately Predicts Hole Distribution in Poly-p-phenylene Wires</a>
+</p>
+
+<p>
+Marat R. Talipov; Maxim V. Ivanov; Rajendra Rathore. <em>The Journal of Physical Chemistry C</em> <strong>2016</strong>, 120, 6402–6408.
+</p>
+
+<p>
+Develops a modified multistate model with a composite quadratic/reciprocal potential to improve ground- and excited-state hole distributions. That extension is not implemented in this calculator.
+</p>
+
+<h3 class="sectionedit24" id="donor_bridge_donor_systems">2016 · Donor–bridge–donor systems</h3>
+
+<p>
+<a href="https://doi.org/10.1021/jacs.6b09209" class="urlextern" title="https://doi.org/10.1021/jacs.6b09209">Energy Gap between the Poly-p-phenylene Bridge and Donor Groups Controls the Hole Delocalization in Donor–Bridge–Donor Wires</a>
+</p>
+
+<p>
+Denan Wang; Marat R. Talipov; Maxim V. Ivanov; Rajendra Rathore. <em>Journal of the American Chemical Society</em> <strong>2016</strong>, 138, 16337–16344.
+</p>
+
+<p>
+Examines how the energy offset between terminal donors and a poly-p-phenylene bridge controls where the hole resides.
+</p>
+
+<h3 class="sectionedit25" id="connecting_hueckel_and_marcus_hush_pictures">2017 · Connecting Hückel and Marcus–Hush pictures</h3>
+
+<p>
+<a href="https://doi.org/10.1021/acs.jpcc.6b12111" class="urlextern" title="https://doi.org/10.1021/acs.jpcc.6b12111">Hückel Theory + Reorganization Energy = Marcus–Hush Theory: Breakdown of the 1/n Trend in π-Conjugated Poly-p-phenylene Cation Radicals Is Explained</a>
+</p>
+
+<p>
+Maxim V. Ivanov; Marat R. Talipov; Anitha Boddeda; Sameh H. Abdelwahed; Rajendra Rathore. <em>The Journal of Physical Chemistry C</em> <strong>2017</strong>, 121, 1552–1561.
+</p>
+
+<p>
+Relates electronic coupling and reorganization to the limited extent of hole delocalization and the breakdown of simple inverse-chain-length trends.
+</p>
+
+<h3 class="sectionedit26" id="length-invariant_molecular_wires">2017 · Length-invariant molecular wires</h3>
+
+<p>
+<a href="https://doi.org/10.1021/jacs.7b01226" class="urlextern" title="https://doi.org/10.1021/jacs.7b01226">Poly-p-hydroquinone Ethers: Isoenergetic Molecular Wires with Length-Invariant Oxidation Potentials and Cation Radical Excitation Energies</a>
+</p>
+
+<p>
+Maxim V. Ivanov; Vincent J. Chebny; Marat R. Talipov; Rajendra Rathore. <em>Journal of the American Chemical Society</em> <strong>2017</strong>, 139, 4334–4337.
+</p>
+
+<p>
+Applies the multistate framework to poly-p-hydroquinone ethers with nearly length-independent oxidation potentials and cation-radical excitation energies.
+</p>
+
+<h3 class="sectionedit27" id="negative_charges_in_conjugated_oligomers">2024 · Negative charges in conjugated oligomers</h3>
+
+<p>
+<a href="https://doi.org/10.1021/acs.jpcc.4c02528" class="urlextern" title="https://doi.org/10.1021/acs.jpcc.4c02528">Multistate Parabolic Model: A Unified Framework for Understanding Charge Distribution in π-Conjugated Oligomers</a>
+</p>
+
+<p>
+Marat R. Talipov; Samuel Brown; Juchao Yan. <em>The Journal of Physical Chemistry C</em> <strong>2024</strong>, 128, 13979–13990.
+</p>
+
+<p>
+Tests the MPM against DFT charge distributions for nine p-phenylene-based oligomer series, including uncapped chains and chains with one or two carbonyl-capped ends.
+</p>
+
+<p>
+<a href="https://github.com/TalipovLab/charge-distribution-oligomers" class="urlextern" title="https://github.com/TalipovLab/charge-distribution-oligomers">Original Python model and notebooks</a>
 </p>
 </div>
 <p>

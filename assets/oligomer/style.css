@@ -56,3 +56,12 @@
 #group-site .tg-oligomer-model summary::-webkit-details-marker{display:none}
 #group-site .tg-oligomer-model summary::before{content:"▸";color:#3e6534;display:inline-block;width:1rem;flex-shrink:0}
 #group-site .tg-oligomer-model details[open]>summary::before{content:"▾"}
+
+#group-site #oligomer-overview,#group-site #oligomer-explanation,#group-site #oligomer-reading{max-width:85ch;margin:2rem 0}
+#group-site #oligomer-overview h2,#group-site #oligomer-explanation h2,#group-site #oligomer-reading h2{font-size:1.7rem;margin:1.5rem 0 .8rem}
+#group-site #oligomer-reading h3{font-size:1.12rem;line-height:1.4;color:#3e6534;margin:1.8rem 0 .6rem;padding-top:1rem;border-top:1px solid #d7dfd3}
+#group-site #oligomer-reading p{margin:.4rem 0 .7rem}
+#group-site #oligomer-explanation li{margin:.65rem 0}
+#group-site #oligomer-model,#group-site #how_the_calculation_works,#group-site #development_and_applications{scroll-margin-top:1.5rem}
+
+#group-site #oligomer-reading a,#group-site #oligomer-overview a{color:#355f2c;text-decoration:underline;text-underline-offset:.18em}
