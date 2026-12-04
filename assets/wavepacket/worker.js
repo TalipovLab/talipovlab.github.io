@@ -1,4 +1,4 @@
-importScripts('core.js?v=20261204-1');
+importScripts('core.js?v=20261204-2');
 let sim=null;
 self.onmessage=({data})=>{try{
  if(data.type==='init')sim=new Wavepacket.Simulation(data.config);

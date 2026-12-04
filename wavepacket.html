@@ -54,9 +54,25 @@
 
 
 
-<link rel="stylesheet" href="assets/wavepacket/style.css?v=20261204-1">
-<script src="assets/wavepacket/core.js?v=20261204-1" defer></script>
-<script src="assets/wavepacket/ui.js?v=20261204-1" defer></script>
+<link rel="stylesheet" href="assets/wavepacket/style.css?v=20261204-2">
+<script src="assets/wavepacket/core.js?v=20261204-2" defer></script>
+<script src="assets/wavepacket/ui.js?v=20261204-2" defer></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <link rel="canonical" href="https://talipovlab.github.io/wavepacket.html">
 <meta name="description" content="Animate a quantum wavepacket in your own one-dimensional potential. Explore spreading, tunneling, harmonic motion, interference, and custom initial wavefunctions.">
 <meta name="robots" content="index,follow">
@@ -135,15 +151,47 @@ Here \(x_0\) is the initial center, \(\sigma_0\) is the standard deviation of th
 To connect the reduced units to a physical particle of mass \(m_{\mathrm{phys}}\), choose a reference mass \(m_{\mathrm{ref}}\) and length \(L_0\). Then \(m=m_{\mathrm{phys}}/m_{\mathrm{ref}}\), the energy unit is \(E_0=\hbar^2/(m_{\mathrm{ref}}L_0^2)\), and the time unit is \(t_0=\hbar/E_0\). Values on the page are not automatically electronvolts, nanometers, or femtoseconds.
 </p>
 
-<h2 class="sectionedit13" id="define_your_own_model">Define your own model</h2>
+<h2 class="sectionedit13" id="why_does_a_free_packet_spread">Why does a free packet spread?</h2>
+
+<p>
+A localized wavepacket is a superposition of momentum components, not a state with one exact momentum. For a free particle, \(E=p^2/(2m)\), so the different components have different group velocities \(v=p/m\). Their relative phases evolve and the density broadens even though there is no force: \(V(x)=0\). A narrower unchirped Gaussian has a larger momentum spread, \(\sigma_p=\hbar/(2\sigma_0)\), and spreads faster.
+</p>
+
+<p>
+Before boundary effects, the unchirped Gaussian has
+</p>
+
+<p>
+$$\langle x\rangle=x_0+\frac{p_0}{m}t,\qquad \sigma_x(t)=\sigma_0\sqrt{1+\left(\frac{\hbar t}{2m\sigma_0^2}\right)^2}.$$
+</p>
+
+<p>
+Spreading does not require the center to move: a packet with \(p_0=0\) still broadens. These formulas describe an initially unchirped Gaussian on the infinite line; a quadratic phase can instead give initial narrowing.
+</p>
+
+<h2 class="sectionedit14" id="why_did_it_reflect_at_the_edge">Why did it reflect at the edge?</h2>
+
+<p>
+The original version imposed \(\psi=0\) at both ends of the calculation box. That is a <strong>hard-wall boundary</strong>, equivalent to confining the particle between infinite barriers even when the plotted interior potential is zero. The right edge was therefore a reflector; the potential curve did not show that wall. Hard walls are now marked at both plot edges when selected.
+</p>
+
+<p>
+<strong>Free spreading</strong>, <strong>Barrier tunneling</strong>, and <strong>Counterpropagating packets</strong> now start with <strong>absorbing edges</strong>. Gray edge zones smoothly remove outgoing amplitude to approximate a larger open space. This numerical absorber is not a physical force or a model of measurement. It reduces return waves, but residual reflection depends on wavelength, layer width, and absorber strength. Enlarge the box or adjust the layer and check the central motion if boundary accuracy matters.
+</p>
+
+<p>
+The display reports <strong>probability remaining</strong> and <strong>absorbed probability</strong> separately. Their sum stays one to numerical precision; the remaining state is not renormalized. Position, width, and energy describe the part still in the box. The harmonic, squeezed, double-well, and box-state examples retain hard walls. Older setup files without a boundary choice also retain hard walls.
+</p>
+
+<h2 class="sectionedit15" id="define_your_own_model">Define your own model</h2>
 <ol>
 <li class="level1"><div class="li"> Enter <strong>V(x)</strong>. For example, <code>0.5*x^2</code> gives a harmonic potential; <code>if(abs(x)&lt;0.5,3,0)</code> gives a barrier of height 3 and width 1.</div>
 </li>
 <li class="level1"><div class="li"> Choose a <strong>Gaussian packet</strong> or <strong>Custom Re ψ and Im ψ</strong>. For example, real part <code>exp(-x^2/4)</code> and imaginary part <code>0</code> creates a Gaussian at rest.</div>
 </li>
-<li class="level1"><div class="li"> Choose the box, mass, time step, and end time, then select <strong>Apply &amp; reset</strong>. Both endpoints enforce ψ = 0: they are reflecting hard walls, not periodic or absorbing boundaries.</div>
+<li class="level1"><div class="li"> Choose the box, mass, time step, and end time, then select <strong>Apply &amp; reset</strong>. Choose <strong>Absorbing edges</strong> for outgoing waves or <strong>Reflecting hard walls</strong> for a finite closed box. The current boundary appears above the plots.</div>
 </li>
-<li class="level1"><div class="li"> Press <strong>Play</strong>, <strong>Pause</strong>, or <strong>Step Δt</strong>. Fold the controls or select <strong>Focus on plots</strong> to see both charts together. <strong>Playback speed</strong> changes steps per displayed frame without changing the integration time step.</div>
+<li class="level1"><div class="li"> Press <strong>Play</strong>, <strong>Pause</strong>, or <strong>Step Δt</strong>. The plots appear side by side on wide screens. Open <strong>Edit potential &amp; wavepacket</strong> when you want to change the model. <strong>Playback speed</strong> changes steps per displayed frame without changing the integration time step.</div>
 </li>
 <li class="level1"><div class="li"> Use <strong>Save setup</strong> to keep the initial model and <strong>Download snapshot CSV</strong> for the current wavefunction, potential, and density. A saved setup starts again at t = 0; it is not a checkpoint of the animated state.</div>
 </li>
@@ -153,82 +201,82 @@ To connect the reduced units to a physical particle of mass \(m_{\mathrm{phys}}\
 Expressions accept x, pi, e, arithmetic, parentheses, comparisons, and the functions sin, cos, tan, tanh, exp, log, sqrt, abs, min, max, step, and if. Write multiplication explicitly: <code>2*x</code>, not <code>2x</code>. A potential or wavefunction must be finite on the grid. The custom expression parser does not execute JavaScript.
 </p>
 
-<h2 class="sectionedit14" id="worked_examples">Worked examples</h2>
+<h2 class="sectionedit16" id="worked_examples">Worked examples</h2>
 
-<h3 class="sectionedit15" id="free_spreading">Free spreading</h3>
+<h3 class="sectionedit17" id="free_spreading">Free spreading</h3>
 
 <p>
-A Gaussian packet moves to the right while spreading. Before it reaches a wall, its center follows x₀ + p₀t/m, while its position variance grows as σ₀² + t²/(4m²σ₀²). A narrow packet has a broader momentum distribution and spreads faster.
+A localized packet contains a range of momenta. For a free particle, these components travel with different velocities, so the packet spreads even though V(x) = 0. Its center moves as x₀ + p₀t/m and its variance grows as σ₀² + t²/(4m²σ₀²). This example uses absorbing edges: outgoing amplitude fades in the shaded edge zones instead of returning from a hard wall.
 </p>
 
 <p>
-<a href="wavepacket.html?example=free" class="wikilink1" title="world:wavepacket" rel="nofollow" data-wiki-id="world:wavepacket">Open Free spreading</a>
+<a href="wavepacket.html?example=free" class="wikilink1" title="world:wavepacket" data-wiki-id="world:wavepacket">Open Free spreading</a>
 </p>
 
-<h3 class="sectionedit16" id="harmonic_motion">Harmonic motion</h3>
+<h3 class="sectionedit18" id="harmonic_motion">Harmonic motion</h3>
 
 <p>
 A displaced Gaussian with the harmonic-oscillator ground-state width oscillates without changing shape in the continuum model. Here V = x²/2 and m = 1, so its center completes a cycle in 2π time units. The real and imaginary components evolve even when the density keeps its shape.
 </p>
 
 <p>
-<a href="wavepacket.html?example=coherent" class="wikilink1" title="world:wavepacket" rel="nofollow" data-wiki-id="world:wavepacket">Open Harmonic motion</a>
+<a href="wavepacket.html?example=coherent" class="wikilink1" title="world:wavepacket" data-wiki-id="world:wavepacket">Open Harmonic motion</a>
 </p>
 
-<h3 class="sectionedit17" id="squeezed_packet">Squeezed packet</h3>
+<h3 class="sectionedit19" id="squeezed_packet">Squeezed packet</h3>
 
 <p>
 This Gaussian starts narrower than the harmonic ground state. Its density alternately broadens and narrows while its center oscillates. The width repeats twice per center-of-mass cycle. Compare it with the harmonic-motion example at the same potential.
 </p>
 
 <p>
-<a href="wavepacket.html?example=squeezed" class="wikilink1" title="world:wavepacket" rel="nofollow" data-wiki-id="world:wavepacket">Open Squeezed packet</a>
+<a href="wavepacket.html?example=squeezed" class="wikilink1" title="world:wavepacket" data-wiki-id="world:wavepacket">Open Squeezed packet</a>
 </p>
 
-<h3 class="sectionedit18" id="barrier_tunneling">Barrier tunneling</h3>
+<h3 class="sectionedit20" id="barrier_tunneling">Barrier tunneling</h3>
 
 <p>
-A packet approaches a rectangular barrier from the left and splits into reflected and transmitted parts. Its mean energy is below the barrier height, but the packet contains a range of momenta. The probabilities on either side become scattering estimates only after the packets separate and before wall reflections return.
+A packet approaches a rectangular barrier from the left and splits into reflected and transmitted parts. Its mean energy is below the barrier height, but the packet contains a range of momenta. The probabilities on either side become scattering estimates only after the packets separate and before appreciable absorption at the edges. The shaded edge zones remove outgoing amplitude; the absorbed fraction is reported separately.
 </p>
 
 <p>
-<a href="wavepacket.html?example=barrier" class="wikilink1" title="world:wavepacket" rel="nofollow" data-wiki-id="world:wavepacket">Open Barrier tunneling</a>
+<a href="wavepacket.html?example=barrier" class="wikilink1" title="world:wavepacket" data-wiki-id="world:wavepacket">Open Barrier tunneling</a>
 </p>
 
-<h3 class="sectionedit19" id="double_well">Double well</h3>
+<h3 class="sectionedit21" id="double_well">Double well</h3>
 
 <p>
 A Gaussian begins near the left minimum of a symmetric double-well potential. The initial state mixes several energy eigenstates, so population transfer between the wells includes beating and changes in shape. This is not an exact two-state tunneling model.
 </p>
 
 <p>
-<a href="wavepacket.html?example=doublewell" class="wikilink1" title="world:wavepacket" rel="nofollow" data-wiki-id="world:wavepacket">Open Double well</a>
+<a href="wavepacket.html?example=doublewell" class="wikilink1" title="world:wavepacket" data-wiki-id="world:wavepacket">Open Double well</a>
 </p>
 
-<h3 class="sectionedit20" id="box-state_interference">Box-state interference</h3>
+<h3 class="sectionedit22" id="box-state_interference">Box-state interference</h3>
 
 <p>
 The starting wavefunction combines the first two stationary states of a box. Each component has a fixed density, but their relative phase changes, making the combined probability density oscillate. Try keeping just the first sine term: its density remains stationary even as the complex wavefunction rotates.
 </p>
 
 <p>
-<a href="wavepacket.html?example=box" class="wikilink1" title="world:wavepacket" rel="nofollow" data-wiki-id="world:wavepacket">Open Box-state interference</a>
+<a href="wavepacket.html?example=box" class="wikilink1" title="world:wavepacket" data-wiki-id="world:wavepacket">Open Box-state interference</a>
 </p>
 
-<h3 class="sectionedit21" id="counterpropagating_packets">Counterpropagating packets</h3>
+<h3 class="sectionedit23" id="counterpropagating_packets">Counterpropagating packets</h3>
 
 <p>
-Two parts of one coherent wavefunction move toward each other, overlap to produce fringes, and pass through. This is single-particle superposition, not a collision between two interacting particles. Changing the relative phase shifts the interference fringes.
+Two parts of one coherent wavefunction move toward each other, overlap to produce fringes, and pass through. This is single-particle superposition, not a collision between two interacting particles. Changing the relative phase shifts the interference fringes. Absorbing edges remove outgoing amplitude after it leaves the central region.
 </p>
 
 <p>
-<a href="wavepacket.html?example=interference" class="wikilink1" title="world:wavepacket" rel="nofollow" data-wiki-id="world:wavepacket">Open Counterpropagating packets</a>
+<a href="wavepacket.html?example=interference" class="wikilink1" title="world:wavepacket" data-wiki-id="world:wavepacket">Open Counterpropagating packets</a>
 </p>
 
-<h2 class="sectionedit22" id="numerical_method_and_limits">Numerical method and limits</h2>
+<h2 class="sectionedit24" id="numerical_method_and_limits">Numerical method and limits</h2>
 
 <p>
-A three-point finite-difference Hamiltonian represents the kinetic energy. With a real, time-independent potential, Crank–Nicolson advances the state through
+A three-point finite-difference Hamiltonian represents the kinetic energy. Crank–Nicolson advances the state through
 </p>
 
 <p>
@@ -236,7 +284,11 @@ $$\left(I+\frac{i\Delta t}{2}H\right)\psi^{n+1}=\left(I-\frac{i\Delta t}{2}H\rig
 </p>
 
 <p>
-The tridiagonal system is solved in a browser worker. All code is hosted on this website; calculations do not use an external service. The initial state is normalized once. Subsequent steps preserve the finite-grid probability and mean energy up to floating-point error, without repeatedly renormalizing the wavefunction.
+With hard walls, \(H\) is the real physical Hamiltonian and finite-grid probability and mean energy are conserved up to floating-point error. With absorbing edges, \(H=H_0-iW(x)\), where \(H_0\) contains the real potential you entered and \(W\ge0\) is an artificial edge absorber. Each layer uses \(W=\eta(d/L_{\mathrm{abs}})^4\), increasing smoothly from zero at the layer entrance to \(\eta\) at the outer wall. The defaults are a layer width of 20% of the box length at each end and strength 4 in reduced units. These are adjustable numerical parameters, not universal physical constants.
+</p>
+
+<p>
+The tridiagonal system is solved in a browser worker. All code is hosted on this website; calculations do not use an external service. The initial state is normalized once. There is no per-frame renormalization. Absorbed probability is accumulated from the discrete loss at each step, so remaining plus absorbed probability provides an independent balance check. The mean physical energy of the remaining packet need not stay constant during absorption.
 </p>
 
 <p>
@@ -244,18 +296,22 @@ The tridiagonal system is solved in a browser worker. All code is hosted on this
 </p>
 
 <p>
-The box supports 129–2049 grid points. Endpoints are forced to zero; a wavepacket that is nonzero there is truncated. Enlarge the box if you want to observe scattering before reflections return. The outer-edge diagnostic reports probability within the outer 5% at each end.
+The box supports 129–2049 grid points. Endpoints are zero in both modes; absorbing layers damp outgoing waves before they reach those endpoints. A starting wavefunction that is nonzero at an endpoint is truncated. Keep its initial support outside the absorbing layers. The outer-edge diagnostic reports probability within the outer 5% at each end; absorbing-layer probability is reported separately.
 </p>
 
 <p>
-The left, middle, and right probabilities refer to the chosen spatial window. For scattering, interpret them as reflected and transmitted fractions only after the outgoing packets have separated, with negligible probability left near the barrier and before wall reflections return. A finite wavepacket contains a distribution of energies, so its transmission is not generally the plane-wave transmission evaluated at its mean energy.
+The left, middle, and right probabilities refer to the chosen spatial window. For scattering, interpret them as reflected and transmitted fractions only after the outgoing packets have separated, with negligible probability left near the barrier, before substantial absorption or returning wall reflections. Spatial probabilities exclude amplitude already absorbed. A finite wavepacket contains a distribution of energies, so its transmission is not generally the plane-wave transmission evaluated at its mean energy.
 </p>
 
 <p>
-This edition solves a linear, single-particle equation with a static real potential. It does not include absorbing boundaries, particle interactions, decoherence, measurement collapse, or time-dependent driving. The free-particle example is locally free inside a finite box.
+This edition solves a linear, single-particle equation with a static real potential. It includes approximate absorbing edges or reflecting walls, but not particle interactions, decoherence, measurement collapse, or time-dependent driving. The central free-particle region has V(x) = 0.
 </p>
 
-<h2 class="sectionedit23" id="references">References</h2>
+<h2 class="sectionedit25" id="references">References</h2>
+<ul>
+<li class="level1"><div class="li"> <a href="https://doi.org/10.1140/epjb/e2015-50808-0" class="urlextern" title="https://doi.org/10.1140/epjb/e2015-50808-0">De Giovannini, Larsen, and Rubio (2015), Modeling electron dynamics coupled to continuum states in finite volumes</a>. <em>European Physical Journal B</em> <strong>88</strong>, 56. Compares absorbing-boundary methods and their residual reflections. <a href="https://arxiv.org/html/1409.1689v1" class="urlextern" title="https://arxiv.org/html/1409.1689v1">Open manuscript</a>.</div>
+</li>
+</ul>
 <ul>
 <li class="level1"><div class="li"> <a href="https://doi.org/10.1119/1.1973991" class="urlextern" title="https://doi.org/10.1119/1.1973991">Goldberg, Schey, and Schwartz (1967), Computer-Generated Motion Pictures of One-Dimensional Quantum-Mechanical Transmission and Reflection Phenomena</a>. <em>American Journal of Physics</em> <strong>35</strong>, 177–186. A classic use of animated wavepackets to study scattering from wells and barriers.</div>
 </li>
