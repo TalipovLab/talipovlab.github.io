@@ -35,17 +35,19 @@ function number(v,name,lo,hi){if(typeof v==='boolean'||v===null||v==='')fail(nam
 function normalizeConfig(raw){
  if(!raw||typeof raw!=='object')fail('Invalid setup.');
  const c={version:1,xmin:number(raw.xmin,'Left boundary',-1000,1000),xmax:number(raw.xmax,'Right boundary',-1000,1000),n:number(raw.n,'Grid points',129,2049),mass:number(raw.mass,'Mass',.01,100),dt:number(raw.dt,'Time step',.00001,.2),end:number(raw.end,'End time',.001,2000),potential:raw.potential,packet:raw.packet,regionA:number(raw.regionA,'Window left edge',-1000,1000),regionB:number(raw.regionB,'Window right edge',-1000,1000)};
- c.boundary=raw.boundary??'walls';if(!['walls','absorbing'].includes(c.boundary))fail('Choose reflecting walls or absorbing edges.');
+ c.boundary=raw.boundary??'walls';if(!['walls','absorbing','infinite'].includes(c.boundary))fail('Choose infinite line, reflecting walls, or absorbing edges.');
+ c.view=raw.view??'expand';if(!['expand','fixed'].includes(c.view))fail('Choose an expanding or fixed view.');
  c.absorbFraction=number(raw.absorbFraction??.2,'Absorbing edge fraction',.05,.3);c.absorbStrength=number(raw.absorbStrength??4,'Absorbing strength',.01,100);
  if(c.xmax-c.xmin<.1)fail('Right boundary must exceed the left boundary by at least 0.1.');
  if(!Number.isInteger(c.n))fail('Grid points must be an integer.');if(c.dt>c.end)fail('Time step must not exceed the end time.');if(c.end/c.dt>2000000)fail('Use at most two million time steps per run.');
  if(c.regionA>=c.regionB||c.regionA<c.xmin||c.regionB>c.xmax)fail('The probability window must lie inside the box, with its left edge smaller than its right edge.');
  if(c.packet==='gaussian'){c.x0=number(raw.x0,'Initial position',c.xmin,c.xmax);c.sigma=number(raw.sigma,'Initial width',.0001,c.xmax-c.xmin);c.p0=number(raw.p0,'Initial momentum',-1000,1000);c.chirp=number(raw.chirp??0,'Quadratic phase',-100,100);}
  else if(c.packet==='custom'){c.real=raw.real;c.imag=raw.imag;}else fail('Choose Gaussian or custom wavefunction.');
- expression(c.potential);if(c.packet==='custom'){expression(c.real);expression(c.imag);}return c;
+ const potentialFn=expression(c.potential);if(c.boundary==='infinite'){if(c.packet!=='gaussian'||/\bx\b/.test(c.potential))fail('Infinite-line mode supports a Gaussian and a constant potential, such as 0. Use an edge mode for a position-dependent potential or custom wavefunction.');const v0=potentialFn(0);if(!Number.isFinite(v0)||Math.abs(v0)>1e5)fail('The constant potential must be finite and within ±100,000.');}
+ if(c.packet==='custom'){expression(c.real);expression(c.imag);}return c;
 }
 class Simulation{
- constructor(raw){this.config=normalizeConfig(raw);const c=this.config,N=c.n;this.dx=(c.xmax-c.xmin)/(N-1);this.x=new Float64Array(N);this.v=new Float64Array(N);this.re=new Float64Array(N);this.im=new Float64Array(N);this.time=0;this.steps=0;this.absorbedLeft=0;this.absorbedRight=0;this.off=-1/(2*c.mass*this.dx*this.dx);this.diag=new Float64Array(N);this.absorber=new Float64Array(N);
+ constructor(raw){this.config=normalizeConfig(raw);if(this.config.boundary==='infinite')return new InfiniteGaussian(this.config);const c=this.config,N=c.n;this.dx=(c.xmax-c.xmin)/(N-1);this.x=new Float64Array(N);this.v=new Float64Array(N);this.re=new Float64Array(N);this.im=new Float64Array(N);this.time=0;this.steps=0;this.absorbedLeft=0;this.absorbedRight=0;this.off=-1/(2*c.mass*this.dx*this.dx);this.diag=new Float64Array(N);this.absorber=new Float64Array(N);
   const pot=expression(c.potential),real=c.packet==='custom'?expression(c.real):null,imag=c.packet==='custom'?expression(c.imag):null;let peak=0;
   if(c.packet==='gaussian'&&c.sigma/this.dx<3)fail('The Gaussian width must span at least three grid spacings. Increase the grid or width.');
   for(let j=0;j<N;j++){const x=c.xmin+j*this.dx;this.x[j]=x;const v=pot(x);if(!Number.isFinite(v)||Math.abs(v)>1e5)fail('Potential must be finite and within ±100,000 on the grid. Check x = '+x.toPrecision(6)+'.');this.v[j]=v;this.diag[j]=-2*this.off+v;
@@ -79,5 +81,27 @@ class Simulation{
  }
  snapshot(){return {config:this.config,time:this.time,steps:this.steps,x:this.x,v:this.v,re:this.re,im:this.im,initialRe:this.initialRe,initialIm:this.initialIm,initial:this.initial,endpointRatio:this.endpointRatio,stats:this.observe()};}
 }
-const api={expression,normalizeConfig,Simulation};if(typeof module!=='undefined'&&module.exports)module.exports=api;scope.Wavepacket=api;
+
+// Normal CDF via the convergent series / continued fraction for gamma(1/2).
+// This is used only for probabilities, never to normalize plotted samples.
+function normalCDF(z){
+ if(z===0)return .5;if(z>38)return 1;if(z<-38)return 0;
+ const t=z*z/2,scale=Math.exp(-t+.5*Math.log(t)-.5*Math.log(Math.PI));let q;
+ if(t<1.5){let a=.5,term=2,sum=2;for(let i=1;i<256;i++){a++;term*=t/a;sum+=term;if(Math.abs(term)<Math.abs(sum)*2e-16)break;}q=1-scale*sum;}
+ else{let b=t+.5,c=1e300,d=1/b,h=d;for(let i=1;i<256;i++){const an=-i*(i-.5);b+=2;d=an*d+b;if(Math.abs(d)<1e-300)d=1e-300;c=b+an/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;const delta=d*c;h*=delta;if(Math.abs(delta-1)<2e-15)break;}q=scale*h;}
+ return Math.min(1,Math.max(0,z>0?1-q/2:q/2));
+}
+class InfiniteGaussian{
+ constructor(config){this.config=config;this.time=0;this.steps=0;this.v0=expression(config.potential)(0);this.momentumVariance=1/(4*config.sigma**2)+4*config.chirp**2*config.sigma**2;this.kinetic=(config.p0**2+this.momentumVariance)/(2*config.mass);this.energy=this.kinetic+this.v0;this.rmsEnergy=Math.sqrt(this.energy**2+(config.p0**2*this.momentumVariance+.5*this.momentumVariance**2)/config.mass**2);this.sample();this.initial=this.observe();}
+ geometry(t=this.time){const c=this.config,u=1+2*c.chirp*t/c.mass,v=t/(2*c.mass*c.sigma**2),r=Math.hypot(u,v);return {u,v,r,D:r*r,mean:c.x0+c.p0*t/c.mass,width:c.sigma*r};}
+ valueAt(x,t=this.time){const c=this.config,g=this.geometry(t),z=x-g.mean,alpha=1/(4*c.sigma**2),amplitude=Math.exp(-.25*Math.log(2*Math.PI*c.sigma**2)-.5*Math.log(g.r)-alpha*z*z/g.D),phase=-.5*Math.atan2(g.v,g.u)+(c.chirp*g.u+alpha*g.v)*z*z/g.D+c.p0*(x-c.x0)-c.p0*c.p0*t/(2*c.mass)-this.v0*t;return [amplitude*Math.cos(phase),amplitude*Math.sin(phase)];}
+ sample(){const c=this.config,g=this.geometry();this.viewMin=c.view==='expand'?Math.min(c.xmin,g.mean-5*g.width):c.xmin;this.viewMax=c.view==='expand'?Math.max(c.xmax,g.mean+5*g.width):c.xmax;this.dx=(this.viewMax-this.viewMin)/(c.n-1);this.x=new Float64Array(c.n);this.v=new Float64Array(c.n).fill(this.v0);this.re=new Float64Array(c.n);this.im=new Float64Array(c.n);this.initialRe=new Float64Array(c.n);this.initialIm=new Float64Array(c.n);
+  for(let i=0;i<c.n;i++){const x=this.viewMin+i*this.dx;this.x[i]=x;[this.re[i],this.im[i]]=this.valueAt(x);[this.initialRe[i],this.initialIm[i]]=this.valueAt(x,0);}
+ }
+ setView(view){if(!['expand','fixed'].includes(view))fail('Choose an expanding or fixed view.');this.config.view=view;this.sample();}
+ advance(count){if(!Number.isInteger(count)||count<1||count>500)fail('Advance requires 1–500 time increments.');const c=this.config,remaining=Math.max(0,Math.ceil((c.end-this.time)/c.dt-1e-10));this.steps+=Math.min(count,remaining);this.time=Math.min(c.end,this.steps*c.dt);this.sample();return this.time;}
+ observe(){const c=this.config,g=this.geometry(),cdf=x=>normalCDF((x-g.mean)/g.width),left=cdf(c.regionA),right=1-cdf(c.regionB),visible=Math.max(0,cdf(this.viewMax)-cdf(this.viewMin));return {time:this.time,norm:1,mean:g.mean,width:g.width,energy:this.energy,rmsEnergy:this.rmsEnergy,kinetic:this.kinetic,left,inside:Math.max(0,1-left-right),right,visible,outside:Math.max(0,1-visible),edge:0,layer:0,absorbed:0,absorbedLeft:0,absorbedRight:0,peak:1/(Math.sqrt(2*Math.PI)*g.width)};}
+ snapshot(){return {config:this.config,solver:'infinite-gaussian',time:this.time,steps:this.steps,viewMin:this.viewMin,viewMax:this.viewMax,x:this.x,v:this.v,re:this.re,im:this.im,initialRe:this.initialRe,initialIm:this.initialIm,initial:this.initial,endpointRatio:0,stats:this.observe()};}
+}
+const api={expression,normalizeConfig,Simulation,normalCDF,InfiniteGaussian};if(typeof module!=='undefined'&&module.exports)module.exports=api;scope.Wavepacket=api;
 })(typeof self!=='undefined'?self:globalThis);

@@ -1,15 +1,15 @@
 {
   "free": {
     "title": "Free spreading",
-    "description": "A localized packet contains a range of momenta. For a free particle, these components travel with different velocities, so the packet spreads even though V(x) = 0. Its center moves as x₀ + p₀t/m and its variance grows as σ₀² + t²/(4m²σ₀²). This example uses absorbing edges: outgoing amplitude fades in the shaded edge zones instead of returning from a hard wall.",
+    "description": "A localized Gaussian contains a range of momenta and therefore spreads even when V(x) = 0. This example uses the exact solution on the entire infinite line: there are no walls, absorbers, or periodic wraparound. The view expands as the packet travels; choose Fixed view to let it leave the screen. Total probability and the displayed mean, width, and energy always include the whole packet.",
     "config": {
       "potential": "0",
       "xmin": -30,
       "xmax": 30,
-      "n": 1025,
+      "n": 2049,
       "mass": 1,
       "dt": 0.005,
-      "end": 8,
+      "end": 40,
       "packet": "gaussian",
       "x0": -10,
       "sigma": 1,
@@ -17,7 +17,8 @@
       "chirp": 0,
       "regionA": -1,
       "regionB": 1,
-      "boundary": "absorbing"
+      "boundary": "infinite",
+      "view": "expand"
     }
   },
   "coherent": {
