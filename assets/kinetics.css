@@ -148,3 +148,19 @@
 #group-site .kin-start-card{padding:20px}
 #group-site .kin-example-picker{gap:10px}
 #group-site .kin-example-picker label{min-width:0;flex-basis:100%}}
+/* Compact controls and panel spacing on desktop. */
+#group-site .kinetics-app input:not([type=checkbox]):not([type=range]):not([type=file]),#group-site .kinetics-app select{min-height:32px;padding:4px 8px;line-height:1.35;margin-top:4px}
+#group-site .kinetics-app button,#group-site .kin-file-button{min-height:32px;padding:5px 10px}
+#group-site .kin-toolbar,#group-site .kin-actions,#group-site .kin-example-picker{gap:8px}
+#group-site .kin-inputs,#group-site .kin-start-card{padding:16px}
+#group-site .kinetics-app .kin-start-card h2{font-size:20px;margin-bottom:8px}
+#group-site .kinetics-app .kin-start-card p{line-height:1.45;margin-bottom:12px}
+#group-site .kin-start-options{gap:16px;margin-bottom:12px}
+#group-site .kin-example-note{padding:12px 16px;margin-bottom:16px}
+#group-site .kin-details{padding:12px 0;margin-top:14px}
+#group-site .kin-rate{padding:6px 0}
+#group-site .kinetics-app .kin-help{font-size:14px;line-height:1.45;margin:6px 0 10px}
+@media(pointer:coarse){
+ #group-site .kinetics-app input:not([type=checkbox]):not([type=range]):not([type=file]),#group-site .kinetics-app select{min-height:44px}
+ #group-site .kinetics-app button,#group-site .kin-file-button{min-height:44px}
+}

@@ -82,3 +82,42 @@
 #group-site #oligomer-external p{margin:.4rem 0 .7rem}
 #group-site #oligomer-external a{color:#345d2b;text-decoration:underline;text-underline-offset:.15em}
 #group-site #applications_by_other_research_groups{scroll-margin-top:1.5rem}
+
+/* Compact desktop workbench; retain touch-sized controls on coarse pointers. */
+#group-site .tg-oligomer-model{line-height:1.45;margin:.75rem 0 2rem}
+#group-site .tg-oligomer-model .om-panel{margin:.65rem 0;border-radius:5px}
+#group-site .tg-oligomer-model summary{padding:.5rem .8rem;font-size:1rem}
+#group-site .tg-oligomer-model .om-panel-body{padding:.75rem .9rem}
+#group-site .tg-oligomer-model button{font-size:.875rem;min-height:32px;padding:.3rem .6rem;line-height:1.4}
+#group-site .tg-oligomer-model .om-fields{display:flex;flex-wrap:wrap;align-items:start;gap:.6rem .8rem;margin:.75rem 0 .4rem}
+#group-site .tg-oligomer-model .om-fields>label{flex:0 1 9rem;min-width:0;font-size:.875rem;line-height:1.4}
+#group-site .tg-oligomer-model .om-fields>label:first-child{flex-basis:12rem}
+#group-site .tg-oligomer-model #om-n-label{flex-basis:9rem}
+#group-site .tg-oligomer-model #om-low-label,#group-site .tg-oligomer-model #om-high-label{flex-basis:7rem}
+#group-site .tg-oligomer-model .om-fields>.om-wide{flex:1 1 14rem;max-width:24rem}
+#group-site .tg-oligomer-model input:not([type=range]),#group-site .tg-oligomer-model select{font-size:1rem;line-height:1.3;padding:.2rem .5rem;min-height:32px;height:32px;margin-top:.2rem}
+#group-site .tg-oligomer-model .om-description{padding:.4rem .65rem;margin:.5rem 0;font-size:1rem}
+#group-site .tg-oligomer-model .om-example-library{border-bottom:1px solid var(--om-line);padding:0 0 .4rem;margin:0 0 .5rem}
+#group-site .tg-oligomer-model .om-example-library>summary,#group-site .tg-oligomer-model .om-input-help>summary{padding:.3rem 0;background:none;border:0;font-size:.875rem}
+#group-site .tg-oligomer-model #om-example-name{font-weight:400;color:#566252}
+#group-site .tg-oligomer-model .om-example-heading{font-size:.95rem;margin:.65rem 0 .4rem}
+#group-site .tg-oligomer-model .om-examples{gap:.35rem;margin-bottom:.6rem}
+#group-site .tg-oligomer-model .om-input-help{margin:.2rem 0 .5rem}
+#group-site .tg-oligomer-model .om-input-help p{font-size:.875rem;line-height:1.45;margin:.3rem 0;max-width:90ch}
+#group-site .tg-oligomer-model .om-setup-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem .8rem}
+#group-site .tg-oligomer-model .om-actions{gap:.4rem;margin:0}
+#group-site .tg-oligomer-model #om-example-share p{margin:0;font-size:.875rem}
+#group-site .tg-oligomer-model .om-result-heading{margin-top:1rem}
+#group-site .tg-oligomer-model .om-result-heading h2{font-size:1.3rem}
+#group-site .tg-oligomer-model .om-metrics{margin:.7rem 0}
+#group-site .tg-oligomer-model .om-metrics>div{padding:.5rem .7rem}
+#group-site .tg-oligomer-model .om-metrics strong{font-size:1.25rem}
+@media(max-width:600px){
+ #group-site .tg-oligomer-model .om-fields>label,#group-site .tg-oligomer-model #om-n-label,#group-site .tg-oligomer-model #om-low-label,#group-site .tg-oligomer-model #om-high-label{flex:1 1 calc(50% - .8rem)}
+ #group-site .tg-oligomer-model .om-fields>label:first-child,#group-site .tg-oligomer-model .om-fields>.om-wide{flex-basis:100%;max-width:none}
+ #group-site .tg-oligomer-model .om-panel-body{padding:.6rem .7rem}
+}
+@media(pointer:coarse){
+ #group-site .tg-oligomer-model button{min-height:44px}
+ #group-site .tg-oligomer-model input:not([type=range]),#group-site .tg-oligomer-model select{height:44px;min-height:44px}
+}

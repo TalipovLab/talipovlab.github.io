@@ -14,10 +14,10 @@
  Object.assign(presets,literature);
  const fmt=(v,n=4)=>Number(v).toFixed(n).replace(/^-0\.0+$/,Number(0).toFixed(n));
  root.innerHTML=`<div class="om-intro"><p>Build your own chain, or start with an example. All energies and couplings are expressed relative to the reorganization-energy scale λ.</p></div>
- <details class="om-panel om-setup" open><summary>Model and examples</summary><div class="om-panel-body">
- <h3 class="om-example-heading">Explore parameter effects</h3><div class="om-examples" role="group" aria-label="Parameter examples">${Object.entries(presets).filter(([k])=>!literature[k]).map(([k,p])=>`<button type="button" data-preset="${k}" aria-pressed="${k==='balanced'}">${p.label}</button>`).join('')}</div>
+ <details class="om-panel om-setup" open><summary>Model setup</summary><div class="om-panel-body">
+ <details class="om-example-library" id="om-example-library"><summary>Examples <span id="om-example-name">Uncapped chain</span></summary><h3 class="om-example-heading">Explore parameter effects</h3><div class="om-examples" role="group" aria-label="Parameter examples">${Object.entries(presets).filter(([k])=>!literature[k]).map(([k,p])=>`<button type="button" data-preset="${k}" aria-pressed="${k==='balanced'}">${p.label}</button>`).join('')}</div>
  <h3 class="om-example-heading">Published molecular examples</h3><div class="om-examples" role="group" aria-label="Published molecular examples">${Object.entries(literature).map(([k,p])=>`<button type="button" data-preset="${k}" aria-pressed="false">${p.label}</button>`).join('')}</div>
- <p class="om-hint">Choose a molecular example to load its structure and cited parameters. The six parameter examples above are generic models.</p>
+ <p class="om-hint">Choose a molecular example to load its structure and cited parameters. The six parameter examples above are generic models.</p></details>
  <p id="om-description" class="om-description">${presets.balanced.text}</p>
  <details class="om-structure" id="om-structure" open hidden><summary>Molecular structure and parameter source</summary><figure><a id="om-structure-link" target="_blank" rel="noopener"><span id="om-structure-window"><img id="om-structure-image" alt=""></span></a><figcaption id="om-structure-caption"></figcaption></figure><p id="om-example-source"></p><p id="om-example-basis"></p><p id="om-structure-credit" class="om-hint"></p></details>
  <form id="om-form"><div class="om-fields">
@@ -25,11 +25,11 @@
  <label id="om-n-label">Monomer units, N<input id="om-n" type="number" min="2" max="40" step="1" value="8" required></label>
  <label id="om-low-label" hidden>First N<input id="om-low" type="number" min="2" max="40" step="1" value="2"></label>
  <label id="om-high-label" hidden>Last N (included)<input id="om-high" type="number" min="2" max="40" step="1" value="12"></label>
- <label class="om-wide">Couplings, V / λ<input id="om-couplings" type="text" value="-1" required aria-describedby="om-coupling-help"><small id="om-coupling-help">By separation: −1 means nearest neighbors only; −1, −0.3 adds next-nearest neighbors. Missing distances have zero coupling.</small></label>
+ <label class="om-wide">Couplings, V / λ<input id="om-couplings" type="text" value="-1" required aria-describedby="om-coupling-help"></label>
  <label>Left end shift, δ / λ<input id="om-left" type="number" min="-100" max="100" step="any" value="0" required></label>
  <label>Right end shift, δ / λ<input id="om-right" type="number" min="-100" max="100" step="any" value="0" required></label>
- </div><p class="om-hint">Negative end shifts stabilize the terminal units. This model uses an open chain, with 2–40 units. A series includes both endpoints and at most 21 lengths.</p>
- <div class="om-actions"><button class="om-primary" type="submit" id="om-run">Calculate</button><button type="button" id="om-stop" hidden>Stop calculation</button><button type="button" id="om-reset">Reset</button></div></form></div></details>
+ </div><details class="om-input-help"><summary>Parameter help &amp; limits</summary><p id="om-coupling-help">By separation: −1 means nearest neighbors only; −1, −0.3 adds next-nearest neighbors. Missing distances have zero coupling.</p><p>Negative end shifts stabilize the terminal units. This model uses an open chain, with 2–40 units. A series includes both endpoints and at most 21 lengths.</p></details>
+ <div class="om-setup-footer"><div class="om-actions"><button class="om-primary" type="submit" id="om-run">Calculate</button><button type="button" id="om-stop" hidden>Stop calculation</button><button type="button" id="om-reset">Reset</button></div><div id="om-example-share"></div></div></form></div></details>
  <p id="om-status" role="status" aria-live="polite">Ready.</p><p id="om-error" role="alert" hidden></p>
  <section id="om-results" aria-label="Calculation results" hidden><div class="om-result-heading"><h2 id="om-result-title">Results</h2><button type="button" id="om-export">Download CSV</button></div><p id="om-result-params" class="om-hint"></p>
  <div id="om-single"><div class="om-metrics" id="om-metrics"></div>
@@ -50,12 +50,12 @@
  <p>This is the quadratic version implemented by the original web tool, with a single charge and fixed distance-dependent couplings. It does not model cyclic chains, thermal averaging, electron–electron interactions, or the alternative reorganization potentials from later extensions. The six parameter examples illustrate generic effects. Published molecular examples load cited coupling ratios and terminal shifts; each specifies whether the values reproduce a published model or represent a reported range. Exploring other lengths or parameters does not constitute a new fit to that compound.</p>
  <p><a href="https://doi.org/10.1021/jp5082752">Original MPM study (2014)</a> · <a href="https://doi.org/10.1021/acs.jpcc.4c02528">Oligomer applications (2024)</a> · <a href="https://github.com/TalipovLab/charge-distribution-oligomers">Original model and notebooks</a></p></div></details>`;
  const $=id=>root.querySelector('#om-'+id);
- const shareExample=window.TalipovExamples?.mount(root.querySelector('.om-panel-body'))||(()=>{});
+ const shareExample=window.TalipovExamples?.mount($('example-share'))||(()=>{});
  let worker=null,current=null,series=null,shown=null,params=null,dirty=false;
  function math(){root.querySelectorAll('[data-math]').forEach(el=>{if(window.katex)katex.render(el.dataset.math,el,{displayMode:true,throwOnError:false});else el.textContent=el.dataset.math;});}math();
  function setBusy(b){$('run').disabled=b;$('stop').hidden=!b;root.setAttribute('aria-busy',String(b));}
  function cancel(){if(worker)worker.terminate();worker=null;setBusy(false);}
- function stale(){shareExample(null);dirty=true;$('structure').hidden=true;root.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed','false'));$('description').textContent='Custom model. Adjust any parameter, then calculate to update the results.';$('status').textContent='Inputs changed. Calculate to update the results below.';$('export').disabled=true;}
+ function stale(){$('example-name').textContent='Custom model';shareExample(null);dirty=true;$('structure').hidden=true;root.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed','false'));$('description').textContent='Custom model. Adjust any parameter, then calculate to update the results.';$('status').textContent='Inputs changed. Calculate to update the results below.';$('export').disabled=true;}
  function read(){
   const raw=$('couplings').value.trim().replaceAll('−','-').split(',');
   if(raw.some(s=>!s.trim()||!/^[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?$/i.test(s.trim())))throw Error('Use comma-separated numbers for couplings, for example −1, −0.3.');
@@ -132,9 +132,9 @@
   $('structure-credit').textContent=p.credit;
   if(p.license){const a=document.createElement('a');a.href=p.license;a.textContent=' License';$('structure-credit').append(a);}
  }
- function load(key){cancel();const p=presets[key];
+ function load(key){cancel();const p=presets[key];const library=$('example-library');if(library.open){library.open=false;library.querySelector('summary').focus();}
   if(literature[key]){$('mode').value='single';modeChange();}
-  showStructure(p);$('n').value=p.n;$('couplings').value=p.couplings.join(', ');$('left').value=p.ends[0];$('right').value=p.ends[1];$('description').textContent=p.text;root.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.preset===key)));shareExample($('mode').value==='single'?key:null);run();}
+  $('example-name').textContent=p.label;showStructure(p);$('n').value=p.n;$('couplings').value=p.couplings.join(', ');$('left').value=p.ends[0];$('right').value=p.ends[1];$('description').textContent=p.text;root.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.preset===key)));shareExample($('mode').value==='single'?key:null);run();}
  $('form').addEventListener('submit',run);$('form').addEventListener('input',()=>{cancel();stale();});$('mode').addEventListener('change',modeChange);
  $('stop').onclick=()=>{cancel();$('status').textContent='Calculation stopped. Any displayed results are from the previous run.';};
  $('reset').onclick=()=>{$('mode').value='single';$('low').value=2;$('high').value=12;modeChange();load('balanced');};
