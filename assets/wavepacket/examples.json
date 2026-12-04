@@ -137,7 +137,7 @@
   },
   "doublewell": {
     "title": "Double well",
-    "description": "A Gaussian begins near the left minimum of a symmetric double-well potential. The initial state mixes several energy eigenstates, so population transfer between the wells includes beating and changes in shape. This is not an exact two-state tunneling model.",
+    "description": "A Gaussian begins near the left minimum of a symmetric double-well potential. The initial state mixes several energy eigenstates, so population transfer between the wells includes beating and changes in shape. This is not an exact two-state tunneling model. The plot starts zoomed in on the two minima at x = ±2 and the central barrier of height 0.8. Switch Plot to Full domain to see the full potential; this changes only the display.",
     "config": {
       "potential": "0.05*(x^2-4)^2",
       "xmin": -10,
@@ -154,6 +154,31 @@
       "regionA": -0.3,
       "regionB": 0.3,
       "boundary": "walls"
+    },
+    "plot": {
+      "xmin": -4,
+      "xmax": 4,
+      "energyMin": 0,
+      "energyMax": 2,
+      "landmarks": [
+        {
+          "x": -2,
+          "v": 0,
+          "label": "Left well"
+        },
+        {
+          "x": 0,
+          "v": 0.8,
+          "label": "Barrier"
+        },
+        {
+          "x": 2,
+          "v": 0,
+          "label": "Right well"
+        }
+      ],
+      "note": "Wells at x = −2 and +2; central barrier V(0) = 0.8. Zoomed plot: higher potential values are clipped. The calculation still spans x = −10 to 10.",
+      "fullNote": "Full domain: the tall outer potential compresses the central barrier. Choose Wells & barrier to inspect its shape."
     }
   },
   "box": {
