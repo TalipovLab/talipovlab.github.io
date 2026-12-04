@@ -30,9 +30,9 @@
 <script src="assets/katex/katex.min.js" defer></script>
 <script src="assets/katex/contrib/auto-render.min.js" defer></script>
 <script src="assets/math-render.js" defer></script>
-<link rel="stylesheet" href="assets/oligomer/style.css?v=20261203-2">
+<link rel="stylesheet" href="assets/oligomer/style.css?v=20261203-3">
 <script src="assets/oligomer/core.js" defer></script>
-<script src="assets/oligomer/ui.js?v=20261203-2" defer></script>
+<script src="assets/oligomer/ui.js?v=20261203-3" defer></script>
 <link rel="canonical" href="https://talipovlab.github.io/oligomers.html">
 <meta name="description" content="Computational chemistry, research, publications, and interactive teaching tools from the Talipov Lab at New Mexico State University.">
 <meta name="robots" content="index,follow">
@@ -48,6 +48,7 @@
 <main id="main" class="dokuwiki"><div class="wrap">
 <div class="page">
 
+
 <div class="page-intro plugin_wrap"><div class="eyebrow plugin_wrap">
 <p>
 Charge localization and delocalization
@@ -61,7 +62,7 @@ Explore how chain length, electronic coupling, and end groups shape the charge d
 </div></div><div class="actions plugin_wrap">
 <p>
 <span class="button "><a href="#oligomer-model" title="world:oligomers ↵" class="wikilink1">Use the calculator</a></span>
-<a href="#how_the_calculation_works" title="world:oligomers ↵" class="wikilink1">How it works</a> · <a href="#development_and_applications" title="world:oligomers ↵" class="wikilink1">Development and applications</a>
+<a href="#how_the_calculation_works" title="world:oligomers ↵" class="wikilink1">How it works</a> · <a href="#development_and_applications" title="world:oligomers ↵" class="wikilink1">Development and applications</a> · <a href="#applications_by_other_research_groups" title="world:oligomers ↵" class="wikilink1">Other research groups</a>
 </p>
 </div><div class="tg-block plugin_wrap" id="oligomer-overview">
 <h2 class="sectionedit12" id="what_is_the_multistate_model">What is the multistate model?</h2>
@@ -97,7 +98,7 @@ The coordinate is a simplified description of structural relaxation, not time or
 </p>
 
 <p>
-This calculator uses the <strong>quadratic, open-chain MPM</strong>. Its examples illustrate parameter effects rather than reproduce a fit to a particular compound. The papers below also discuss cyclic systems and modified reorganization functions. Detailed equations and numerical conventions are available in the calculator&#039;s expandable panel.
+This calculator uses the <strong>quadratic, open-chain MPM</strong>. The parameter examples illustrate generic effects. The published molecular examples load structures and literature parameters for specific molecular families; their captions identify the source and scope of each parameter set. The papers below also discuss cyclic systems and modified reorganization functions. Detailed equations and numerical conventions are available in the calculator&#039;s expandable panel.
 </p>
 </div><div class="tg-block plugin_wrap" id="oligomer-reading">
 <h2 class="sectionedit20" id="development_and_applications">Development and applications</h2>
@@ -215,10 +216,71 @@ Tests the MPM against DFT charge distributions for nine p-phenylene-based oligom
 <p>
 <a href="https://github.com/TalipovLab/charge-distribution-oligomers" class="urlextern" title="https://github.com/TalipovLab/charge-distribution-oligomers">Original Python model and notebooks</a>
 </p>
+</div><div class="tg-block plugin_wrap" id="oligomer-external">
+<h2 class="sectionedit30" id="applications_by_other_research_groups">Applications by other research groups</h2>
+
+<p>
+Researchers outside the model’s original development team have applied it to porphyrin molecular wires. These studies from the Anderson and Timmel groups and their collaborators at Oxford use MPM calculations alongside spectroscopy and electronic-structure calculations. They also identify where a simple static model needs a more detailed treatment.
+</p>
+
+<h3 class="sectionedit31" id="positive_polarons_in_porphyrin_wires">2017 · Positive polarons in porphyrin wires</h3>
+
+<p>
+<a href="https://doi.org/10.1021/jacs.7b05386" class="urlextern" title="https://doi.org/10.1021/jacs.7b05386">Electronic Delocalization in the Radical Cations of Porphyrin Oligomer Molecular Wires</a>
+</p>
+
+<p>
+Martin D. Peeks; Claudia E. Tait; Patrik Neuhaus; Georg M. Fischer; Markus Hoffmann; Renée Haver; Arjen Cnossen; Jeffrey R. Harmer; Christiane R. Timmel; Harry L. Anderson. <em>Journal of the American Chemical Society</em> <strong>2017</strong>, 139, 10461–10471.
+</p>
+
+<p>
+Uses the MPM to interpret the optical absorption of butadiyne-linked porphyrin cation radicals. A nearest-neighbor coupling ratio of 1.0–1.4 reproduces the saturation trend in the low-energy band. The calculator’s porphyrin-cation example uses the representative value 1.2; it models the linear chain.
+</p>
+
+<p>
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5543395/" class="urlextern" title="https://pmc.ncbi.nlm.nih.gov/articles/PMC5543395/">Read the open full text</a>
+</p>
+
+<h3 class="sectionedit32" id="strongly_coupled_porphyrin_nanoribbons">2024 · Strongly coupled porphyrin nanoribbons</h3>
+
+<p>
+<a href="https://doi.org/10.1016/j.chempr.2024.07.011" class="urlextern" title="https://doi.org/10.1016/j.chempr.2024.07.011">Cationic polaron delocalization in porphyrin nanoribbons</a>
+</p>
+
+<p>
+Sebastian M. Kopp; Jie-Ren Deng; Ashley J. Redman; Henrik Gotfredsen; Robert M. J. Jacobs; Harry L. Anderson; Christiane R. Timmel. <em>Chem</em> <strong>2024</strong>, 10, 3595–3606.
+</p>
+
+<p>
+Examines edge-fused porphyrin oligomers using EPR/ENDOR and optical spectroscopy, supported by calculations. The study applies the MPM to strongly coupled chains while discussing its limited quantitative description of these extended systems. This is useful context for the model’s limits, rather than a claim that this calculator reproduces all nanoribbon results.
+</p>
+
+<p>
+<a href="https://ora.ox.ac.uk/objects/uuid%3A7b59bd76-69c9-4cd0-8aca-d4a86a04e86f" class="urlextern" title="https://ora.ox.ac.uk/objects/uuid%3A7b59bd76-69c9-4cd0-8aca-d4a86a04e86f">Open article and supporting information at Oxford</a>
+</p>
+
+<h3 class="sectionedit33" id="negative_polarons_and_their_dynamics">2025 · Negative polarons and their dynamics</h3>
+
+<p>
+<a href="https://doi.org/10.1021/jacs.4c14161" class="urlextern" title="https://doi.org/10.1021/jacs.4c14161">Radical Anions of Porphyrin Molecular Wires: Delocalization and Dynamics</a>
+</p>
+
+<p>
+Janko Hergenhahn; Jake M. Holmes; Jie-Ren Deng; Henrik Gotfredsen; Robert M. J. Jacobs; Sebastian M. Kopp; Christiane R. Timmel; Harry L. Anderson. <em>Journal of the American Chemical Society</em> <strong>2025</strong>, 147, 978–987 (published online December 2024).
+</p>
+
+<p>
+Fits a multiparabolic Hamiltonian to the low-energy optical band of linear porphyrin anions, obtaining a coupling ratio of 0.83. The same paper uses molecular dynamics and DFT to distinguish static delocalization from thermally driven polaron migration. The calculator’s anion example uses the reported coupling ratio; thermal migration is outside its scope.
+</p>
+
+<p>
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11726548/" class="urlextern" title="https://pmc.ncbi.nlm.nih.gov/articles/PMC11726548/">Read the open full text</a>
+</p>
 </div>
 <p>
 <a href="software.html" class="wikilink1" title="world:online_tools" data-wiki-id="world:online_tools">Back to software and online tools</a>
 </p>
+
 </div>
 </div></main>
 <footer class="footer"><div class="wrap"><div class="footer-grid">

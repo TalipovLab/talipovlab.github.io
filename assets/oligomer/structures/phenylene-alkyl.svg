@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 205" role="img" aria-labelledby="title desc">
+<title id="title">Iso-alkyl-terminated poly-p-phenylene; A is tetradecan-6-yl</title><desc id="desc">A para-linked phenylene repeat unit in brackets marked N, with A and A terminal groups. One electron is removed from the whole chain.</desc>
+<rect width="620" height="205" fill="white"/>
+<g fill="none" stroke="#25302b" stroke-width="2.5" stroke-linejoin="round">
+<polygon points="365.00,100.00 337.50,147.63 282.50,147.63 255.00,100.00 282.50,52.37 337.50,52.37"/><circle cx="310" cy="100" r="33"/>
+<path d="M130 100H255 M365 100H490 M220 30H205V170H220 M400 30H415V170H400"/>
+</g><g fill="#25302b" font-family="Arial,sans-serif" font-size="27">
+<text x="120" y="109" text-anchor="end">A</text><text x="500" y="109">A</text><text x="425" y="182" font-size="23" font-style="italic">N</text>
+<text x="310" y="198" text-anchor="middle" font-size="18">one p-phenylene ring = one model site</text>
+</g></svg>
