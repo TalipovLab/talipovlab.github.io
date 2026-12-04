@@ -76,5 +76,5 @@ $('csv').onclick=()=>{if(!snapshot)return;const s=snapshot;download('wavepacket-
 app.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(snapshot)render();}));
 let lastWidth=0;if(window.ResizeObserver)new ResizeObserver(()=>{const w=$('density-chart').clientWidth;if(w&&Math.abs(w-lastWidth)>1){lastWidth=w;if(snapshot)render();}}).observe($('density-chart'));
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){pause('Paused while this tab is hidden.');controls();}});window.addEventListener('pagehide',()=>{pause();worker?.terminate();});
-const requested=new URL(location.href).searchParams.get('example');load(Object.prototype.hasOwnProperty.call(examples,requested)?requested:'barrier');
+const requested=new URL(location.href).searchParams.get('example');load(Object.prototype.hasOwnProperty.call(examples,requested)?requested:'free');
 })();
