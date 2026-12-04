@@ -28,7 +28,7 @@
       },
       "focusing": {
         "title": "Chirped focusing",
-        "description": "Negative chirp (c = −0.5). A stationary packet narrows to width 0.447 at t = 0.8, then spreads.",
+        "description": "Negative chirp (c = −0.5). The packet moves with p₀ = 2, narrows to width 0.447 at t = 0.8, then spreads.",
         "playbackSpeed": 2,
         "config": {
           "potential": "0",
@@ -41,7 +41,6 @@
           "packet": "gaussian",
           "x0": 0,
           "sigma": 1,
-          "p0": 0,
           "chirp": -0.5,
           "regionA": -1,
           "regionB": 1,
@@ -51,7 +50,7 @@
       },
       "outward": {
         "title": "Outward chirp",
-        "description": "Positive chirp (c = +0.5). The same stationary initial density spreads immediately, with outward probability flow.",
+        "description": "Positive chirp (c = +0.5). The packet moves with p₀ = 2 and spreads immediately, with outward probability flow relative to its center.",
         "playbackSpeed": 2,
         "config": {
           "potential": "0",
@@ -64,7 +63,6 @@
           "packet": "gaussian",
           "x0": 0,
           "sigma": 1,
-          "p0": 0,
           "chirp": 0.5,
           "regionA": -1,
           "regionB": 1,

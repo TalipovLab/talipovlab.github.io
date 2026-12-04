@@ -3,7 +3,7 @@
 const base=new URL('.',document.currentScript.src),root=document.getElementById('wavepacket-model');if(!root)return;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let examples;
-try{const response=await fetch(new URL('examples.json?v=20261204-6',base));if(!response.ok)throw Error('Could not load the examples.');examples=await response.json();}catch(e){root.textContent='The simulator could not load. Reload this page to try again. The model guide below remains available.';return;}
+try{const response=await fetch(new URL('examples.json?v=20261204-7',base));if(!response.ok)throw Error('Could not load the examples.');examples=await response.json();}catch(e){root.textContent='The simulator could not load. Reload this page to try again. The model guide below remains available.';return;}
 root.innerHTML=`<div id="wavepacket-app">
 <div class="wp-example-bar"><label for="wp-examples">Example</label><select id="wp-examples" aria-label="Wavepacket example"></select><details class="wp-about"><summary>About this example</summary><p id="wp-lesson"></p><div class="wp-example-links"></div></details></div>
 <div id="wp-scenarios" class="wp-scenarios" hidden><div class="wp-scenario-row" role="group" aria-label="Free-particle scenarios"><span>Scenario</span><div id="wp-scenario-buttons"></div></div><p id="wp-scenario-description" class="wp-help"></p></div>
