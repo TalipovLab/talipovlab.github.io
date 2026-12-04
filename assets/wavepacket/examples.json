@@ -21,6 +21,29 @@
       "view": "expand"
     }
   },
+  "chirped": {
+    "title": "Chirped focusing",
+    "description": "A negative chirp makes the probability flow converge toward the center even though V(x) = 0. The Gaussian first narrows, reaches its minimum width at t = 0.8, and then spreads. The center stays at x = 0 and total probability stays one; there are no boundaries or attractive forces. This example starts at Slow speed. Open Edit potential & wavepacket and compare chirp c = −0.5, 0, and +0.5: initial focusing, ordinary spreading, and enhanced initial spreading.",
+    "playbackSpeed": 2,
+    "config": {
+      "potential": "0",
+      "xmin": -6,
+      "xmax": 6,
+      "n": 2049,
+      "mass": 1,
+      "dt": 0.0025,
+      "end": 3,
+      "packet": "gaussian",
+      "x0": 0,
+      "sigma": 1,
+      "p0": 0,
+      "chirp": -0.5,
+      "regionA": -1,
+      "regionB": 1,
+      "boundary": "infinite",
+      "view": "expand"
+    }
+  },
   "coherent": {
     "title": "Harmonic motion",
     "description": "A displaced Gaussian with the harmonic-oscillator ground-state width oscillates without changing shape in the continuum model. Here V = x²/2 and m = 1, so its center completes a cycle in 2π time units. The real and imaginary components evolve even when the density keeps its shape.",

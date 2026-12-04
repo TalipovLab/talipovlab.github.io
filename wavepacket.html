@@ -56,7 +56,23 @@
 
 <link rel="stylesheet" href="assets/wavepacket/style.css?v=20261204-2">
 <script src="assets/wavepacket/core.js?v=20261204-3" defer></script>
-<script src="assets/wavepacket/ui.js?v=20261204-4" defer></script>
+<script src="assets/wavepacket/ui.js?v=20261204-5" defer></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -259,7 +275,29 @@ A localized Gaussian contains a range of momenta and therefore spreads even when
 <a href="wavepacket.html?example=free" class="wikilink1" title="world:wavepacket" data-wiki-id="world:wavepacket">Open Free spreading</a>
 </p>
 
-<h3 class="sectionedit19" id="harmonic_motion">Harmonic motion</h3>
+<h3 class="sectionedit19" id="chirped_focusing">Chirped focusing</h3>
+
+<p>
+A negative chirp makes the probability flow converge toward the center even though V(x) = 0. The Gaussian first narrows, reaches its minimum width at t = 0.8, and then spreads. The center stays at x = 0 and total probability stays one; there are no boundaries or attractive forces. This example starts at Slow speed. Open Edit potential &amp; wavepacket and compare chirp c = −0.5, 0, and +0.5: initial focusing, ordinary spreading, and enhanced initial spreading.
+</p>
+
+<p>
+For this preset, \(\sigma_0=m=\hbar=1\), \(p_0=0\), and \(c=-0.5\). The width obeys
+</p>
+
+<p>
+$$\sigma_x^2(t)=1-2t+\frac{5}{4}t^2.$$
+</p>
+
+<p>
+It decreases from \(\sigma_x(0)=1\) to \(\sigma_x(0.8)=1/\sqrt{5}\approx0.447\), then increases. The negative initial position–momentum correlation gives the inward flow; changing the chirp leaves the initial probability density unchanged.
+</p>
+
+<p>
+<a href="wavepacket.html?example=chirped" class="wikilink1" title="world:wavepacket" data-wiki-id="world:wavepacket">Open Chirped focusing</a>
+</p>
+
+<h3 class="sectionedit20" id="harmonic_motion">Harmonic motion</h3>
 
 <p>
 A displaced Gaussian with the harmonic-oscillator ground-state width oscillates without changing shape in the continuum model. Here V = x²/2 and m = 1, so its center completes a cycle in 2π time units. The real and imaginary components evolve even when the density keeps its shape.
@@ -269,7 +307,7 @@ A displaced Gaussian with the harmonic-oscillator ground-state width oscillates 
 <a href="wavepacket.html?example=coherent" class="wikilink1" title="world:wavepacket" data-wiki-id="world:wavepacket">Open Harmonic motion</a>
 </p>
 
-<h3 class="sectionedit20" id="squeezed_packet">Squeezed packet</h3>
+<h3 class="sectionedit21" id="squeezed_packet">Squeezed packet</h3>
 
 <p>
 This Gaussian starts narrower than the harmonic ground state. Its density alternately broadens and narrows while its center oscillates. The width repeats twice per center-of-mass cycle. Compare it with the harmonic-motion example at the same potential.
@@ -279,7 +317,7 @@ This Gaussian starts narrower than the harmonic ground state. Its density altern
 <a href="wavepacket.html?example=squeezed" class="wikilink1" title="world:wavepacket" data-wiki-id="world:wavepacket">Open Squeezed packet</a>
 </p>
 
-<h3 class="sectionedit21" id="barrier_tunneling">Barrier tunneling</h3>
+<h3 class="sectionedit22" id="barrier_tunneling">Barrier tunneling</h3>
 
 <p>
 A packet approaches a rectangular barrier from the left and splits into reflected and transmitted parts. Its mean energy is below the barrier height, but the packet contains a range of momenta. The probabilities on either side become scattering estimates only after the packets separate and before appreciable absorption at the edges. The shaded edge zones remove outgoing amplitude; the absorbed fraction is reported separately.
@@ -289,7 +327,7 @@ A packet approaches a rectangular barrier from the left and splits into reflecte
 <a href="wavepacket.html?example=barrier" class="wikilink1" title="world:wavepacket" data-wiki-id="world:wavepacket">Open Barrier tunneling</a>
 </p>
 
-<h3 class="sectionedit22" id="double_well">Double well</h3>
+<h3 class="sectionedit23" id="double_well">Double well</h3>
 
 <p>
 A Gaussian begins near the left minimum of a symmetric double-well potential. The initial state mixes several energy eigenstates, so population transfer between the wells includes beating and changes in shape. This is not an exact two-state tunneling model.
@@ -299,7 +337,7 @@ A Gaussian begins near the left minimum of a symmetric double-well potential. Th
 <a href="wavepacket.html?example=doublewell" class="wikilink1" title="world:wavepacket" data-wiki-id="world:wavepacket">Open Double well</a>
 </p>
 
-<h3 class="sectionedit23" id="box-state_interference">Box-state interference</h3>
+<h3 class="sectionedit24" id="box-state_interference">Box-state interference</h3>
 
 <p>
 The starting wavefunction combines the first two stationary states of a box. Each component has a fixed density, but their relative phase changes, making the combined probability density oscillate. Try keeping just the first sine term: its density remains stationary even as the complex wavefunction rotates.
@@ -309,7 +347,7 @@ The starting wavefunction combines the first two stationary states of a box. Eac
 <a href="wavepacket.html?example=box" class="wikilink1" title="world:wavepacket" data-wiki-id="world:wavepacket">Open Box-state interference</a>
 </p>
 
-<h3 class="sectionedit24" id="counterpropagating_packets">Counterpropagating packets</h3>
+<h3 class="sectionedit25" id="counterpropagating_packets">Counterpropagating packets</h3>
 
 <p>
 Two parts of one coherent wavefunction move toward each other, overlap to produce fringes, and pass through. This is single-particle superposition, not a collision between two interacting particles. Changing the relative phase shifts the interference fringes. Absorbing edges remove outgoing amplitude after it leaves the central region.
@@ -319,7 +357,7 @@ Two parts of one coherent wavefunction move toward each other, overlap to produc
 <a href="wavepacket.html?example=interference" class="wikilink1" title="world:wavepacket" data-wiki-id="world:wavepacket">Open Counterpropagating packets</a>
 </p>
 
-<h2 class="sectionedit25" id="numerical_method_and_limits">Numerical method and limits</h2>
+<h2 class="sectionedit26" id="numerical_method_and_limits">Numerical method and limits</h2>
 
 <p>
 The infinite-line Gaussian mode uses the exact formula above. In the two finite-domain modes, a three-point finite-difference Hamiltonian represents the kinetic energy. Crank–Nicolson advances the state through
@@ -353,7 +391,7 @@ The left, middle, and right probabilities refer to the chosen spatial window. Fo
 This edition solves a linear, single-particle equation with a static real potential. It includes an exact infinite-line Gaussian mode and finite-domain modes with approximate absorbing edges or reflecting walls, but not particle interactions, decoherence, measurement collapse, or time-dependent driving. The central free-particle region has V(x) = 0.
 </p>
 
-<h2 class="sectionedit26" id="references">References</h2>
+<h2 class="sectionedit27" id="references">References</h2>
 <ul>
 <li class="level1"><div class="li"> <a href="https://arxiv.org/abs/quant-ph/0511073" class="urlextern" title="https://arxiv.org/abs/quant-ph/0511073">Sang Pyo Kim, Coherent-Squeezed State Representation of Travelling General Gaussian Wave Packets</a>. <em>Journal of the Korean Physical Society</em> <strong>49</strong>, 464–471 (2006). General Gaussian packets, position–momentum correlations, and free evolution; open manuscript.</div>
 </li>
