@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="js">
+<head>
+<meta charset="utf-8">
+<title>1D Schrödinger Wavepacket Simulator | Talipov Lab</title>
+
+<meta name="theme-color" content="#008800"/>
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="assets/export/3171dd0679483c47b417.css"/>
+
+
+
+
+
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="assets/group-logo.png" type="image/png">
+<link rel="stylesheet" href="assets/public.css">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script src="assets/example-links.js?v=20261203" defer></script>
+<script src="assets/public.js" defer></script>
+<script src="assets/katex/katex.min.js" defer></script>
+<script src="assets/katex/contrib/auto-render.min.js" defer></script>
+<script src="assets/math-render.js" defer></script>
+
+
+
+
+
+
+<link rel="stylesheet" href="assets/discovery.css?v=20261203">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="assets/wavepacket/style.css?v=20261204-1">
+<script src="assets/wavepacket/core.js?v=20261204-1" defer></script>
+<script src="assets/wavepacket/ui.js?v=20261204-1" defer></script>
+<link rel="canonical" href="https://talipovlab.github.io/wavepacket.html">
+<meta name="description" content="Animate a quantum wavepacket in your own one-dimensional potential. Explore spreading, tunneling, harmonic motion, interference, and custom initial wavefunctions.">
+<meta name="robots" content="index,follow">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="1D Schrödinger Wavepacket Simulator | Talipov Lab">
+<meta name="twitter:description" content="Animate a quantum wavepacket in your own one-dimensional potential. Explore spreading, tunneling, harmonic motion, interference, and custom initial wavefunctions.">
+<meta name="twitter:image" content="https://talipovlab.github.io/assets/group-logo.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Talipov Lab">
+<meta property="og:title" content="1D Schrödinger Wavepacket Simulator | Talipov Lab">
+<meta property="og:description" content="Animate a quantum wavepacket in your own one-dimensional potential. Explore spreading, tunneling, harmonic motion, interference, and custom initial wavefunctions.">
+<meta property="og:url" content="https://talipovlab.github.io/wavepacket.html">
+<meta property="og:image" content="https://talipovlab.github.io/assets/group-logo.png">
+<meta property="og:image:alt" content="Talipov Lab emblem">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ResearchOrganization", "@id": "https://talipovlab.github.io/#lab", "name": "Talipov Lab", "url": "https://talipovlab.github.io/", "description": "Computational chemistry research group at New Mexico State University.", "sameAs": ["https://github.com/TalipovLab"]}, {"@type": "WebSite", "@id": "https://talipovlab.github.io/#website", "name": "Talipov Lab", "url": "https://talipovlab.github.io/", "publisher": {"@id": "https://talipovlab.github.io/#lab"}, "inLanguage": "en"}, {"@type": "WebPage", "@id": "https://talipovlab.github.io/wavepacket.html#webpage", "url": "https://talipovlab.github.io/wavepacket.html", "name": "1D Schrödinger Wavepacket Simulator | Talipov Lab", "description": "Animate a quantum wavepacket in your own one-dimensional potential. Explore spreading, tunneling, harmonic motion, interference, and custom initial wavefunctions.", "isPartOf": {"@id": "https://talipovlab.github.io/#website"}, "inLanguage": "en", "mainEntity": {"@id": "https://talipovlab.github.io/wavepacket.html#application"}}, {"@type": "WebApplication", "@id": "https://talipovlab.github.io/wavepacket.html#application", "name": "1D Schrödinger wavepacket simulator", "url": "https://talipovlab.github.io/wavepacket.html", "description": "Animate a quantum wavepacket in your own one-dimensional potential. Explore spreading, tunneling, harmonic motion, interference, and custom initial wavefunctions.", "applicationCategory": "EducationalApplication", "applicationSubCategory": "Computational chemistry", "operatingSystem": "Any", "browserRequirements": "Requires a modern browser with JavaScript for calculations. Guides are available as HTML.", "isAccessibleForFree": true, "publisher": {"@id": "https://talipovlab.github.io/#lab"}}]}</script>
+</head>
+<body id="group-site" class="tg-public">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead"><div class="wrap header-inner">
+<a class="brand" href="index.html"><img class="original-logo" src="assets/group-logo.png" width="64" height="64" alt="Talipov Lab emblem"><span><strong>Talipov Lab</strong><small>Computational Chemistry<br>New Mexico State University</small></span></a>
+<button class="menu-button" aria-controls="main-nav" aria-expanded="false">Menu</button>
+<nav id="main-nav" aria-label="Main navigation">
+<a href="research.html">Research</a><a href="people.html">People</a><a href="publications.html">Publications</a><a href="software.html">Software</a><a href="teaching.html">Teaching</a><a href="resources.html">Resources</a><a href="join.html" class="nav-join">Join us</a></nav></div></header>
+<main id="main" class="dokuwiki"><div class="wrap">
+<div class="page">
+
+
+<div class="page-intro plugin_wrap"><div class="eyebrow plugin_wrap">
+<p>
+Time-dependent quantum mechanics
+</p>
+</div>
+<h1 class="sectionedit5" id="d_schroedinger_wavepacket_simulator">1D Schrödinger wavepacket simulator</h1>
+<div class="lead plugin_wrap">
+<p>
+Choose a potential and starting wavefunction, then watch quantum spreading, motion, tunneling, and interference unfold.
+</p>
+</div></div>
+<p>
+<a href="#wavepacket-model" title="world:wavepacket ↵" class="wikilink1">Use the simulator</a> · <a href="#the_model" title="world:wavepacket ↵" class="wikilink1">Model and equations</a> · <a href="#worked_examples" title="world:wavepacket ↵" class="wikilink1">Worked examples</a> · <a href="#numerical_method_and_limits" title="world:wavepacket ↵" class="wikilink1">Numerical method and limits</a>
+</p>
+<div class="tg-block plugin_wrap" id="wavepacket-model">
+<p>
+Enable JavaScript to animate the wavepacket. The guides and example descriptions below are available without running a calculation.
+</p>
+</div><div class="wrap_tool-guide plugin_wrap">
+<h2 class="sectionedit12" id="the_model">The model</h2>
+
+<p>
+The one-dimensional time-dependent Schrödinger equation evolves a single particle&#039;s complex wavefunction in a prescribed, static potential:
+</p>
+
+<p>
+$$i\hbar\frac{\partial\psi(x,t)}{\partial t}=\left[-\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2}+V(x)\right]\psi(x,t).$$
+</p>
+
+<p>
+The simulator uses <strong>dimensionless units with ℏ = 1</strong>. The mass is adjustable. The density \(|\psi(x,t)|^2\) gives probability per unit length, while the real and imaginary parts describe the wavefunction&#039;s amplitude and phase. The density and potential appear on <strong>separately labeled axes</strong> because probability density and energy have different units.
+</p>
+
+<p>
+The initial Gaussian is proportional to
+</p>
+
+<p>
+$$\psi(x,0)\propto\exp\!\left[-\frac{(x-x_0)^2}{4\sigma_0^2}+ip_0(x-x_0)+ic(x-x_0)^2\right].$$
+</p>
+
+<p>
+Here \(x_0\) is the initial center, \(\sigma_0\) is the standard deviation of the probability density, and \(p_0\) sets the carrier momentum. The optional quadratic phase \(c\) correlates position and momentum. For a custom packet, enter separate real expressions for Re ψ and Im ψ; the program normalizes their combined state on the numerical grid.
+</p>
+
+<p>
+To connect the reduced units to a physical particle of mass \(m_{\mathrm{phys}}\), choose a reference mass \(m_{\mathrm{ref}}\) and length \(L_0\). Then \(m=m_{\mathrm{phys}}/m_{\mathrm{ref}}\), the energy unit is \(E_0=\hbar^2/(m_{\mathrm{ref}}L_0^2)\), and the time unit is \(t_0=\hbar/E_0\). Values on the page are not automatically electronvolts, nanometers, or femtoseconds.
+</p>
+
+<h2 class="sectionedit13" id="define_your_own_model">Define your own model</h2>
+<ol>
+<li class="level1"><div class="li"> Enter <strong>V(x)</strong>. For example, <code>0.5*x^2</code> gives a harmonic potential; <code>if(abs(x)&lt;0.5,3,0)</code> gives a barrier of height 3 and width 1.</div>
+</li>
+<li class="level1"><div class="li"> Choose a <strong>Gaussian packet</strong> or <strong>Custom Re ψ and Im ψ</strong>. For example, real part <code>exp(-x^2/4)</code> and imaginary part <code>0</code> creates a Gaussian at rest.</div>
+</li>
+<li class="level1"><div class="li"> Choose the box, mass, time step, and end time, then select <strong>Apply &amp; reset</strong>. Both endpoints enforce ψ = 0: they are reflecting hard walls, not periodic or absorbing boundaries.</div>
+</li>
+<li class="level1"><div class="li"> Press <strong>Play</strong>, <strong>Pause</strong>, or <strong>Step Δt</strong>. Fold the controls or select <strong>Focus on plots</strong> to see both charts together. <strong>Playback speed</strong> changes steps per displayed frame without changing the integration time step.</div>
+</li>
+<li class="level1"><div class="li"> Use <strong>Save setup</strong> to keep the initial model and <strong>Download snapshot CSV</strong> for the current wavefunction, potential, and density. A saved setup starts again at t = 0; it is not a checkpoint of the animated state.</div>
+</li>
+</ol>
+
+<p>
+Expressions accept x, pi, e, arithmetic, parentheses, comparisons, and the functions sin, cos, tan, tanh, exp, log, sqrt, abs, min, max, step, and if. Write multiplication explicitly: <code>2*x</code>, not <code>2x</code>. A potential or wavefunction must be finite on the grid. The custom expression parser does not execute JavaScript.
+</p>
+
+<h2 class="sectionedit14" id="worked_examples">Worked examples</h2>
+
+<h3 class="sectionedit15" id="free_spreading">Free spreading</h3>
+
+<p>
+A Gaussian packet moves to the right while spreading. Before it reaches a wall, its center follows x₀ + p₀t/m, while its position variance grows as σ₀² + t²/(4m²σ₀²). A narrow packet has a broader momentum distribution and spreads faster.
+</p>
+
+<p>
+<a href="wavepacket.html?example=free" class="wikilink1" title="world:wavepacket" rel="nofollow" data-wiki-id="world:wavepacket">Open Free spreading</a>
+</p>
+
+<h3 class="sectionedit16" id="harmonic_motion">Harmonic motion</h3>
+
+<p>
+A displaced Gaussian with the harmonic-oscillator ground-state width oscillates without changing shape in the continuum model. Here V = x²/2 and m = 1, so its center completes a cycle in 2π time units. The real and imaginary components evolve even when the density keeps its shape.
+</p>
+
+<p>
+<a href="wavepacket.html?example=coherent" class="wikilink1" title="world:wavepacket" rel="nofollow" data-wiki-id="world:wavepacket">Open Harmonic motion</a>
+</p>
+
+<h3 class="sectionedit17" id="squeezed_packet">Squeezed packet</h3>
+
+<p>
+This Gaussian starts narrower than the harmonic ground state. Its density alternately broadens and narrows while its center oscillates. The width repeats twice per center-of-mass cycle. Compare it with the harmonic-motion example at the same potential.
+</p>
+
+<p>
+<a href="wavepacket.html?example=squeezed" class="wikilink1" title="world:wavepacket" rel="nofollow" data-wiki-id="world:wavepacket">Open Squeezed packet</a>
+</p>
+
+<h3 class="sectionedit18" id="barrier_tunneling">Barrier tunneling</h3>
+
+<p>
+A packet approaches a rectangular barrier from the left and splits into reflected and transmitted parts. Its mean energy is below the barrier height, but the packet contains a range of momenta. The probabilities on either side become scattering estimates only after the packets separate and before wall reflections return.
+</p>
+
+<p>
+<a href="wavepacket.html?example=barrier" class="wikilink1" title="world:wavepacket" rel="nofollow" data-wiki-id="world:wavepacket">Open Barrier tunneling</a>
+</p>
+
+<h3 class="sectionedit19" id="double_well">Double well</h3>
+
+<p>
+A Gaussian begins near the left minimum of a symmetric double-well potential. The initial state mixes several energy eigenstates, so population transfer between the wells includes beating and changes in shape. This is not an exact two-state tunneling model.
+</p>
+
+<p>
+<a href="wavepacket.html?example=doublewell" class="wikilink1" title="world:wavepacket" rel="nofollow" data-wiki-id="world:wavepacket">Open Double well</a>
+</p>
+
+<h3 class="sectionedit20" id="box-state_interference">Box-state interference</h3>
+
+<p>
+The starting wavefunction combines the first two stationary states of a box. Each component has a fixed density, but their relative phase changes, making the combined probability density oscillate. Try keeping just the first sine term: its density remains stationary even as the complex wavefunction rotates.
+</p>
+
+<p>
+<a href="wavepacket.html?example=box" class="wikilink1" title="world:wavepacket" rel="nofollow" data-wiki-id="world:wavepacket">Open Box-state interference</a>
+</p>
+
+<h3 class="sectionedit21" id="counterpropagating_packets">Counterpropagating packets</h3>
+
+<p>
+Two parts of one coherent wavefunction move toward each other, overlap to produce fringes, and pass through. This is single-particle superposition, not a collision between two interacting particles. Changing the relative phase shifts the interference fringes.
+</p>
+
+<p>
+<a href="wavepacket.html?example=interference" class="wikilink1" title="world:wavepacket" rel="nofollow" data-wiki-id="world:wavepacket">Open Counterpropagating packets</a>
+</p>
+
+<h2 class="sectionedit22" id="numerical_method_and_limits">Numerical method and limits</h2>
+
+<p>
+A three-point finite-difference Hamiltonian represents the kinetic energy. With a real, time-independent potential, Crank–Nicolson advances the state through
+</p>
+
+<p>
+$$\left(I+\frac{i\Delta t}{2}H\right)\psi^{n+1}=\left(I-\frac{i\Delta t}{2}H\right)\psi^n.$$
+</p>
+
+<p>
+The tridiagonal system is solved in a browser worker. All code is hosted on this website; calculations do not use an external service. The initial state is normalized once. Subsequent steps preserve the finite-grid probability and mean energy up to floating-point error, without repeatedly renormalizing the wavefunction.
+</p>
+
+<p>
+<strong>Conservation is not a guarantee of accuracy.</strong> The method is second order in time and uses a second-order spatial stencil. Increase the number of grid points and halve the time step to check that the result has converged. Sharp potential steps and highly oscillatory packets deserve particular care. The resolution indicators are practical warnings, not rigorous error bounds.
+</p>
+
+<p>
+The box supports 129–2049 grid points. Endpoints are forced to zero; a wavepacket that is nonzero there is truncated. Enlarge the box if you want to observe scattering before reflections return. The outer-edge diagnostic reports probability within the outer 5% at each end.
+</p>
+
+<p>
+The left, middle, and right probabilities refer to the chosen spatial window. For scattering, interpret them as reflected and transmitted fractions only after the outgoing packets have separated, with negligible probability left near the barrier and before wall reflections return. A finite wavepacket contains a distribution of energies, so its transmission is not generally the plane-wave transmission evaluated at its mean energy.
+</p>
+
+<p>
+This edition solves a linear, single-particle equation with a static real potential. It does not include absorbing boundaries, particle interactions, decoherence, measurement collapse, or time-dependent driving. The free-particle example is locally free inside a finite box.
+</p>
+
+<h2 class="sectionedit23" id="references">References</h2>
+<ul>
+<li class="level1"><div class="li"> <a href="https://doi.org/10.1119/1.1973991" class="urlextern" title="https://doi.org/10.1119/1.1973991">Goldberg, Schey, and Schwartz (1967), Computer-Generated Motion Pictures of One-Dimensional Quantum-Mechanical Transmission and Reflection Phenomena</a>. <em>American Journal of Physics</em> <strong>35</strong>, 177–186. A classic use of animated wavepackets to study scattering from wells and barriers.</div>
+</li>
+<li class="level1"><div class="li"> <a href="https://doi.org/10.1103/PhysRevE.75.036707" class="urlextern" title="https://doi.org/10.1103/PhysRevE.75.036707">van Dijk and Toyama (2007), Accurate numerical solutions of the time-dependent Schrödinger equation</a>. <em>Physical Review E</em> <strong>75</strong>, 036707. Discusses propagation accuracy and higher-order extensions; this simulator uses the basic Crank–Nicolson method. <a href="https://arxiv.org/abs/physics/0701150" class="urlextern" title="https://arxiv.org/abs/physics/0701150">Open manuscript</a>.</div>
+</li>
+<li class="level1"><div class="li"> <a href="https://doi.org/10.1017/S0305004100023197" class="urlextern" title="https://doi.org/10.1017/S0305004100023197">Crank and Nicolson (1947), A practical method for numerical evaluation of solutions of partial differential equations of the heat-conduction type</a>. <em>Proceedings of the Cambridge Philosophical Society</em> <strong>43</strong>, 50–67. The original numerical method, developed for a different class of differential equations.</div>
+</li>
+</ul>
+</div>
+<p>
+<a href="software.html" class="wikilink1" title="world:online_tools" data-wiki-id="world:online_tools">Software and online tools</a> · <a href="teaching.html" class="wikilink1" title="world:teaching_resources" data-wiki-id="world:teaching_resources">Teaching resources</a>
+</p>
+
+</div>
+</div></main>
+<footer class="footer"><div class="wrap"><div class="footer-grid">
+<div><p class="footer-name">Talipov Lab</p><p>Computational chemistry at New Mexico State University.<br>Department of Chemistry and Biochemistry · Las Cruces, NM</p></div>
+<div><h3>Explore</h3><div class="footer-links"><a href="research.html">Research</a><a href="people.html">People</a><a href="publications.html">Publications</a><a href="software.html">Software</a><a href="teaching.html">Teaching</a><a href="resources.html">Resources</a><a href="join.html">Join us</a></div></div>
+<div><h3>Get in touch</h3><p><a href="mailto:talipovm@nmsu.edu">talipovm@nmsu.edu</a><br><a href="https://chemistry.nmsu.edu/">NMSU Chemistry &amp; Biochemistry</a></p></div>
+</div><div class="footer-bottom"><span>© 2026 Talipov Lab</span><span><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Edited with DokuWiki · Hosted on GitHub Pages</span></div></div></footer>
+<div id="screen__mode" class="no"></div>
+</body></html>
