@@ -57,3 +57,10 @@
 #group-site .page-intro{margin-bottom:1rem}
 #group-site .page-intro h1{font-size:clamp(1.8rem,3vw,2.5rem);margin-bottom:.6rem}
 #group-site .page-intro .wrap_lead{font-size:1.05rem;max-width:80ch}
+
+#group-site #wavepacket-app .wp-scenarios{margin:.3rem 0 .15rem}
+#group-site #wavepacket-app .wp-scenario-row,#group-site #wavepacket-app #wp-scenario-buttons{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem .6rem}
+#group-site #wavepacket-app #wp-scenario-buttons{gap:.4rem}
+#group-site #wavepacket-app #wp-scenario-buttons button{font-size:.9rem;padding:.25rem .6rem}
+#group-site #wavepacket-app #wp-scenario-buttons button[aria-pressed=true]{background:#315d25;color:white;border-color:#315d25}
+#group-site #wavepacket-app #wp-scenario-description{margin:.3rem 0 .4rem;max-width:90ch}
