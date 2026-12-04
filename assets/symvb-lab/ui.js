@@ -122,6 +122,7 @@
   const holder=document.getElementById('symvb-lab');if(holder)holder.innerHTML=markup;
   const app=document.getElementById('sv-app');if(!app)return;
   const el=id=>document.getElementById('sv-'+id),node=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
+  const shareExample=window.TalipovExamples?.mount(app.querySelector('.sv-toolbar'))||(()=>{});
   let selected=examples[0],worker=null,busy=false,timer=null,hasRuntime=false;
   function stop(message){worker?.terminate();worker=null;hasRuntime=false;clearTimeout(timer);busy=false;el('run').disabled=false;el('stop').hidden=true;if(message)el('status').textContent=message;}
   function displayResult(data,reference){
@@ -131,7 +132,7 @@
     el('stdout').textContent=[data.stdout,data.stderr].filter(Boolean).join('\n');el('stdout').hidden=!el('stdout').textContent;
   }
   function loadExample(id){
-    if(busy)stop();selected=examples.find(e=>e.id===id)||examples[0];el('example').value=selected.id;el('code').value=selected.code;
+    if(busy)stop();selected=examples.find(e=>e.id===id)||examples[0];el('example').value=selected.id;el('code').value=selected.code;shareExample(selected.id);
     el('lesson-title').textContent=selected.title;el('summary').textContent=selected.summary;el('steps').replaceChildren(...selected.steps.map(text=>node('li',text)));el('try').textContent=selected.tryIt;el('scope').textContent=selected.scope;el('source').href=selected.source;
     el('error').hidden=true;displayResult(selected.expected,true);el('status').textContent='Ready. The worked result is shown; Run executes the editable code.';
   }
@@ -150,11 +151,11 @@
   }
   examples.forEach(ex=>{const o=node('option',ex.title);o.value=ex.id;el('example').append(o);});
   el('load').addEventListener('click',()=>loadExample(el('example').value));el('run').addEventListener('click',run);el('stop').addEventListener('click',()=>stop('Stopped. Your code is preserved; Run starts a fresh Python session.'));
-  el('code').addEventListener('input',()=>{if(busy)stop();el('output').hidden=true;el('error').hidden=true;el('status').textContent='Code edited. Run to calculate the updated result.';});
+  el('code').addEventListener('input',()=>{shareExample(null);if(busy)stop();el('output').hidden=true;el('error').hidden=true;el('status').textContent='Code edited. Run to calculate the updated result.';});
   el('code').addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){event.preventDefault();run();}});
   el('download').addEventListener('click',()=>{
     const helper='# Run with Python and symvb installed.\nimport sympy as _sp\ndef show_math(label, expression):\n    print("\\n" + label)\n    _sp.pprint(expression)\n\n';
     const url=URL.createObjectURL(new Blob([helper+el('code').value],{type:'text/x-python'})),a=node('a');a.href=url;a.download='symvb-example.py';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   });
-  loadExample('h2');
+  loadExample(new URL(location.href).searchParams.get('example'));
 })();

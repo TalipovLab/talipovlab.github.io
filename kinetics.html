@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr" class="js">
 <head>
 <meta charset="utf-8">
-<title>Direct kinetics solver · Talipov Lab</title>
+<title>Chemical Kinetics Simulator: Custom Reaction Mechanisms | Talipov Lab</title>
 
 <meta name="theme-color" content="#008800"/>
 
@@ -26,16 +26,34 @@
 <link rel="icon" href="assets/group-logo.png" type="image/png">
 <link rel="stylesheet" href="assets/public.css">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
+<script src="assets/example-links.js?v=20261203" defer></script>
 <script src="assets/public.js" defer></script>
 <script src="assets/katex/katex.min.js" defer></script>
 <script src="assets/katex/contrib/auto-render.min.js" defer></script>
 <script src="assets/math-render.js" defer></script>
 <link rel="stylesheet" href="assets/kinetics.css">
 <script src="assets/kinetics-core.js" defer></script>
-<script src="assets/kinetics-ui.js" defer></script>
+<script src="assets/kinetics-ui.js?v=20261203-discovery" defer></script>
+
+
+
+<link rel="stylesheet" href="assets/discovery.css?v=20261203">
 <link rel="canonical" href="https://talipovlab.github.io/kinetics.html">
-<meta name="description" content="Computational chemistry, research, publications, and interactive teaching tools from the Talipov Lab at New Mexico State University.">
+<meta name="description" content="Enter a custom reaction mechanism and plot concentrations over time. Explore enzyme kinetics, chirality, Lotka–Volterra, Brusselator, and BZ reaction models.">
 <meta name="robots" content="index,follow">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Chemical Kinetics Simulator: Custom Reaction Mechanisms | Talipov Lab">
+<meta name="twitter:description" content="Enter a custom reaction mechanism and plot concentrations over time. Explore enzyme kinetics, chirality, Lotka–Volterra, Brusselator, and BZ reaction models.">
+<meta name="twitter:image" content="https://talipovlab.github.io/assets/group-logo.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Talipov Lab">
+<meta property="og:title" content="Chemical Kinetics Simulator: Custom Reaction Mechanisms | Talipov Lab">
+<meta property="og:description" content="Enter a custom reaction mechanism and plot concentrations over time. Explore enzyme kinetics, chirality, Lotka–Volterra, Brusselator, and BZ reaction models.">
+<meta property="og:url" content="https://talipovlab.github.io/kinetics.html">
+<meta property="og:image" content="https://talipovlab.github.io/assets/group-logo.png">
+<meta property="og:image:alt" content="Talipov Lab emblem">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ResearchOrganization", "@id": "https://talipovlab.github.io/#lab", "name": "Talipov Lab", "url": "https://talipovlab.github.io/", "description": "Computational chemistry research group at New Mexico State University.", "sameAs": ["https://github.com/TalipovLab"]}, {"@type": "WebSite", "@id": "https://talipovlab.github.io/#website", "name": "Talipov Lab", "url": "https://talipovlab.github.io/", "publisher": {"@id": "https://talipovlab.github.io/#lab"}, "inLanguage": "en"}, {"@type": "WebPage", "@id": "https://talipovlab.github.io/kinetics.html#webpage", "url": "https://talipovlab.github.io/kinetics.html", "name": "Chemical Kinetics Simulator: Custom Reaction Mechanisms | Talipov Lab", "description": "Enter a custom reaction mechanism and plot concentrations over time. Explore enzyme kinetics, chirality, Lotka–Volterra, Brusselator, and BZ reaction models.", "isPartOf": {"@id": "https://talipovlab.github.io/#website"}, "inLanguage": "en", "mainEntity": {"@id": "https://talipovlab.github.io/kinetics.html#application"}}, {"@type": "WebApplication", "@id": "https://talipovlab.github.io/kinetics.html#application", "name": "Chemical kinetics simulator", "url": "https://talipovlab.github.io/kinetics.html", "description": "Enter a custom reaction mechanism and plot concentrations over time. Explore enzyme kinetics, chirality, Lotka–Volterra, Brusselator, and BZ reaction models.", "applicationCategory": "EducationalApplication", "applicationSubCategory": "Computational chemistry", "operatingSystem": "Any", "browserRequirements": "Requires a modern browser with JavaScript for calculations. Guides are available as HTML.", "isAccessibleForFree": true, "publisher": {"@id": "https://talipovlab.github.io/#lab"}}]}</script>
 </head>
 <body id="group-site" class="tg-public">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -47,6 +65,7 @@
 <a href="research.html">Research</a><a href="people.html">People</a><a href="publications.html">Publications</a><a href="software.html">Software</a><a href="teaching.html">Teaching</a><a href="resources.html">Resources</a><a href="join.html" class="nav-join">Join us</a></nav></div></header>
 <main id="main" class="dokuwiki"><div class="wrap">
 <div class="page">
+
 
 <div class="page-intro plugin_wrap"><div class="eyebrow plugin_wrap">
 <p>
@@ -62,14 +81,238 @@ Enter a reaction mechanism, set the rate constants and initial concentrations, a
 <p>
 Each arrow represents an elementary mass-action step. Start with one of the original teaching examples, or write your own mechanism. The solver works entirely in your browser.
 </p>
+
+<p>
+<a href="#mechanism_guide" title="world:kinetics ↵" class="wikilink1">Mechanism guide</a> · <a href="#worked_examples_and_scenarios" title="world:kinetics ↵" class="wikilink1">Worked examples and scenarios</a>
+</p>
 <div class="tg-kinetics-model plugin_wrap">
 <p>
 Enable JavaScript to use the local reaction-mechanism editor and concentration solver. Your model is calculated in your browser.
+</p>
+</div><div class="wrap_tool-guide plugin_wrap">
+<h2 class="sectionedit12" id="mechanism_guide">Mechanism guide</h2>
+
+<p>
+This chemical kinetics simulator converts a network of elementary reactions into concentration-versus-time curves. You can enter a completely custom mechanism, including reversible steps, branching pathways, autocatalysis, sources, and sinks.
+</p>
+<ol>
+<li class="level1"><div class="li"> Write one reaction per line, such as <code>A + B → C</code>, <code>2 A → B</code>, or <code>A ↔ B</code>. Use <code>0</code> for an external source or sink and <code>#</code> for a comment. Species names begin with a letter; underscores are allowed, for example <code>H_plus</code>.</div>
+</li>
+<li class="level1"><div class="li"> Select <strong>Set up mechanism</strong>, then enter one rate constant per one-way arrow and the initial concentration of each species. A reversible arrow creates separate forward and reverse reactions.</div>
+</li>
+<li class="level1"><div class="li"> Set the time window and select <strong>Calculate concentrations</strong>. Choose <strong>Compare plots</strong> to see the time curves and phase-plane trajectory together. Download concentrations as CSV, save the plot, or save the editable model as JSON.</div>
+</li>
+</ol>
+
+<p>
+For reaction \(j\), the program uses mass action:
+</p>
+
+<p>
+$$v_j=k_j\prod_i c_i^{\alpha_{ij}},\qquad\frac{dc_i}{dt}=\sum_j(\beta_{ij}-\alpha_{ij})v_j.$$
+</p>
+
+<p>
+Here \(\alpha\) and \(\beta\) are reactant and product stoichiometric coefficients. Thus <code>2 A → B</code> gives \(v=k[A]^2\), \(d[A]/dt=-2v\), and \(d[B]/dt=v\). In concentration mode, concentrations are in mol/L and time is in seconds; an order-\(m\) rate constant has units \((\mathrm{mol/L})^{1-m}\mathrm{s}^{-1}\). Scaled mode changes the labels, not the numerical values.
+</p>
+
+<p>
+The solver supports up to <strong>32 species and 80 one-way reactions</strong>, with 2–2001 output points. It uses adaptive ROS-2 integration, an analytical Jacobian, and step-doubling error control. Output spacing determines the plotted samples, not the internal integration steps. Very fast events can require a shorter time window to see clearly.
+</p>
+
+<p>
+This is a deterministic, well-mixed model with fixed rate constants. It does not infer a mechanism from data, supply measured constants, or simulate spatial diffusion or molecular fluctuations. An overall balanced reaction need not be an elementary step: enter the elementary mechanism when applying mass action. The enzyme example follows binding and turnover directly instead of imposing a steady-state approximation.
+</p>
+
+<h2 class="sectionedit13" id="worked_examples_and_scenarios">Worked examples and scenarios</h2>
+
+<p>
+Each link opens a reproducible preset. The scenario links also select its rates, starting values, and time window. To share a custom model, use <strong>Save model</strong> and <strong>Open model</strong>; example links do not include your edits.
+</p>
+
+<h3 class="sectionedit14" id="consecutive_reactions">Consecutive reactions</h3>
+
+<p>
+<a href="kinetics.html?example=consecutive" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Open Consecutive reactions</a>
+</p>
+<pre class="code">A -&gt; B
+B -&gt; C</pre>
+<ul>
+<li class="level1"><div class="li"> <a href="kinetics.html?example=consecutive&amp;scenario=0" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">First step faster</a> — k₁ = 10 and k₂ = 1: A quickly becomes B. The intermediate accumulates, then slowly drains into C.</div>
+</li>
+<li class="level1"><div class="li"> <a href="kinetics.html?example=consecutive&amp;scenario=1" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Second step faster</a> — k₁ = 1 and k₂ = 10: B is consumed almost as soon as it forms, so its peak stays small.</div>
+</li>
+<li class="level1"><div class="li"> <a href="kinetics.html?example=consecutive&amp;scenario=2" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Comparable rates</a> — k₁ = k₂ = 1: B rises and falls on comparable time scales, with its maximum at 1 s.</div>
+</li>
+</ul>
+
+<h3 class="sectionedit15" id="reversible_equilibrium">Reversible equilibrium</h3>
+
+<p>
+<a href="kinetics.html?example=equilibrium" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Open Reversible equilibrium</a>
+</p>
+<pre class="code">A &lt;-&gt; B</pre>
+<ul>
+<li class="level1"><div class="li"> <a href="kinetics.html?example=equilibrium&amp;scenario=0" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Equal balance</a> — Equal forward and reverse constants: starting from A alone, both concentrations approach 0.5 mol/L.</div>
+</li>
+<li class="level1"><div class="li"> <a href="kinetics.html?example=equilibrium&amp;scenario=1" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Favor B</a> — Forward rate constant 4, reverse 1: the equilibrium ratio B/A is 4, giving A = 0.2 and B = 0.8 mol/L.</div>
+</li>
+<li class="level1"><div class="li"> <a href="kinetics.html?example=equilibrium&amp;scenario=2" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Favor A</a> — Start from B, with forward constant 1 and reverse 4. The mixture approaches A = 0.8 and B = 0.2 mol/L.</div>
+</li>
+</ul>
+
+<h3 class="sectionedit16" id="parallel_reactions">Parallel reactions</h3>
+
+<p>
+<a href="kinetics.html?example=parallel" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Open Parallel reactions</a>
+</p>
+<pre class="code">A -&gt; B
+A -&gt; C</pre>
+<ul>
+<li class="level1"><div class="li"> <a href="kinetics.html?example=parallel&amp;scenario=0" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Equal branches</a> — Both pathway constants are 1: the reacted A is divided equally between B and C.</div>
+</li>
+<li class="level1"><div class="li"> <a href="kinetics.html?example=parallel&amp;scenario=1" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Favor B</a> — The A-to-B constant is three times larger: three quarters of reacted A becomes B.</div>
+</li>
+<li class="level1"><div class="li"> <a href="kinetics.html?example=parallel&amp;scenario=2" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Favor C</a> — The A-to-C constant is three times larger: three quarters of reacted A becomes C.</div>
+</li>
+</ul>
+
+<h3 class="sectionedit17" id="enzyme_binding_and_turnover">Enzyme binding and turnover</h3>
+
+<p>
+<a href="kinetics.html?example=enzyme" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Open Enzyme binding and turnover</a>
+</p>
+<pre class="code">E + S &lt;-&gt; ES
+ES -&gt; E + P</pre>
+<ul>
+<li class="level1"><div class="li"> <a href="kinetics.html?example=enzyme&amp;scenario=0" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Comparable E and S</a> — E₀ = S₀ = 1 mol/L: follow binding, turnover, and the return of free enzyme as substrate runs out.</div>
+</li>
+<li class="level1"><div class="li"> <a href="kinetics.html?example=enzyme&amp;scenario=1" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Little enzyme</a> — E₀ = 0.01 mol/L with S₀ = 1: product formation takes much longer. The time window expands to 1,000 s.</div>
+</li>
+<li class="level1"><div class="li"> <a href="kinetics.html?example=enzyme&amp;scenario=2" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Substrate excess</a> — S₀ = 10 and E₀ = 0.1 mol/L: much of the enzyme starts out bound after the short binding transient. Watch ES decline as substrate is depleted over 200 s.</div>
+</li>
+</ul>
+
+<h3 class="sectionedit18" id="dimerization">Dimerization</h3>
+
+<p>
+<a href="kinetics.html?example=dimer" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Open Dimerization</a>
+</p>
+<pre class="code">2 A -&gt; B</pre>
+<ul>
+<li class="level1"><div class="li"> <a href="kinetics.html?example=dimer&amp;scenario=0" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Reference concentration</a> — A₀ = 1 mol/L and k = 1: A reaches half its initial concentration at 0.5 s. Two A units form each B.</div>
+</li>
+<li class="level1"><div class="li"> <a href="kinetics.html?example=dimer&amp;scenario=1" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Double A</a> — A₀ = 2 mol/L: the initial reaction rate is four times larger and the half-life falls to 0.25 s.</div>
+</li>
+<li class="level1"><div class="li"> <a href="kinetics.html?example=dimer&amp;scenario=2" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Half A</a> — A₀ = 0.5 mol/L: the initial reaction rate is one quarter of the reference, and the half-life increases to 1 s.</div>
+</li>
+</ul>
+
+<h3 class="sectionedit19" id="fast_and_slow_reactions">Fast and slow reactions</h3>
+
+<p>
+<a href="kinetics.html?example=stiff" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Open Fast and slow reactions</a>
+</p>
+<pre class="code">A -&gt; B
+B -&gt; C</pre>
+<ul>
+<li class="level1"><div class="li"> <a href="kinetics.html?example=stiff&amp;scenario=0" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Full reaction</a> — k₁ = 10,000 and k₂ = 1: the initial burst is almost invisible on this 10 s view; the slow loss of B dominates.</div>
+</li>
+<li class="level1"><div class="li"> <a href="kinetics.html?example=stiff&amp;scenario=1" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Resolve the fast step</a> — The same rate constants, viewed over 0.002 s: resolve A disappearing and B forming before much C accumulates.</div>
+</li>
+<li class="level1"><div class="li"> <a href="kinetics.html?example=stiff&amp;scenario=2" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Less separated rates</a> — Reduce k₁ to 10 while keeping k₂ = 1: both the rise and fall of B become visible over 10 s.</div>
+</li>
+</ul>
+
+<h3 class="sectionedit20" id="chiral_amplification">Chiral amplification</h3>
+
+<p>
+<a href="kinetics.html?example=chirality" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Open Chiral amplification</a>
+</p>
+<pre class="code">A + S -&gt; 2 S
+A + R -&gt; 2 R
+R + S -&gt; D</pre>
+<ul>
+<li class="level1"><div class="li"> <a href="kinetics.html?example=chirality&amp;scenario=0" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Tiny R excess</a> — R₀ = 0.10001 and S₀ = 0.1: symmetric autocatalysis plus strong mutual inhibition amplifies the tiny initial R excess.</div>
+</li>
+<li class="level1"><div class="li"> <a href="kinetics.html?example=chirality&amp;scenario=1" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Tiny S excess</a> — Reverse the initial imbalance: S is now amplified. The rate constants remain identical for the two hands.</div>
+</li>
+<li class="level1"><div class="li"> <a href="kinetics.html?example=chirality&amp;scenario=2" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Exactly racemic</a> — R₀ = S₀ = 0.1: the deterministic equations preserve the symmetry, so enantiomeric excess stays zero.</div>
+</li>
+<li class="level1"><div class="li"> <a href="kinetics.html?example=chirality&amp;scenario=3" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">No mutual inhibition</a> — Turn off R + S → D. Autocatalysis preserves the initial R/S ratio, so the tiny initial enantiomeric excess is not amplified.</div>
+</li>
+</ul>
+
+<p>
+A simplified Frank-type model of autocatalysis and mutual inhibition. An exactly symmetric starting state remains symmetric; the deterministic model introduces no random symmetry-breaking event. <a href="https://doi.org/10.1016/0006-3002(53)90082-1" class="urlextern" title="https://doi.org/10.1016/0006-3002(53)90082-1">Frank’s original model (1953)</a>.
+</p>
+
+<h3 class="sectionedit21" id="lotka_volterra_predator_prey_model">Lotka–Volterra predator–prey model</h3>
+
+<p>
+<a href="kinetics.html?example=lotka" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Open Lotka–Volterra predator–prey model</a>
+</p>
+<pre class="code">Prey -&gt; 2 Prey
+Prey + Predator -&gt; 2 Predator
+Predator -&gt; 0</pre>
+<ul>
+<li class="level1"><div class="li"> <a href="kinetics.html?example=lotka&amp;scenario=0" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Small cycle</a> — Prey₀ = 1.5 and Predator₀ = 1: predator growth follows the prey peak, tracing a closed orbit around (1, 1).</div>
+</li>
+<li class="level1"><div class="li"> <a href="kinetics.html?example=lotka&amp;scenario=1" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Larger cycle</a> — Increase Prey₀ to 3. The orbit is larger and has a different period; it does not converge to the smaller orbit.</div>
+</li>
+<li class="level1"><div class="li"> <a href="kinetics.html?example=lotka&amp;scenario=2" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Balanced populations</a> — Start exactly at (1, 1): reproduction, predation, and predator loss balance. Both time curves are flat and the phase trajectory is a point.</div>
+</li>
+</ul>
+
+<p>
+These ideal closed orbits are neutrally stable, rather than attracting limit cycles.
+</p>
+
+<h3 class="sectionedit22" id="brusselator_limit_cycle">Brusselator limit cycle</h3>
+
+<p>
+<a href="kinetics.html?example=brusselator" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Open Brusselator limit cycle</a>
+</p>
+<pre class="code">0 -&gt; X
+X -&gt; 0
+X -&gt; Y
+2 X + Y -&gt; 3 X</pre>
+<ul>
+<li class="level1"><div class="li"> <a href="kinetics.html?example=brusselator&amp;scenario=0" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Sustained oscillations</a> — A = 1, B = 3: the steady state is unstable and the trajectory approaches a repeating limit cycle.</div>
+</li>
+<li class="level1"><div class="li"> <a href="kinetics.html?example=brusselator&amp;scenario=1" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Damped oscillations</a> — Lower B to 1.5, below the threshold 2: oscillations decay toward the steady state X = 1, Y = 1.5.</div>
+</li>
+<li class="level1"><div class="li"> <a href="kinetics.html?example=brusselator&amp;scenario=2" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Different starting point</a> — Keep A = 1 and B = 3 but start at X = Y = 3. After a different transient, the trajectory approaches the same limit cycle.</div>
+</li>
+</ul>
+
+<h3 class="sectionedit23" id="oregonator_model_of_the_bz_reaction">Oregonator model of the BZ reaction</h3>
+
+<p>
+<a href="kinetics.html?example=oregonator" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Open Oregonator model of the BZ reaction</a>
+</p>
+<pre class="code">Y -&gt; X
+X + Y -&gt; 0
+X -&gt; 2 X + Z
+2 X -&gt; 0
+Z -&gt; Y</pre>
+<ul>
+<li class="level1"><div class="li"> <a href="kinetics.html?example=oregonator&amp;scenario=0" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Repeated BZ pulses</a> — The reference scaled model uses a Z-to-Y feedback constant of 0.05. After the transient, pulses repeat roughly every 69 time units.</div>
+</li>
+<li class="level1"><div class="li"> <a href="kinetics.html?example=oregonator&amp;scenario=1" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Faster feedback</a> — Double the Z-to-Y constant to 0.1: the model still oscillates, with a shorter period of roughly 48 scaled time units.</div>
+</li>
+<li class="level1"><div class="li"> <a href="kinetics.html?example=oregonator&amp;scenario=2" class="wikilink1" title="world:kinetics" data-wiki-id="world:kinetics">Damped pulses</a> — Increase the Z-to-Y constant to 0.2: the pulses decay toward a steady state. The view extends to 400 scaled time units.</div>
+</li>
+</ul>
+
+<p>
+The scaled, three-variable model uses the feedback factor f = 1. It illustrates temporal oscillations in a well-mixed system, not spatial waves, chaos, or experimental mixing conditions. <a href="https://doi.org/10.1063/1.1681288" class="urlextern" title="https://doi.org/10.1063/1.1681288">Field and Noyes: the Oregonator model</a>.
 </p>
 </div>
 <p>
 <a href="software.html" class="wikilink1" title="world:online_tools" data-wiki-id="world:online_tools">Back to software and online tools</a>  · <a href="teaching.html" class="wikilink1" title="world:teaching_resources" data-wiki-id="world:teaching_resources">Teaching resources</a>
 </p>
+
 </div>
 </div></main>
 <footer class="footer"><div class="wrap"><div class="footer-grid">

@@ -50,11 +50,12 @@
  <p>This is the quadratic version implemented by the original web tool, with a single charge and fixed distance-dependent couplings. It does not model cyclic chains, thermal averaging, electron–electron interactions, or the alternative reorganization potentials from later extensions. The six parameter examples illustrate generic effects. Published molecular examples load cited coupling ratios and terminal shifts; each specifies whether the values reproduce a published model or represent a reported range. Exploring other lengths or parameters does not constitute a new fit to that compound.</p>
  <p><a href="https://doi.org/10.1021/jp5082752">Original MPM study (2014)</a> · <a href="https://doi.org/10.1021/acs.jpcc.4c02528">Oligomer applications (2024)</a> · <a href="https://github.com/TalipovLab/charge-distribution-oligomers">Original model and notebooks</a></p></div></details>`;
  const $=id=>root.querySelector('#om-'+id);
+ const shareExample=window.TalipovExamples?.mount(root.querySelector('.om-panel-body'))||(()=>{});
  let worker=null,current=null,series=null,shown=null,params=null,dirty=false;
  function math(){root.querySelectorAll('[data-math]').forEach(el=>{if(window.katex)katex.render(el.dataset.math,el,{displayMode:true,throwOnError:false});else el.textContent=el.dataset.math;});}math();
  function setBusy(b){$('run').disabled=b;$('stop').hidden=!b;root.setAttribute('aria-busy',String(b));}
  function cancel(){if(worker)worker.terminate();worker=null;setBusy(false);}
- function stale(){dirty=true;$('structure').hidden=true;root.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed','false'));$('description').textContent='Custom model. Adjust any parameter, then calculate to update the results.';$('status').textContent='Inputs changed. Calculate to update the results below.';$('export').disabled=true;}
+ function stale(){shareExample(null);dirty=true;$('structure').hidden=true;root.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed','false'));$('description').textContent='Custom model. Adjust any parameter, then calculate to update the results.';$('status').textContent='Inputs changed. Calculate to update the results below.';$('export').disabled=true;}
  function read(){
   const raw=$('couplings').value.trim().replaceAll('−','-').split(',');
   if(raw.some(s=>!s.trim()||!/^[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?$/i.test(s.trim())))throw Error('Use comma-separated numbers for couplings, for example −1, −0.3.');
@@ -133,7 +134,7 @@
  }
  function load(key){cancel();const p=presets[key];
   if(literature[key]){$('mode').value='single';modeChange();}
-  showStructure(p);$('n').value=p.n;$('couplings').value=p.couplings.join(', ');$('left').value=p.ends[0];$('right').value=p.ends[1];$('description').textContent=p.text;root.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.preset===key)));run();}
+  showStructure(p);$('n').value=p.n;$('couplings').value=p.couplings.join(', ');$('left').value=p.ends[0];$('right').value=p.ends[1];$('description').textContent=p.text;root.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.preset===key)));shareExample($('mode').value==='single'?key:null);run();}
  $('form').addEventListener('submit',run);$('form').addEventListener('input',()=>{cancel();stale();});$('mode').addEventListener('change',modeChange);
  $('stop').onclick=()=>{cancel();$('status').textContent='Calculation stopped. Any displayed results are from the previous run.';};
  $('reset').onclick=()=>{$('mode').value='single';$('low').value=2;$('high').value=12;modeChange();load('balanced');};
@@ -142,5 +143,6 @@
  $('minimum').onclick=()=>{shown=current.minimum;renderSingle();};$('export').onclick=download;
  let resize;window.addEventListener('resize',()=>{clearTimeout(resize);resize=setTimeout(()=>{if(current)renderAt();else if(series)renderSeries();},150);});
  root.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open){if(current)renderAt();else if(series)renderSeries();}}));
- modeChange();load('balanced');
+ const requested=new URL(location.href).searchParams.get('example');
+ modeChange();load(Object.prototype.hasOwnProperty.call(presets,requested)?requested:'balanced');
 })();

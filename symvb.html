@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr" class="js">
 <head>
 <meta charset="utf-8">
-<title>symvb laboratory · Talipov Lab</title>
+<title>symvb: Symbolic Valence-Bond Models and Worked Examples | Talipov Lab</title>
 
 <meta name="theme-color" content="#008800"/>
 
@@ -26,15 +26,33 @@
 <link rel="icon" href="assets/group-logo.png" type="image/png">
 <link rel="stylesheet" href="assets/public.css">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
+<script src="assets/example-links.js?v=20261203" defer></script>
 <script src="assets/public.js" defer></script>
 <script src="assets/katex/katex.min.js" defer></script>
 <script src="assets/katex/contrib/auto-render.min.js" defer></script>
 <script src="assets/math-render.js" defer></script>
 <link rel="stylesheet" href="assets/symvb-lab/style.css">
-<script src="assets/symvb-lab/ui.js" defer></script>
+<script src="assets/symvb-lab/ui.js?v=20261203-discovery" defer></script>
+
+
+
+<link rel="stylesheet" href="assets/discovery.css?v=20261203">
 <link rel="canonical" href="https://talipovlab.github.io/symvb.html">
-<meta name="description" content="Computational chemistry, research, publications, and interactive teaching tools from the Talipov Lab at New Mexico State University.">
+<meta name="description" content="Explore H₂, H₂⁺, and allyl radical bonding with symbolic valence-bond matrices, worked results, and editable Python calculations in your browser.">
 <meta name="robots" content="index,follow">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="symvb: Symbolic Valence-Bond Models and Worked Examples | Talipov Lab">
+<meta name="twitter:description" content="Explore H₂, H₂⁺, and allyl radical bonding with symbolic valence-bond matrices, worked results, and editable Python calculations in your browser.">
+<meta name="twitter:image" content="https://talipovlab.github.io/assets/group-logo.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Talipov Lab">
+<meta property="og:title" content="symvb: Symbolic Valence-Bond Models and Worked Examples | Talipov Lab">
+<meta property="og:description" content="Explore H₂, H₂⁺, and allyl radical bonding with symbolic valence-bond matrices, worked results, and editable Python calculations in your browser.">
+<meta property="og:url" content="https://talipovlab.github.io/symvb.html">
+<meta property="og:image" content="https://talipovlab.github.io/assets/group-logo.png">
+<meta property="og:image:alt" content="Talipov Lab emblem">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ResearchOrganization", "@id": "https://talipovlab.github.io/#lab", "name": "Talipov Lab", "url": "https://talipovlab.github.io/", "description": "Computational chemistry research group at New Mexico State University.", "sameAs": ["https://github.com/TalipovLab"]}, {"@type": "WebSite", "@id": "https://talipovlab.github.io/#website", "name": "Talipov Lab", "url": "https://talipovlab.github.io/", "publisher": {"@id": "https://talipovlab.github.io/#lab"}, "inLanguage": "en"}, {"@type": "WebPage", "@id": "https://talipovlab.github.io/symvb.html#webpage", "url": "https://talipovlab.github.io/symvb.html", "name": "symvb: Symbolic Valence-Bond Models and Worked Examples | Talipov Lab", "description": "Explore H₂, H₂⁺, and allyl radical bonding with symbolic valence-bond matrices, worked results, and editable Python calculations in your browser.", "isPartOf": {"@id": "https://talipovlab.github.io/#website"}, "inLanguage": "en", "mainEntity": {"@id": "https://talipovlab.github.io/symvb.html#application"}}, {"@type": "WebApplication", "@id": "https://talipovlab.github.io/symvb.html#application", "name": "symvb laboratory", "url": "https://talipovlab.github.io/symvb.html", "description": "Explore H₂, H₂⁺, and allyl radical bonding with symbolic valence-bond matrices, worked results, and editable Python calculations in your browser.", "applicationCategory": "EducationalApplication", "applicationSubCategory": "Computational chemistry", "operatingSystem": "Any", "browserRequirements": "Requires a modern browser with JavaScript for calculations. Guides are available as HTML.", "isAccessibleForFree": true, "publisher": {"@id": "https://talipovlab.github.io/#lab"}, "softwareVersion": "symvb 2.2.0", "citation": "https://doi.org/10.1002/qua.70284"}]}</script>
 </head>
 <body id="group-site" class="tg-public">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -47,6 +65,7 @@
 <main id="main" class="dokuwiki"><div class="wrap">
 <div class="page">
 
+
 <div class="page-intro plugin_wrap"><div class="eyebrow plugin_wrap">
 <p>
 Interactive valence-bond theory
@@ -57,14 +76,137 @@ Interactive valence-bond theory
 <p>
 Follow worked molecular models, inspect their symbolic matrices, and run editable Python directly in your browser.
 </p>
-</div></div><div class="tg-block plugin_wrap" id="symvb-lab">
+</div></div>
+<p>
+<a href="#symbolic_valence-bond_models" title="world:symvb ↵" class="wikilink1">Model guide</a> · <a href="#worked_molecular_examples" title="world:symvb ↵" class="wikilink1">Worked molecular examples</a>
+</p>
+<div class="tg-block plugin_wrap" id="symvb-lab">
 <p>
 Enable JavaScript to explore worked symvb examples and run editable Python in your browser.
+</p>
+</div><div class="wrap_tool-guide plugin_wrap">
+<h2 class="sectionedit12" id="symbolic_valence-bond_models">Symbolic valence-bond models</h2>
+
+<p>
+<strong>symvb</strong> is a Python package for symbolic valence-bond calculations. Starting from localized orbitals and selected spin-coupled structures, it constructs Hamiltonian and overlap matrices. These small models connect chemical structures with analytical expressions for energies, mixing, and resonance stabilization.
+</p>
+
+<p>
+Because valence-bond structures can overlap, the coefficients satisfy a generalized eigenvalue equation:
+</p>
+
+<p>
+$$H\mathbf c=E S\mathbf c,\qquad \mathbf c^{\mathsf T}S\mathbf c=1.$$
+</p>
+
+<p>
+Here \(H\) is the Hamiltonian matrix and \(S\) is the structure-overlap matrix. For a real coefficient vector, the Chirgwin–Coulson weight is \(w_i=c_i(S\mathbf c)_i\). The weights sum to one for a normalized state; simply squaring coefficients would ignore the overlap metric.
+</p>
+
+<p>
+Select an example to read its worked result immediately. Edit the Python and choose <strong>Run this code</strong> to recalculate; <strong>Download Python</strong> saves a script for local use. The browser runs the real symvb 2.2.0 package with SymPy, NumPy, and SciPy through Pyodide. The first calculation downloads about 35 <abbr title="Megabyte">MB</abbr> of locally hosted runtime files. Each calculation has a 60-second execution limit; the worked results below remain readable without starting Python.
+</p>
+
+<p>
+These are small, effective teaching models. They are not a replacement for an ab initio molecular calculation. Larger symbolic spaces and additional packages are better handled in a local Python environment.
+</p>
+
+<p>
+<a href="https://doi.org/10.1002/qua.70284" class="urlextern" title="https://doi.org/10.1002/qua.70284">Senanayake and Talipov, Symbolic Valence Bond Theory for Chemists: The symvb Package (2026)</a> · <a href="https://github.com/TalipovLab/symvb" class="urlextern" title="https://github.com/TalipovLab/symvb">Package documentation</a> · <a href="https://github.com/TalipovLab/symvb/tree/master/notebooks" class="urlextern" title="https://github.com/TalipovLab/symvb/tree/master/notebooks">Teaching notebooks</a>
+</p>
+
+<h2 class="sectionedit13" id="worked_molecular_examples">Worked molecular examples</h2>
+
+<h3 class="sectionedit14" id="h₂covalent_ionic_mixing">H₂: covalent–ionic mixing</h3>
+
+<p>
+Build two singlet structures and see how on-site electron repulsion changes their weights.
+</p>
+<ol>
+<li class="level1"><div class="li"> Construct a covalent singlet and a symmetric ionic structure from spin-resolved determinants.</div>
+</li>
+<li class="level1"><div class="li"> Ask symvb for the symbolic Hamiltonian and overlap matrices.</div>
+</li>
+<li class="level1"><div class="li"> Set h = −1, overlap s = 0.25, and U = 4; solve the generalized eigenproblem and evaluate Chirgwin–Coulson weights.</div>
+</li>
+</ol>
+
+<p>
+A two-structure, on-site-repulsion teaching model. Energies are in |h| units; this is not an ab initio H₂ potential-energy curve.
+</p>
+
+<p>
+<strong>Try it:</strong> Change U_value to 0 or 12. At zero repulsion the weights are equal; increasing U suppresses the ionic contribution.
+</p>
+<pre class="code">Covalent: 80.96% | Ionic: 19.04%
+Weights include the nonorthogonal overlap metric.</pre>
+
+<p>
+<a href="symvb.html?example=h2" class="wikilink1" title="world:symvb" data-wiki-id="world:symvb">Open this worked example</a> · <a href="https://github.com/TalipovLab/symvb/blob/master/examples/h2_hubbard_bond.py" class="urlextern" title="https://github.com/TalipovLab/symvb/blob/master/examples/h2_hubbard_bond.py">Python source</a>
+</p>
+
+<h3 class="sectionedit15" id="h₂⁺a_one-electron_bond">H₂⁺: a one-electron bond</h3>
+
+<p>
+Derive the bonding and antibonding energies for one electron shared by two orbitals.
+</p>
+<ol>
+<li class="level1"><div class="li"> Use the localized one-electron states a and b as the basis.</div>
+</li>
+<li class="level1"><div class="li"> Build H and S with an orbital overlap s and site energy eps.</div>
+</li>
+<li class="level1"><div class="li"> Solve det(H − ES) = 0, then evaluate the two roots for a chosen overlap.</div>
+</li>
+</ol>
+
+<p>
+An effective one-electron model with equal site energies. Orbital overlap must satisfy |s| &lt; 1; energies use the same units as h and eps.
+</p>
+
+<p>
+<strong>Try it:</strong> Change s_value from 0.2 to 0.4, keeping h = −1 and eps = 0. Compare how the bonding and antibonding energies respond.
+</p>
+<pre class="code">Bonding: -0.833333 at s = 0.2
+Antibonding: 1.250000 at s = 0.2</pre>
+
+<p>
+<a href="symvb.html?example=h2plus" class="wikilink1" title="world:symvb" data-wiki-id="world:symvb">Open this worked example</a> · <a href="https://github.com/TalipovLab/symvb/blob/master/examples/qualitative_vb/02_one_electron_bond.py" class="urlextern" title="https://github.com/TalipovLab/symvb/blob/master/examples/qualitative_vb/02_one_electron_bond.py">Python source</a>
+</p>
+
+<h3 class="sectionedit16" id="allyl_radicaltwo_resonance_structures">Allyl radical: two resonance structures</h3>
+
+<p>
+Construct two covalent Rumer structures and calculate their overlap, energies, and equal mixing weights.
+</p>
+<ol>
+<li class="level1"><div class="li"> Pair the a–b orbitals into a singlet, leaving an unpaired electron on c; then make the equivalent b–c pairing.</div>
+</li>
+<li class="level1"><div class="li"> Build the two-structure Hamiltonian and overlap matrix with symvb.</div>
+</li>
+<li class="level1"><div class="li"> Compare one localized structure with their symmetric combination, including the overlap metric.</div>
+</li>
+</ol>
+
+<p>
+Allyl radical, three orbitals and three electrons. This restricted covalent-only, one-electron model omits ionic structures and electron repulsion; it is distinct from the allyl-anion model in the symvb paper.
+</p>
+
+<p>
+<strong>Try it:</strong> Set s_value to 0, 0.2, and 0.4. In this covalent-only one-electron model, the resonance stabilization vanishes at zero orbital overlap.
+</p>
+<pre class="code">E(one) = -0.196078
+E(mixed) = -0.384615
+Stabilization = 0.188537 |h|
+At s = 0 this restricted model is degenerate; the equal mixture is not unique.</pre>
+
+<p>
+<a href="symvb.html?example=allyl" class="wikilink1" title="world:symvb" data-wiki-id="world:symvb">Open this worked example</a> · <a href="https://github.com/TalipovLab/symvb/blob/master/examples/qualitative_vb/05_allyl_radical_resonance.py" class="urlextern" title="https://github.com/TalipovLab/symvb/blob/master/examples/qualitative_vb/05_allyl_radical_resonance.py">Python source</a>
 </p>
 </div>
 <p>
 <a href="software.html#symvb" class="wikilink1" title="world:online_tools" data-wiki-id="world:online_tools">Back to software and symvb resources</a>
 </p>
+
 </div>
 </div></main>
 <footer class="footer"><div class="wrap"><div class="footer-grid">

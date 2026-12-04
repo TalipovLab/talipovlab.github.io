@@ -1,0 +1,14 @@
+/* Static tool guides and example links follow the existing lab typography. */
+#group-site .wrap_tool-guide{max-width:82ch;margin:3rem 0;line-height:1.75}
+#group-site .wrap_tool-guide h2{margin-top:2rem;font-size:1.75rem}
+#group-site .wrap_tool-guide h3{margin-top:1.8rem;font-size:1.22rem}
+#group-site .wrap_tool-guide p{margin:.65rem 0}
+#group-site .wrap_tool-guide a,#group-site .example-share a{color:#315d25;text-decoration:underline;text-underline-offset:.16em}
+#group-site .wrap_tool-guide ul,#group-site .wrap_tool-guide ol{padding-left:1.6rem}
+#group-site .wrap_tool-guide ul{list-style:disc}#group-site .wrap_tool-guide ol{list-style:decimal}
+#group-site .wrap_tool-guide li{display:list-item;margin:.45rem 0}
+#group-site .wrap_tool-guide pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#f0f4ed;border-left:3px solid #7e9873}
+#group-site .wrap_tool-guide .katex-display{overflow-x:auto;overflow-y:hidden;padding:.3rem 0}
+#group-site .example-share{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;font-size:.95rem;line-height:1.6}
+#group-site .example-share[hidden]{display:none}
+#group-site .example-share button{font:inherit;padding:.4rem .7rem;cursor:pointer;border:1px solid #82957b;border-radius:4px;background:white;color:#315d25}

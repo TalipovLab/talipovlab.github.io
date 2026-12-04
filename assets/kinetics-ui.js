@@ -7,6 +7,7 @@
   const app=document.getElementById('kinetics-app'); if(!app) return;
   const el=id=>document.getElementById('kin-'+id);
   const node=(tag,text,attrs={})=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n;};
+  const shareExample=window.TalipovExamples?.mount(app.querySelector('.kin-toolbar'))||(()=>{});
   const examples={
     lotka:{mechanism:'Prey -> 2 Prey\nPrey + Predator -> 2 Predator\nPredator -> 0',rates:[1,1,1],initial:{Prey:1.5,Predator:1},end:40,points:1501,units:'scaled',phase:['Prey','Predator']},
     brusselator:{mechanism:'0 -> X\nX -> 0\nX -> Y\n2 X + Y -> 3 X',rates:[1,1,3,1],initial:{X:1,Y:1},end:50,points:1501,units:'scaled',phase:['X','Y']},
@@ -78,7 +79,7 @@
   }
   function normalizedPreset(c){return {start:0,end:10,points:401,rtol:1e-8,atol:1e-12,...c};}
   function renderScenarios(){
-    el('scenarios').hidden=!activeExample;if(!activeExample)return;
+    el('scenarios').hidden=!activeExample;shareExample(activeScenario===null?null:activeExample,activeScenario);if(!activeExample)return;
     el('scenario-buttons').replaceChildren();
     scenarios[activeExample].forEach((item,index)=>{const button=node('button',item.label,{type:'button','aria-pressed':String(index===activeScenario)});button.addEventListener('click',()=>{load(scenarioConfig(activeExample,index),activeExample);el('scenario-buttons').children[index]?.focus({preventScroll:true});});el('scenario-buttons').append(button);});
     el('scenario-description').textContent=activeScenario===null?'Choose a scenario to set the rates, initial values, and time window, then calculate automatically.':scenarios[activeExample][activeScenario].description;
@@ -255,5 +256,9 @@
   });
   if(window.ResizeObserver){let width=0;new ResizeObserver(()=>{const next=el('chart').clientWidth;if(result&&next&&Math.abs(width-next)>1){width=next;draw();drawPhase();inspect();}}).observe(el('chart'));}
   if(!window.KINETICS_WORKER_SOURCE){const a=node('a','Download offline version',{href:new URL('kinetics-offline.html',scriptURL).href,download:'kinetics-offline.html',class:'kin-offline-link'});app.querySelector('.kin-toolbar').append(a);}
-  const requestedExample=new URL(location.href).searchParams.get('example');const initialExample=Object.prototype.hasOwnProperty.call(examples,requestedExample)?requestedExample:'consecutive';el('example').value=initialExample;load(examples[initialExample],initialExample);
+  const query=new URL(location.href).searchParams;
+  const requestedExample=query.get('example');const initialExample=Object.prototype.hasOwnProperty.call(examples,requestedExample)?requestedExample:'consecutive';
+  const rawScenario=query.get('scenario');const scenario=rawScenario!==null&&/^\d+$/.test(rawScenario)?Number(rawScenario):null;
+  const validScenario=scenario!==null&&scenario<scenarios[initialExample].length;
+  el('example').value=initialExample;load(validScenario?scenarioConfig(initialExample,scenario):examples[initialExample],initialExample);
 })();

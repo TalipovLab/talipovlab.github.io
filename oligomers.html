@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr" class="js">
 <head>
 <meta charset="utf-8">
-<title>Multistate oligomer model · Talipov Lab</title>
+<title>Multistate Parabolic Model for Conjugated Oligomers | Talipov Lab</title>
 
 <meta name="theme-color" content="#008800"/>
 
@@ -26,16 +26,34 @@
 <link rel="icon" href="assets/group-logo.png" type="image/png">
 <link rel="stylesheet" href="assets/public.css">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
+<script src="assets/example-links.js?v=20261203" defer></script>
 <script src="assets/public.js" defer></script>
 <script src="assets/katex/katex.min.js" defer></script>
 <script src="assets/katex/contrib/auto-render.min.js" defer></script>
 <script src="assets/math-render.js" defer></script>
 <link rel="stylesheet" href="assets/oligomer/style.css?v=20261203-3">
 <script src="assets/oligomer/core.js" defer></script>
-<script src="assets/oligomer/ui.js?v=20261203-3" defer></script>
+<script src="assets/oligomer/ui.js?v=20261203-discovery" defer></script>
+
+
+
+<link rel="stylesheet" href="assets/discovery.css?v=20261203">
 <link rel="canonical" href="https://talipovlab.github.io/oligomers.html">
-<meta name="description" content="Computational chemistry, research, publications, and interactive teaching tools from the Talipov Lab at New Mexico State University.">
+<meta name="description" content="Calculate charge localization in conjugated oligomers with the multistate parabolic model. Explore chain length, end groups, and published molecular examples.">
 <meta name="robots" content="index,follow">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Multistate Parabolic Model for Conjugated Oligomers | Talipov Lab">
+<meta name="twitter:description" content="Calculate charge localization in conjugated oligomers with the multistate parabolic model. Explore chain length, end groups, and published molecular examples.">
+<meta name="twitter:image" content="https://talipovlab.github.io/assets/group-logo.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Talipov Lab">
+<meta property="og:title" content="Multistate Parabolic Model for Conjugated Oligomers | Talipov Lab">
+<meta property="og:description" content="Calculate charge localization in conjugated oligomers with the multistate parabolic model. Explore chain length, end groups, and published molecular examples.">
+<meta property="og:url" content="https://talipovlab.github.io/oligomers.html">
+<meta property="og:image" content="https://talipovlab.github.io/assets/group-logo.png">
+<meta property="og:image:alt" content="Talipov Lab emblem">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ResearchOrganization", "@id": "https://talipovlab.github.io/#lab", "name": "Talipov Lab", "url": "https://talipovlab.github.io/", "description": "Computational chemistry research group at New Mexico State University.", "sameAs": ["https://github.com/TalipovLab"]}, {"@type": "WebSite", "@id": "https://talipovlab.github.io/#website", "name": "Talipov Lab", "url": "https://talipovlab.github.io/", "publisher": {"@id": "https://talipovlab.github.io/#lab"}, "inLanguage": "en"}, {"@type": "WebPage", "@id": "https://talipovlab.github.io/oligomers.html#webpage", "url": "https://talipovlab.github.io/oligomers.html", "name": "Multistate Parabolic Model for Conjugated Oligomers | Talipov Lab", "description": "Calculate charge localization in conjugated oligomers with the multistate parabolic model. Explore chain length, end groups, and published molecular examples.", "isPartOf": {"@id": "https://talipovlab.github.io/#website"}, "inLanguage": "en", "mainEntity": {"@id": "https://talipovlab.github.io/oligomers.html#application"}}, {"@type": "WebApplication", "@id": "https://talipovlab.github.io/oligomers.html#application", "name": "Multistate oligomer model", "url": "https://talipovlab.github.io/oligomers.html", "description": "Calculate charge localization in conjugated oligomers with the multistate parabolic model. Explore chain length, end groups, and published molecular examples.", "applicationCategory": "EducationalApplication", "applicationSubCategory": "Computational chemistry", "operatingSystem": "Any", "browserRequirements": "Requires a modern browser with JavaScript for calculations. Guides are available as HTML.", "isAccessibleForFree": true, "publisher": {"@id": "https://talipovlab.github.io/#lab"}, "citation": ["https://doi.org/10.1021/jp5082752", "https://doi.org/10.1021/acs.jpcc.4c02528"]}]}</script>
 </head>
 <body id="group-site" class="tg-public">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -62,7 +80,7 @@ Explore how chain length, electronic coupling, and end groups shape the charge d
 </div></div><div class="actions plugin_wrap">
 <p>
 <span class="button "><a href="#oligomer-model" title="world:oligomers ↵" class="wikilink1">Use the calculator</a></span>
-<a href="#how_the_calculation_works" title="world:oligomers ↵" class="wikilink1">How it works</a> · <a href="#development_and_applications" title="world:oligomers ↵" class="wikilink1">Development and applications</a> · <a href="#applications_by_other_research_groups" title="world:oligomers ↵" class="wikilink1">Other research groups</a>
+<a href="#how_the_calculation_works" title="world:oligomers ↵" class="wikilink1">How it works</a> · <a href="#example_directory" title="world:oligomers ↵" class="wikilink1">Example directory</a> · <a href="#development_and_applications" title="world:oligomers ↵" class="wikilink1">Development and applications</a> · <a href="#applications_by_other_research_groups" title="world:oligomers ↵" class="wikilink1">Other research groups</a>
 </p>
 </div><div class="tg-block plugin_wrap" id="oligomer-overview">
 <h2 class="sectionedit12" id="what_is_the_multistate_model">What is the multistate model?</h2>
@@ -275,6 +293,186 @@ Fits a multiparabolic Hamiltonian to the low-energy optical band of linear porph
 
 <p>
 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11726548/" class="urlextern" title="https://pmc.ncbi.nlm.nih.gov/articles/PMC11726548/">Read the open full text</a>
+</p>
+</div><div class="wrap_tool-guide plugin_wrap">
+<h2 class="sectionedit36" id="example_directory">Example directory</h2>
+
+<p>
+These links load the stated single-chain preset, including its structure when available. Changing parameters creates a custom model; a literature example is not a new fit to the modified system. Couplings and end shifts below are in units of λ.
+</p>
+
+<h3 class="sectionedit37" id="uncapped_chain">Uncapped chain</h3>
+
+<p>
+Equivalent monomer units compete between electronic coupling and structural relaxation. The lowest-energy charge distribution lies near the middle of the chain.
+</p>
+
+<p>
+N = 8; couplings = -1; left/right end shifts = 0, 0.
+</p>
+
+<p>
+<a href="oligomers.html?example=balanced" class="wikilink1" title="world:oligomers" data-wiki-id="world:oligomers">Open Uncapped chain</a>
+</p>
+
+<h3 class="sectionedit38" id="weak_coupling">Weak coupling</h3>
+
+<p>
+Weak nearest-neighbor coupling favors charge localization near an individual unit. Several local wells appear; symmetry-related minima can have the same energy.
+</p>
+
+<p>
+N = 8; couplings = -0.15; left/right end shifts = 0, 0.
+</p>
+
+<p>
+<a href="oligomers.html?example=weak" class="wikilink1" title="world:oligomers" data-wiki-id="world:oligomers">Open Weak coupling</a>
+</p>
+
+<h3 class="sectionedit39" id="strong_coupling">Strong coupling</h3>
+
+<p>
+Stronger coupling spreads the charge over more units and lowers the ground-state energy. Compare the effective number of occupied units with the uncapped-chain example.
+</p>
+
+<p>
+N = 8; couplings = -9; left/right end shifts = 0, 0.
+</p>
+
+<p>
+<a href="oligomers.html?example=strong" class="wikilink1" title="world:oligomers" data-wiki-id="world:oligomers">Open Strong coupling</a>
+</p>
+
+<h3 class="sectionedit40" id="one_stabilizing_end">One stabilizing end</h3>
+
+<p>
+Lowering the left terminal site energy draws charge toward that end. A negative end shift stabilizes a charge-localized state; left and right are kept in their physical order.
+</p>
+
+<p>
+N = 8; couplings = -1; left/right end shifts = -2, 0.
+</p>
+
+<p>
+<a href="oligomers.html?example=oneend" class="wikilink1" title="world:oligomers" data-wiki-id="world:oligomers">Open One stabilizing end</a>
+</p>
+
+<h3 class="sectionedit41" id="two_stabilizing_ends">Two stabilizing ends</h3>
+
+<p>
+Equivalent stabilizing ends can create two equally deep wells. The displayed charge distribution belongs to one minimum, not an average of the two; move the coordinate to inspect the other.
+</p>
+
+<p>
+N = 8; couplings = -1; left/right end shifts = -2, -2.
+</p>
+
+<p>
+<a href="oligomers.html?example=twoends" class="wikilink1" title="world:oligomers" data-wiki-id="world:oligomers">Open Two stabilizing ends</a>
+</p>
+
+<h3 class="sectionedit42" id="beyond_nearest_neighbors">Beyond nearest neighbors</h3>
+
+<p>
+The second coupling links units two positions apart. Compare with the uncapped chain to see how longer-range electronic interaction changes the distribution and energy curves.
+</p>
+
+<p>
+N = 8; couplings = -1, -0.3; left/right end shifts = 0, 0.
+</p>
+
+<p>
+<a href="oligomers.html?example=longrange" class="wikilink1" title="world:oligomers" data-wiki-id="world:oligomers">Open Beyond nearest neighbors</a>
+</p>
+
+<h3 class="sectionedit43" id="polyphenylene_h_ends">Polyphenylene · H ends</h3>
+
+<p>
+Hydrogen-terminated poly-p-phenylene radical cation. The published coupling magnitude is |V| / λ = 9, with no terminal energy offset. One model site is one phenylene ring.
+</p>
+
+<p>
+N = 8; couplings = -9; left/right end shifts = 0, 0.
+</p>
+
+<p>
+Published model parameters; N = 8 is one member of the modeled N = 2–10 series. Negative V is the equivalent sign convention used here for an open chain with nearest-neighbor coupling.
+</p>
+
+<p>
+<a href="oligomers.html?example=pph" class="wikilink1" title="world:oligomers" data-wiki-id="world:oligomers">Open Polyphenylene · H ends</a> · <a href="https://doi.org/10.1021/jp5082752" class="urlextern" title="https://doi.org/10.1021/jp5082752">Talipov et al., 2014 · Fig. 8</a>
+</p>
+
+<h3 class="sectionedit44" id="polyphenylene_alkyl_ends">Polyphenylene · alkyl ends</h3>
+
+<p>
+Iso-alkyl-capped poly-p-phenylene radical cation. The paper uses |V| / λ = 9 and a terminal stabilization of 3.7 λ at each end. At N = 8, two shallow symmetry-related wells begin to appear.
+</p>
+
+<p>
+N = 8; couplings = -9; left/right end shifts = -3.7, -3.7.
+</p>
+
+<p>
+Published model parameters. The paper models N = 2–10; the experimentally accessible alkyl-capped series reached N = 7. N = 8 is a modeled member.
+</p>
+
+<p>
+<a href="oligomers.html?example=ppalkyl" class="wikilink1" title="world:oligomers" data-wiki-id="world:oligomers">Open Polyphenylene · alkyl ends</a> · <a href="https://doi.org/10.1021/jp5082752" class="urlextern" title="https://doi.org/10.1021/jp5082752">Talipov et al., 2014 · Fig. 8</a>
+</p>
+
+<h3 class="sectionedit45" id="polyphenylene_alkoxy_ends">Polyphenylene · alkoxy ends</h3>
+
+<p>
+Iso-alkoxy-capped poly-p-phenylene radical cation. With |V| / λ = 9 and terminal stabilization of 8.5 λ, the ground-state charge favors one end. The other end gives a symmetry-equivalent minimum.
+</p>
+
+<p>
+N = 6; couplings = -9; left/right end shifts = -8.5, -8.5.
+</p>
+
+<p>
+Published model parameters. The paper models N = 2–10 and reports synthesis of the alkoxy-capped N = 2–7 series. Here stabilization is entered as negative end shifts.
+</p>
+
+<p>
+<a href="oligomers.html?example=ppalkoxy" class="wikilink1" title="world:oligomers" data-wiki-id="world:oligomers">Open Polyphenylene · alkoxy ends</a> · <a href="https://doi.org/10.1021/jp5082752" class="urlextern" title="https://doi.org/10.1021/jp5082752">Talipov et al., 2014 · Fig. 8</a>
+</p>
+
+<h3 class="sectionedit46" id="porphyrin_wire_cation">Porphyrin wire · cation</h3>
+
+<p>
+Linear butadiyne-linked zinc-porphyrin radical cation. This example uses |V| / λ = 1.2, a representative value within the reported 1.0–1.4 range. One whole porphyrin is one model site.
+</p>
+
+<p>
+N = 6; couplings = -1.2; left/right end shifts = 0, 0.
+</p>
+
+<p>
+Representative literature value, not a new fit. The original optical analysis reports |V| / λ = 1.0–1.4; all site energies were taken equal. Negative nearest-neighbor V gives the same energies and populations as positive V in an open chain.
+</p>
+
+<p>
+<a href="oligomers.html?example=porcation" class="wikilink1" title="world:oligomers" data-wiki-id="world:oligomers">Open Porphyrin wire · cation</a> · <a href="https://doi.org/10.1021/jacs.7b05386" class="urlextern" title="https://doi.org/10.1021/jacs.7b05386">Peeks, Tait et al., 2017</a>
+</p>
+
+<h3 class="sectionedit47" id="porphyrin_wire_anion">Porphyrin wire · anion</h3>
+
+<p>
+Linear butadiyne-linked zinc-porphyrin radical anion. The reported fit gives |V| / λ = 0.83. Compare its charge distribution with the cation example for the same type of molecular backbone.
+</p>
+
+<p>
+N = 6; couplings = -0.83; left/right end shifts = 0, 0.
+</p>
+
+<p>
+Reported nearest-neighbor coupling ratio from the optical fit, with equal site energies. This tool displays a vertical gap at the selected ground-state coordinate; it does not redo the paper’s fitting procedure or simulate thermal polaron migration.
+</p>
+
+<p>
+<a href="oligomers.html?example=poranion" class="wikilink1" title="world:oligomers" data-wiki-id="world:oligomers">Open Porphyrin wire · anion</a> · <a href="https://doi.org/10.1021/jacs.4c14161" class="urlextern" title="https://doi.org/10.1021/jacs.4c14161">Hergenhahn et al., 2025</a>
 </p>
 </div>
 <p>
