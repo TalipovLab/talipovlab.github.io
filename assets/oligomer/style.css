@@ -90,11 +90,9 @@
 #group-site .tg-oligomer-model .om-panel-body{padding:.75rem .9rem}
 #group-site .tg-oligomer-model button{font-size:.875rem;min-height:32px;padding:.3rem .6rem;line-height:1.4}
 #group-site .tg-oligomer-model .om-fields{display:flex;flex-wrap:wrap;align-items:start;gap:.6rem .8rem;margin:.75rem 0 .4rem}
-#group-site .tg-oligomer-model .om-fields>label{flex:0 1 9rem;min-width:0;font-size:.875rem;line-height:1.4}
-#group-site .tg-oligomer-model .om-fields>label:first-child{flex-basis:12rem}
-#group-site .tg-oligomer-model #om-n-label{flex-basis:9rem}
-#group-site .tg-oligomer-model #om-low-label,#group-site .tg-oligomer-model #om-high-label{flex-basis:7rem}
-#group-site .tg-oligomer-model .om-fields>.om-wide{flex:1 1 14rem;max-width:24rem}
+#group-site .tg-oligomer-model .om-fields>label{flex:0 0 auto;width:max-content;max-width:100%;min-width:0;font-size:.875rem;line-height:1.4}
+#group-site .tg-oligomer-model .om-fields>label:first-child,#group-site .tg-oligomer-model #om-n-label,#group-site .tg-oligomer-model #om-low-label,#group-site .tg-oligomer-model #om-high-label{flex-basis:auto}
+#group-site .tg-oligomer-model .om-fields>.om-wide{flex:0 1 auto;width:max-content;max-width:100%}
 #group-site .tg-oligomer-model input:not([type=range]),#group-site .tg-oligomer-model select{font-size:1rem;line-height:1.3;padding:.2rem .5rem;min-height:32px;height:32px;margin-top:.2rem}
 #group-site .tg-oligomer-model .om-description{padding:.4rem .65rem;margin:.5rem 0;font-size:1rem}
 #group-site .tg-oligomer-model .om-example-library{border-bottom:1px solid var(--om-line);padding:0 0 .4rem;margin:0 0 .5rem}
@@ -112,9 +110,13 @@
 #group-site .tg-oligomer-model .om-metrics{margin:.7rem 0}
 #group-site .tg-oligomer-model .om-metrics>div{padding:.5rem .7rem}
 #group-site .tg-oligomer-model .om-metrics strong{font-size:1.25rem}
+/* Field boxes fit their values independently of their label widths. */
+#group-site .tg-oligomer-model .om-fields input[type=number]{width:10ch;max-width:100%}
+#group-site .tg-oligomer-model .om-fields #om-n,#group-site .tg-oligomer-model .om-fields #om-low,#group-site .tg-oligomer-model .om-fields #om-high{width:7ch}
+#group-site .tg-oligomer-model .om-fields #om-couplings{width:22ch;max-width:100%}
+#group-site .tg-oligomer-model .om-fields select{width:auto;max-width:100%}
 @media(max-width:600px){
- #group-site .tg-oligomer-model .om-fields>label,#group-site .tg-oligomer-model #om-n-label,#group-site .tg-oligomer-model #om-low-label,#group-site .tg-oligomer-model #om-high-label{flex:1 1 calc(50% - .8rem)}
- #group-site .tg-oligomer-model .om-fields>label:first-child,#group-site .tg-oligomer-model .om-fields>.om-wide{flex-basis:100%;max-width:none}
+ #group-site .tg-oligomer-model .om-fields{gap:.65rem 1rem}
  #group-site .tg-oligomer-model .om-panel-body{padding:.6rem .7rem}
 }
 @media(pointer:coarse){
