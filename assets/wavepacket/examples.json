@@ -70,6 +70,17 @@
           "view": "expand"
         }
       }
+    },
+    "realSystem": {
+      "title": "An atom released from an optical trap",
+      "connection": "After a single cold atom is released from a nearly harmonic optical trap, its motional wavepacket expands during free flight. Here x is one component of the atom's position and m is its atomic mass. A prepared position–momentum correlation can make the packet first focus and then expand, as in the chirped scenario.",
+      "scope": "This describes one motional coordinate after the trap is switched off. The state preparation, trap switching, gravity, and interactions in an atom cloud are outside this preset; a uniform gravitational acceleration can be removed by using a freely falling frame.",
+      "references": [
+        {
+          "label": "Lienhard et al. (2025): single-atom motional squeezing and free-flight expansion",
+          "url": "https://arxiv.org/abs/2505.10092"
+        }
+      ]
     }
   },
   "coherent": {
@@ -91,6 +102,17 @@
       "regionA": -1,
       "regionB": 1,
       "boundary": "walls"
+    },
+    "realSystem": {
+      "title": "A vibrating HCl bond",
+      "connection": "Near its equilibrium length, a molecular bond has an approximately quadratic potential. For HCl, x can represent the change in H–Cl distance and m the reduced nuclear mass. A coherently displaced vibrational state oscillates about equilibrium, like the packet shown here.",
+      "scope": "The harmonic approximation is useful for small bond displacements. Real molecular potentials are anharmonic, so larger excitations change the spacing of vibrational levels and can lead to dissociation. The present dimensionless settings are illustrative; matching HCl requires its reduced mass and spectroscopic constants.",
+      "references": [
+        {
+          "label": "NIST Chemistry WebBook: HCl diatomic spectroscopic constants",
+          "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7647010&Mask=1000"
+        }
+      ]
     }
   },
   "squeezed": {
@@ -112,6 +134,17 @@
       "regionA": -1,
       "regionB": 1,
       "boundary": "walls"
+    },
+    "realSystem": {
+      "title": "Squeezed motion of a trapped beryllium ion",
+      "connection": "The motion of a trapped ⁹Be⁺ ion is approximately harmonic along each trap axis. Experiments have prepared coherent and squeezed motional states: reducing the position uncertainty increases the conjugate momentum uncertainty, and the position width then breathes in time. Here x is the ion's displacement along one axis.",
+      "scope": "The preset propagates an already prepared motional state in an ideal harmonic potential. It does not model the laser pulses, electronic levels, readout, or heating of the experimental ion.",
+      "references": [
+        {
+          "label": "Meekhof et al. (1996): nonclassical motional states of a trapped atom",
+          "url": "https://doi.org/10.1103/PhysRevLett.76.1796"
+        }
+      ]
     }
   },
   "barrier": {
@@ -133,6 +166,17 @@
       "regionA": -0.5,
       "regionB": 0.5,
       "boundary": "absorbing"
+    },
+    "realSystem": {
+      "title": "Electron tunneling across a vacuum gap",
+      "connection": "Electrons can tunnel through the gap between a scanning tunneling microscope tip and a sample. A one-dimensional barrier illustrates the exponential suppression with barrier width and the separation into reflected and transmitted wavepackets. Here x runs across the gap and m is the electron mass.",
+      "scope": "The rectangular barrier is an idealization of the gap potential. Predicting an STM current also requires the bias, electrode electronic states, and their occupations. This packet calculation illustrates tunneling probability rather than an experimental current.",
+      "references": [
+        {
+          "label": "Binnig et al. (1982): surface studies by scanning tunneling microscopy",
+          "url": "https://doi.org/10.1103/PhysRevLett.49.57"
+        }
+      ]
     }
   },
   "doublewell": {
@@ -179,6 +223,17 @@
       ],
       "note": "Wells at x = −2 and +2; central barrier V(0) = 0.8. Zoomed plot: higher potential values are clipped. The calculation still spans x = −10 to 10.",
       "fullNote": "Full domain: the tall outer potential compresses the central barrier. Choose Wells & barrier to inspect its shape."
+    },
+    "realSystem": {
+      "title": "Ammonia umbrella inversion",
+      "connection": "NH₃ has two equivalent pyramidal arrangements, with nitrogen on opposite sides of the plane of the three hydrogen atoms. A double-well potential along the umbrella inversion coordinate captures the barrier between them and the tunneling splitting of paired vibrational levels. Here x is a collective molecular coordinate, with an effective nuclear mass.",
+      "scope": "The displayed quartic potential and starting Gaussian illustrate double-well dynamics. Quantitative ammonia inversion needs a fitted potential, a suitable effective mass or kinetic operator, and a state consistent with its vibrational levels. The present oscillation time is not an ammonia prediction.",
+      "references": [
+        {
+          "label": "Dennison and Uhlenbeck (1932): the two-minima problem and ammonia",
+          "url": "https://doi.org/10.1103/PhysRev.41.313"
+        }
+      ]
     }
   },
   "box": {
@@ -198,6 +253,17 @@
       "regionA": -1,
       "regionB": 1,
       "boundary": "walls"
+    },
+    "realSystem": {
+      "title": "An electron confined in a semiconductor quantum well",
+      "connection": "A thin GaAs layer between AlGaAs barriers confines carrier motion across the layer into discrete levels. A coherent superposition of two such levels has a time-dependent probability density. The box is the ideal limit of very high barriers; x is the coordinate across the layer and m represents the carrier's effective mass.",
+      "scope": "Real heterostructures have finite band offsets and material-dependent effective masses. Their level spacing and leakage differ from an infinite box. This preset demonstrates confinement and phase beating; its two-state initial superposition would require coherent preparation.",
+      "references": [
+        {
+          "label": "Dingle, Wiegmann, and Henry (1974): confined carriers in GaAs/AlGaAs heterostructures",
+          "url": "https://doi.org/10.1103/PhysRevLett.33.827"
+        }
+      ]
     }
   },
   "interference": {
@@ -217,6 +283,17 @@
       "regionA": -1,
       "regionB": 1,
       "boundary": "absorbing"
+    },
+    "realSystem": {
+      "title": "Recombining paths of an atom interferometer",
+      "connection": "Atom interferometers coherently split an atomic wavefunction into paths and later recombine them. Where components with different momenta overlap, their relative phase determines the interference pattern. The two packets here represent coherent parts of one atom's motional state.",
+      "scope": "This is a local illustration of wavepacket overlap. A complete interferometer also needs the splitting and redirecting pulses, external forces, and the measured output. Two independently prepared particles do not automatically share the relative phase assumed here.",
+      "references": [
+        {
+          "label": "Kasevich and Chu (1991): atomic interferometry using stimulated Raman transitions",
+          "url": "https://doi.org/10.1103/PhysRevLett.67.181"
+        }
+      ]
     }
   }
 }

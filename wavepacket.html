@@ -54,9 +54,9 @@
 
 
 
-<link rel="stylesheet" href="assets/wavepacket/style.css?v=20261204-6">
+<link rel="stylesheet" href="assets/wavepacket/style.css?v=20261206-real-systems">
 <script src="assets/wavepacket/core.js?v=20261204-3" defer></script>
-<script src="assets/wavepacket/ui.js?v=20261204-9" defer></script>
+<script src="assets/wavepacket/ui.js?v=20261206-real-systems" defer></script>
 
 
 
@@ -194,7 +194,7 @@ Choose a potential and starting wavefunction, then watch quantum spreading, moti
 </p>
 </div></div>
 <p>
-<a href="#wavepacket-model" title="world:wavepacket ↵" class="wikilink1">Use the simulator</a> · <a href="#the_model" title="world:wavepacket ↵" class="wikilink1">Model and equations</a> · <a href="#worked_examples" title="world:wavepacket ↵" class="wikilink1">Worked examples</a> · <a href="#numerical_method_and_limits" title="world:wavepacket ↵" class="wikilink1">Numerical method and limits</a>
+<a href="#wavepacket-model" title="world:wavepacket ↵" class="wikilink1">Use the simulator</a> · <a href="#the_model" title="world:wavepacket ↵" class="wikilink1">Model and equations</a> · <a href="#worked_examples" title="world:wavepacket ↵" class="wikilink1">Examples and real systems</a> · <a href="#numerical_method_and_limits" title="world:wavepacket ↵" class="wikilink1">Numerical method and limits</a>
 </p>
 <div class="tg-block plugin_wrap" id="wavepacket-model">
 <p>
@@ -313,10 +313,17 @@ Expressions accept x, pi, e, arithmetic, parentheses, comparisons, and the funct
 
 <h2 class="sectionedit17" id="worked_examples">Worked examples</h2>
 
+<p>
+These presets connect simple quantum models to real systems. Their current parameters are illustrative reduced-unit values. To predict a particular experiment, identify the physical coordinate, choose the appropriate mass and units, fit the potential, and prepare a suitable initial state. Each example below explains that connection and the scope of the approximation.
+</p>
+
 <h3 class="sectionedit18" id="free_spreading">Free spreading</h3>
 
 <p>
-A localized Gaussian contains a range of momenta and therefore spreads even when V(x) = 0. This example uses the exact solution on the entire infinite line: there are no walls, absorbers, or periodic wraparound. The view expands as the packet travels; choose Fixed view to let it leave the screen. Total probability and the displayed mean, width, and energy always include the whole packet.
+A localized Gaussian contains a range of momenta and therefore spreads even when V(x) = 0. This example uses the exact solution on the entire infinite line: there are no walls, absorbers, or periodic wraparound. The view expands as the packet travels; choose Fixed view to let it leave the screen. Total probability and the displayed mean, width, and energy always include the whole packet.</p>
+<p><strong>Real system: An atom released from an optical trap.</strong> After a single cold atom is released from a nearly harmonic optical trap, its motional wavepacket expands during free flight. Here x is one component of the atom&#x27;s position and m is its atomic mass. A prepared position–momentum correlation can make the packet first focus and then expand, as in the chirped scenario.</p>
+<p><strong>Model scope.</strong> This describes one motional coordinate after the trap is switched off. The state preparation, trap switching, gravity, and interactions in an atom cloud are outside this preset; a uniform gravitational acceleration can be removed by using a freely falling frame.</p>
+<p><a href="https://arxiv.org/abs/2505.10092" class="urlextern">Lienhard et al. (2025): single-atom motional squeezing and free-flight expansion</a>
 </p>
 
 <p>
@@ -350,7 +357,10 @@ It decreases from \(\sigma_x(0)=1\) to \(\sigma_x(0.8)=1/\sqrt{5}\approx0.447\),
 <h3 class="sectionedit19" id="harmonic_motion">Harmonic motion</h3>
 
 <p>
-A displaced Gaussian with the harmonic-oscillator ground-state width oscillates without changing shape in the continuum model. Here V = x²/2 and m = 1, so its center completes a cycle in 2π time units. The real and imaginary components evolve even when the density keeps its shape.
+A displaced Gaussian with the harmonic-oscillator ground-state width oscillates without changing shape in the continuum model. Here V = x²/2 and m = 1, so its center completes a cycle in 2π time units. The real and imaginary components evolve even when the density keeps its shape.</p>
+<p><strong>Real system: A vibrating HCl bond.</strong> Near its equilibrium length, a molecular bond has an approximately quadratic potential. For HCl, x can represent the change in H–Cl distance and m the reduced nuclear mass. A coherently displaced vibrational state oscillates about equilibrium, like the packet shown here.</p>
+<p><strong>Model scope.</strong> The harmonic approximation is useful for small bond displacements. Real molecular potentials are anharmonic, so larger excitations change the spacing of vibrational levels and can lead to dissociation. The present dimensionless settings are illustrative; matching HCl requires its reduced mass and spectroscopic constants.</p>
+<p><a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C7647010&amp;Mask=1000" class="urlextern">NIST Chemistry WebBook: HCl diatomic spectroscopic constants</a>
 </p>
 
 <p>
@@ -360,7 +370,10 @@ A displaced Gaussian with the harmonic-oscillator ground-state width oscillates 
 <h3 class="sectionedit20" id="squeezed_packet">Squeezed packet</h3>
 
 <p>
-This Gaussian starts narrower than the harmonic ground state. Its density alternately broadens and narrows while its center oscillates. The width repeats twice per center-of-mass cycle. Compare it with the harmonic-motion example at the same potential.
+This Gaussian starts narrower than the harmonic ground state. Its density alternately broadens and narrows while its center oscillates. The width repeats twice per center-of-mass cycle. Compare it with the harmonic-motion example at the same potential.</p>
+<p><strong>Real system: Squeezed motion of a trapped beryllium ion.</strong> The motion of a trapped ⁹Be⁺ ion is approximately harmonic along each trap axis. Experiments have prepared coherent and squeezed motional states: reducing the position uncertainty increases the conjugate momentum uncertainty, and the position width then breathes in time. Here x is the ion&#x27;s displacement along one axis.</p>
+<p><strong>Model scope.</strong> The preset propagates an already prepared motional state in an ideal harmonic potential. It does not model the laser pulses, electronic levels, readout, or heating of the experimental ion.</p>
+<p><a href="https://doi.org/10.1103/PhysRevLett.76.1796" class="urlextern">Meekhof et al. (1996): nonclassical motional states of a trapped atom</a>
 </p>
 
 <p>
@@ -370,7 +383,10 @@ This Gaussian starts narrower than the harmonic ground state. Its density altern
 <h3 class="sectionedit21" id="barrier_tunneling">Barrier tunneling</h3>
 
 <p>
-A packet approaches a rectangular barrier from the left and splits into reflected and transmitted parts. Its mean energy is below the barrier height, but the packet contains a range of momenta. The probabilities on either side become scattering estimates only after the packets separate and before appreciable absorption at the edges. The shaded edge zones remove outgoing amplitude; the absorbed fraction is reported separately.
+A packet approaches a rectangular barrier from the left and splits into reflected and transmitted parts. Its mean energy is below the barrier height, but the packet contains a range of momenta. The probabilities on either side become scattering estimates only after the packets separate and before appreciable absorption at the edges. The shaded edge zones remove outgoing amplitude; the absorbed fraction is reported separately.</p>
+<p><strong>Real system: Electron tunneling across a vacuum gap.</strong> Electrons can tunnel through the gap between a scanning tunneling microscope tip and a sample. A one-dimensional barrier illustrates the exponential suppression with barrier width and the separation into reflected and transmitted wavepackets. Here x runs across the gap and m is the electron mass.</p>
+<p><strong>Model scope.</strong> The rectangular barrier is an idealization of the gap potential. Predicting an STM current also requires the bias, electrode electronic states, and their occupations. This packet calculation illustrates tunneling probability rather than an experimental current.</p>
+<p><a href="https://doi.org/10.1103/PhysRevLett.49.57" class="urlextern">Binnig et al. (1982): surface studies by scanning tunneling microscopy</a>
 </p>
 
 <p>
@@ -380,7 +396,10 @@ A packet approaches a rectangular barrier from the left and splits into reflecte
 <h3 class="sectionedit22" id="double_well">Double well</h3>
 
 <p>
-A Gaussian begins near the left minimum of a symmetric double-well potential. The initial state mixes several energy eigenstates, so population transfer between the wells includes beating and changes in shape. This is not an exact two-state tunneling model. The plot starts zoomed in on the two minima at x = ±2 and the central barrier of height 0.8. Switch Plot to Full domain to see the full potential; this changes only the display.
+A Gaussian begins near the left minimum of a symmetric double-well potential. The initial state mixes several energy eigenstates, so population transfer between the wells includes beating and changes in shape. This is not an exact two-state tunneling model. The plot starts zoomed in on the two minima at x = ±2 and the central barrier of height 0.8. Switch Plot to Full domain to see the full potential; this changes only the display.</p>
+<p><strong>Real system: Ammonia umbrella inversion.</strong> NH₃ has two equivalent pyramidal arrangements, with nitrogen on opposite sides of the plane of the three hydrogen atoms. A double-well potential along the umbrella inversion coordinate captures the barrier between them and the tunneling splitting of paired vibrational levels. Here x is a collective molecular coordinate, with an effective nuclear mass.</p>
+<p><strong>Model scope.</strong> The displayed quartic potential and starting Gaussian illustrate double-well dynamics. Quantitative ammonia inversion needs a fitted potential, a suitable effective mass or kinetic operator, and a state consistent with its vibrational levels. The present oscillation time is not an ammonia prediction.</p>
+<p><a href="https://doi.org/10.1103/PhysRev.41.313" class="urlextern">Dennison and Uhlenbeck (1932): the two-minima problem and ammonia</a>
 </p>
 
 <p>
@@ -390,7 +409,10 @@ A Gaussian begins near the left minimum of a symmetric double-well potential. Th
 <h3 class="sectionedit23" id="box-state_interference">Box-state interference</h3>
 
 <p>
-The starting wavefunction combines the first two stationary states of a box. Each component has a fixed density, but their relative phase changes, making the combined probability density oscillate. Try keeping just the first sine term: its density remains stationary even as the complex wavefunction rotates.
+The starting wavefunction combines the first two stationary states of a box. Each component has a fixed density, but their relative phase changes, making the combined probability density oscillate. Try keeping just the first sine term: its density remains stationary even as the complex wavefunction rotates.</p>
+<p><strong>Real system: An electron confined in a semiconductor quantum well.</strong> A thin GaAs layer between AlGaAs barriers confines carrier motion across the layer into discrete levels. A coherent superposition of two such levels has a time-dependent probability density. The box is the ideal limit of very high barriers; x is the coordinate across the layer and m represents the carrier&#x27;s effective mass.</p>
+<p><strong>Model scope.</strong> Real heterostructures have finite band offsets and material-dependent effective masses. Their level spacing and leakage differ from an infinite box. This preset demonstrates confinement and phase beating; its two-state initial superposition would require coherent preparation.</p>
+<p><a href="https://doi.org/10.1103/PhysRevLett.33.827" class="urlextern">Dingle, Wiegmann, and Henry (1974): confined carriers in GaAs/AlGaAs heterostructures</a>
 </p>
 
 <p>
@@ -400,7 +422,10 @@ The starting wavefunction combines the first two stationary states of a box. Eac
 <h3 class="sectionedit24" id="counterpropagating_packets">Counterpropagating packets</h3>
 
 <p>
-Two parts of one coherent wavefunction move toward each other, overlap to produce fringes, and pass through. This is single-particle superposition, not a collision between two interacting particles. Changing the relative phase shifts the interference fringes. Absorbing edges remove outgoing amplitude after it leaves the central region.
+Two parts of one coherent wavefunction move toward each other, overlap to produce fringes, and pass through. This is single-particle superposition, not a collision between two interacting particles. Changing the relative phase shifts the interference fringes. Absorbing edges remove outgoing amplitude after it leaves the central region.</p>
+<p><strong>Real system: Recombining paths of an atom interferometer.</strong> Atom interferometers coherently split an atomic wavefunction into paths and later recombine them. Where components with different momenta overlap, their relative phase determines the interference pattern. The two packets here represent coherent parts of one atom&#x27;s motional state.</p>
+<p><strong>Model scope.</strong> This is a local illustration of wavepacket overlap. A complete interferometer also needs the splitting and redirecting pulses, external forces, and the measured output. Two independently prepared particles do not automatically share the relative phase assumed here.</p>
+<p><a href="https://doi.org/10.1103/PhysRevLett.67.181" class="urlextern">Kasevich and Chu (1991): atomic interferometry using stimulated Raman transitions</a>
 </p>
 
 <p>
