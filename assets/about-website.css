@@ -1,0 +1,25 @@
+#group-site :is(.about-page,.wrap_about-page){max-width:960px;margin:0 auto;padding-bottom:50px}
+#group-site :is(.about-page,.wrap_about-page) .page-intro{max-width:900px;padding-bottom:26px}
+#group-site :is(.about-page,.wrap_about-page) .page-intro h1{max-width:800px}
+#group-site :is(.about-page,.wrap_about-page) :is(.about-byline,.wrap_about-byline){font-size:13px;color:#626966;margin:22px 0 0}
+#group-site :is(.about-opening,.wrap_about-opening),#group-site :is(.about-section,.wrap_about-section),#group-site :is(.about-source-note,.wrap_about-source-note){max-width:790px}
+#group-site :is(.about-page,.wrap_about-page) p,#group-site :is(.about-page,.wrap_about-page) li{line-height:1.75}
+#group-site :is(.about-page,.wrap_about-page) a{color:#315d25;text-decoration:underline;text-underline-offset:3px}
+#group-site :is(.about-jumps,.wrap_about-jumps){display:flex;flex-wrap:wrap;gap:8px 24px;border-top:1px solid #dce3db;border-bottom:1px solid #dce3db;padding:16px 0;margin:28px 0 40px;max-width:790px;font-size:14px}
+#group-site :is(.about-jumps,.wrap_about-jumps) p{margin:0}
+#group-site :is(.about-section,.wrap_about-section){margin:0 0 42px}
+#group-site :is(.about-section,.wrap_about-section) h2{font-size:clamp(25px,2.5vw,31px);line-height:1.22;letter-spacing:-.02em;margin:0 0 20px}
+#group-site :is(.about-steps,.wrap_about-steps){margin:20px 0}
+#group-site ol:is(.about-steps,.wrap_about-steps),#group-site :is(.about-steps,.wrap_about-steps) ol{list-style:decimal outside;padding-left:1.6em}
+#group-site :is(.about-steps,.wrap_about-steps) li{display:list-item;list-style:decimal outside;margin:0 0 15px;padding-left:.3em}
+#group-site :is(.about-disclosure,.wrap_about-disclosure){background:#f0f3ed;border-left:3px solid #638252;padding:22px 26px;margin:26px 0}
+#group-site :is(.about-disclosure,.wrap_about-disclosure) p{margin:0}
+#group-site :is(.about-source-note,.wrap_about-source-note){font-size:13px;color:#626966;border-top:1px solid #dce3db;padding-top:22px}
+#group-site .footer-bottom a[href="about-this-website.html"]{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:650px){
+ #group-site :is(.about-page,.wrap_about-page){padding-bottom:25px}
+ #group-site :is(.about-page,.wrap_about-page) .page-intro h1{font-size:36px}
+ #group-site :is(.about-jumps,.wrap_about-jumps){gap:8px 20px;margin:24px 0 32px;font-size:13px}
+ #group-site :is(.about-disclosure,.wrap_about-disclosure){padding:18px 19px}
+ #group-site :is(.about-section,.wrap_about-section){margin-bottom:34px}
+}
