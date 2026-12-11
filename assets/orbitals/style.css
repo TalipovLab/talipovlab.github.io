@@ -1,0 +1,247 @@
+#group-site #orbital-app{--page:#ffffff;--panel:#f5f8f3;--ink:#27312d;--muted:#53604f;--axis:#53604f;--rule:#cbd5c8;--green:#3e6534;--blue:#3e6534;--gold:#a43c68;--positive:#3e6534;--negative:#a43c68;--red:#386a91;--font:system-ui,-apple-system,"Segoe UI",sans-serif;--math:"STIX Two Math","Cambria Math",Cambria,Georgia,serif;color-scheme:light}
+#group-site #orbital-app *{box-sizing:border-box}
+#group-site #orbital-app{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 var(--font);-webkit-font-smoothing:antialiased}
+#group-site #orbital-app button,#group-site #orbital-app input,#group-site #orbital-app select{font:inherit;color:inherit}
+#group-site #orbital-app button,#group-site #orbital-app select{cursor:pointer}
+#group-site #orbital-app button:disabled{cursor:default;opacity:.4}
+#group-site #orbital-app button,#group-site #orbital-app input,#group-site #orbital-app select,#group-site #orbital-app summary{-webkit-tap-highlight-color:transparent}
+#group-site #orbital-app :focus-visible{outline:3px solid #a43c68;outline-offset:3px}
+#group-site #orbital-app [hidden]{display:none!important}
+#group-site #orbital-app .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#group-site #orbital-app a{color:#355b2d;text-underline-offset:.18em}
+#group-site #orbital-app .skip-link{position:absolute;left:12px;top:-100px;background:white;padding:8px;z-index:20}
+#group-site #orbital-app .skip-link:focus{top:8px}
+#group-site #orbital-app .wrap{max-width:1320px;margin:auto;padding:22px max(18px,env(safe-area-inset-right)) 45px max(18px,env(safe-area-inset-left))}
+#group-site #orbital-app .head{margin-bottom:16px}
+#group-site #orbital-app .eyebrow{font-size:12px;color:var(--muted);margin:0 0 9px}
+#group-site #orbital-app .eyebrow a{font-weight:650;text-decoration:none}
+#group-site #orbital-app .eyebrow span{margin:0 8px;color:#8c9c87}
+#group-site #orbital-app h1{font-size:32px;line-height:1.2;margin:0 0 7px;font-weight:650;letter-spacing:-.02em}
+#group-site #orbital-app .intro{margin:0 0 13px;color:var(--muted);font-size:15px}
+#group-site #orbital-app .separation{display:flex;align-items:center;flex-wrap:wrap;gap:5px 25px;border-left:3px solid #a43c68;padding:7px 12px;background:#f8f5f7}
+#group-site #orbital-app .separation p{margin:0}
+#group-site #orbital-app .separation>p{font-size:13px;color:var(--muted)}
+#group-site #orbital-app .formula{font:22px/1.45 var(--math)}
+#group-site #orbital-app math{font-family:var(--math);font-size:1.15em}
+#group-site #orbital-app .formula math{font-size:1em}
+#group-site #orbital-app sub,#group-site #orbital-app sup{font-size:.72em;line-height:0}
+#group-site #orbital-app .math{font-family:var(--math);font-style:italic}
+#group-site #orbital-app .panel{border:1px solid var(--rule);border-radius:5px;min-width:0;background:#fff;overflow:hidden}
+#group-site #orbital-app .panel>summary{padding:8px 12px;background:#f3f6f1;color:var(--ink);font-size:15px;font-weight:650;cursor:pointer}
+#group-site #orbital-app .panel[open]>summary{border-bottom:1px solid var(--rule)}
+#group-site #orbital-app summary::marker{color:var(--green)}
+#group-site #orbital-app .setup>summary{padding:7px 12px}
+#group-site #orbital-app .setup>summary span{font-weight:400;color:var(--muted);font-size:13px;margin-left:12px}
+#group-site #orbital-app .setup-body{padding:10px 12px}
+#group-site #orbital-app .quantum-controls{display:grid;grid-template-columns:16px 1fr;align-items:center;gap:5px 9px;max-width:580px}
+#group-site #orbital-app .seg{display:flex;gap:4px;flex-wrap:wrap}
+#group-site #orbital-app .seg button,#group-site #orbital-app .btn,#group-site #orbital-app select{min-height:32px;padding:3px 9px;border:1px solid #8c9c87;background:#fff;border-radius:4px;font-size:13px;line-height:1.4}
+#group-site #orbital-app .seg button,#group-site #orbital-app .btn{color:#355b2d}
+#group-site #orbital-app .seg button{min-width:32px}
+#group-site #orbital-app .seg [aria-checked=true],#group-site #orbital-app .btn[aria-pressed=true],#group-site #orbital-app .primary{background:var(--green);color:#fff;border-color:var(--green);font-weight:650}
+#group-site #orbital-app .seg .letter{font:italic 14px var(--math);margin-left:4px}
+#group-site #orbital-app .btn:hover,#group-site #orbital-app .seg button:hover:not(:disabled){background:#eef4ea;border-color:var(--green);color:#27312d}
+#group-site #orbital-app select:hover{border-color:var(--green)}
+#group-site #orbital-app input[type=range]{accent-color:var(--green);min-width:40px;margin:0;height:25px}
+#group-site #orbital-app input[type=checkbox]{accent-color:var(--green)}
+#group-site #orbital-app select{max-width:260px}
+#group-site #orbital-app input[type=number]{width:78px;height:32px;background:#fff;border:1px solid #8c9c87;border-radius:4px;padding:4px 7px;font-size:14px}
+#group-site #orbital-app .controls{display:flex;flex-wrap:wrap;align-items:center;gap:9px 16px;margin-top:12px}
+#group-site #orbital-app .controls label,#group-site #orbital-app .options-inner label,#group-site #orbital-app .display-controls label{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted)}
+#group-site #orbital-app .iso{margin-left:auto}
+#group-site #orbital-app .iso input{width:110px}
+#group-site #orbital-app .iso output{color:var(--ink);min-width:32px;font-variant-numeric:tabular-nums}
+#group-site #orbital-app .basis-note{font-size:12px;color:var(--muted);margin:9px 0 5px;max-width:105ch}
+#group-site #orbital-app .view-options{margin:4px 0 0;font-size:13px}
+#group-site #orbital-app .view-options summary{cursor:pointer;color:#355b2d;width:fit-content}
+#group-site #orbital-app .options-inner{display:flex;gap:9px 18px;flex-wrap:wrap;align-items:center;padding:10px 0 2px}
+#group-site #orbital-app .options-inner label{white-space:nowrap}
+#group-site #orbital-app .display-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin:13px 0 4px}
+#group-site #orbital-app .display-controls select{font-size:12px;max-width:245px}
+#group-site #orbital-app .display-controls label{font-size:12px}
+#group-site #orbital-app .bar{display:flex;align-items:center;gap:12px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#fff;border-block:1px solid var(--rule);padding:8px 0;margin-top:12px}
+#group-site #orbital-app .reveal-label{font-size:13px;font-weight:650;white-space:nowrap}
+#group-site #orbital-app .bar .btn{min-width:67px}
+#group-site #orbital-app .scrub{display:flex;flex:1;min-width:40px}
+#group-site #orbital-app .scrub input{width:100%}
+#group-site #orbital-app .readout,#group-site #orbital-app .prob-readout{font-size:13px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+#group-site #orbital-app .readout{min-width:125px}
+#group-site #orbital-app .prob-readout{min-width:100px}
+#group-site #orbital-app .reveal-note{font-size:12px;line-height:1.5;color:var(--muted);margin:6px 0}
+#group-site #orbital-app .status{font-size:12px;color:var(--muted);min-height:1.5em;margin:8px 0}
+#group-site #orbital-app .swatch{display:inline-block;width:12px;height:10px;vertical-align:0;margin:0 4px;border-radius:2px}
+#group-site #orbital-app .phase-ramp{display:inline-block;width:75px;height:9px;border-radius:2px;background:linear-gradient(90deg,var(--positive),#28677a,var(--negative),#b47124,var(--positive));vertical-align:0;margin:0 5px}
+#group-site #orbital-app .magnitude-ramp{display:inline-block;width:80px;height:9px;background:linear-gradient(90deg,var(--panel),var(--positive));border:1px solid var(--rule);vertical-align:0;margin:0 6px}
+#group-site #orbital-app .fig{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,2.12fr);gap:14px;align-items:start;scroll-margin-top:65px}
+#group-site #orbital-app .radial{position:sticky;top:65px;min-width:0}
+#group-site #orbital-app .shared-label,#group-site #orbital-app .row-title{min-height:25px;line-height:25px;font-size:14px;margin:0 0 7px;font-weight:650}
+#group-site #orbital-app .shared-label{color:var(--muted);font-size:12px;font-weight:400}
+#group-site #orbital-app .row{padding:0 0 18px;min-width:0}
+#group-site #orbital-app .row+.row{border-top:1px solid var(--rule);padding-top:14px}
+#group-site #orbital-app .row-title{display:flex;align-items:baseline;justify-content:space-between;gap:5px 12px;flex-wrap:wrap}
+#group-site #orbital-app .row-title small{font:12px/1.45 var(--font);font-weight:400;color:var(--muted)}
+#group-site #orbital-app .cells{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+#group-site #orbital-app .cell{margin:0;min-width:0}
+#group-site #orbital-app .step{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border:1px solid #9faf97;color:var(--green);font-size:11px;line-height:1;margin-right:7px;border-radius:50%}
+#group-site #orbital-app .pane-body{padding:8px 10px 12px}
+#group-site #orbital-app .plot-symbol{font:18px/1.4 var(--math);margin:0 0 4px;min-height:27px;text-align:center}
+#group-site #orbital-app .rplot{position:relative;width:100%;aspect-ratio:1}
+#group-site #orbital-app .rplot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#group-site #orbital-app .axis-title{text-align:center;font-size:12px;color:var(--muted);margin:5px 0 9px}
+#group-site #orbital-app .plot-note{font-size:12px;color:var(--muted);line-height:1.55;margin:7px 0}
+#group-site #orbital-app .small{font-size:12px;color:var(--muted);line-height:1.55;margin:8px 0}
+#group-site #orbital-app .view3d{display:block;width:100%;aspect-ratio:1;cursor:grab;touch-action:pan-y;border-radius:4px}
+#group-site #orbital-app .view3d.dragging{cursor:grabbing}
+#group-site #orbital-app .view-caption{text-align:center;font-size:12px;color:var(--muted);margin-top:7px;line-height:1.55}
+#group-site #orbital-app .angular-legend{font-size:11px;line-height:1.6;min-height:18px;text-align:center;margin:4px 0 7px}
+#group-site #orbital-app .view-caption p{margin:6px 0}
+#group-site #orbital-app .hyd-caption{border-bottom:1px solid #e1e6de;padding-bottom:7px}
+#group-site #orbital-app .angular-story{margin:9px 0 0;font-size:12px;line-height:1.55;color:var(--ink)}
+#group-site #orbital-app .diagnostics{margin-top:9px;font-size:13px;border-top:1px solid var(--rule)}
+#group-site #orbital-app .diagnostics>summary{cursor:pointer;color:#355b2d;padding:8px 0}
+#group-site #orbital-app .slice-content{display:grid;grid-template-columns:minmax(180px,320px) minmax(0,1fr);gap:20px;align-items:center;padding:3px 10px 13px}
+#group-site #orbital-app .slice-content figure{margin:0}
+#group-site #orbital-app .slice-heading{font-size:13px;font-weight:600;text-align:center;margin:0 0 5px}
+#group-site #orbital-app .cs{position:relative;aspect-ratio:1}
+#group-site #orbital-app .cs canvas,#group-site #orbital-app .cs svg{position:absolute;inset:0;width:100%;height:100%}
+#group-site #orbital-app .cs svg{overflow:visible}
+#group-site #orbital-app .slice-note{font-size:12px;color:var(--muted);line-height:1.5;margin:6px 0 0;text-align:center}
+#group-site #orbital-app .colorbar{height:8px;background:linear-gradient(90deg,var(--panel),var(--ink));border:1px solid var(--rule);margin:9px 27px 3px 38px}
+#group-site #orbital-app .colorbar-labels{margin:0 25px 0 36px;font-size:10px;color:var(--muted);text-align:center}
+#group-site #orbital-app .slice-legend{font-size:11px;text-align:center;color:var(--muted);margin-top:6px}
+#group-site #orbital-app .legend-line{display:inline-block;width:22px;border-top:2px solid var(--blue);vertical-align:3px;margin-right:4px}
+#group-site #orbital-app .legend-dashed{border-top:1px dashed var(--muted)}
+#group-site #orbital-app .slice-explanation{font-size:13px;color:var(--muted);line-height:1.6;max-width:45ch}
+#group-site #orbital-app .slice-explanation p{margin:0 0 10px}
+#group-site #orbital-app .reading{border-top:1px solid var(--rule);margin-top:20px;padding-top:22px}
+#group-site #orbital-app .reading h2{font-size:23px;line-height:1.3;margin:0 0 12px;font-weight:650}
+#group-site #orbital-app .reading>p{font-size:14px;max-width:95ch;color:var(--muted);margin:0 0 16px}
+#group-site #orbital-app .explain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+#group-site #orbital-app .explain-grid h3{font-size:16px;color:var(--green);margin:0 0 9px}
+#group-site #orbital-app .explain-grid p{font-size:13px;line-height:1.65;margin:0 0 10px;color:var(--muted)}
+#group-site #orbital-app .reading .combined-probability{margin:15px 0 5px}
+#group-site #orbital-app .reading>math{font-size:20px;margin:9px 0 18px;overflow-x:auto;max-width:100%}
+#group-site #orbital-app .guide{border-top:1px solid var(--rule);margin-top:18px;padding-top:13px;max-width:95ch;font-size:14px}
+#group-site #orbital-app .guide summary{cursor:pointer;color:#355b2d;font-weight:600}
+#group-site #orbital-app .guide p{color:var(--muted);margin:14px 0}
+#group-site #orbital-app svg text{font:11px var(--font);fill:var(--axis)}
+#group-site #orbital-app .pbg{fill:var(--panel);stroke:var(--rule)}
+#group-site #orbital-app .tick{stroke:var(--axis)}
+#group-site #orbital-app .zero{stroke:var(--rule)}
+#group-site #orbital-app .curve{fill:none;stroke-width:1.8;stroke-linejoin:round}
+#group-site #orbital-app .node-line{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 4;opacity:.9}
+#group-site #orbital-app .iso-line{fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linejoin:round}
+#group-site #orbital-app .frame{fill:none;stroke:var(--axis)}
+#group-site #orbital-app .nogl{padding:35px 12px;background:var(--panel);font-size:13px;text-align:center}
+@media(max-width:1050px){#group-site #orbital-app .wrap{padding-inline:18px}
+#group-site #orbital-app .fig{grid-template-columns:minmax(200px,.85fr) minmax(0,2fr)}
+#group-site #orbital-app .pane-body{padding-inline:7px}
+#group-site #orbital-app .panel>summary{font-size:14px;padding-inline:9px}
+#group-site #orbital-app .step{margin-right:4px}
+#group-site #orbital-app .iso{margin-left:0}
+#group-site #orbital-app .display-controls{gap:7px 14px}
+#group-site #orbital-app .display-controls label{gap:5px}
+#group-site #orbital-app .display-controls select{max-width:220px}
+#group-site #orbital-app .row-title small{flex-basis:100%}
+#group-site #orbital-app .row-title,#group-site #orbital-app .shared-label{min-height:43px;line-height:21px}
+#group-site #orbital-app .shared-label{display:flex;align-items:center}
+#group-site #orbital-app .readout{min-width:115px}
+}@media(max-width:760px){#group-site #orbital-app .fig{display:flex;flex-direction:column;gap:12px}
+#group-site #orbital-app .rows{order:0;width:100%}
+#group-site #orbital-app .radial{order:1;position:static;width:100%}
+#group-site #orbital-app .cells{gap:12px}
+#group-site #orbital-app .shared-label,#group-site #orbital-app .row-title{min-height:24px;line-height:24px}
+#group-site #orbital-app .shared-label{margin-top:0}
+#group-site #orbital-app .row-title small{flex-basis:auto}
+#group-site #orbital-app .radial .rplot{aspect-ratio:1.65;max-height:300px}
+#group-site #orbital-app .radial-body{max-width:600px;margin:auto}
+#group-site #orbital-app .explain-grid{grid-template-columns:1fr;gap:12px}
+#group-site #orbital-app .explain-grid h3{font-size:16px}
+#group-site #orbital-app .explain-grid p{font-size:14px}
+#group-site #orbital-app .reading>p{font-size:14px}
+#group-site #orbital-app .display-controls{align-items:start}
+#group-site #orbital-app .display-controls label{flex-direction:column;align-items:start;gap:3px}
+#group-site #orbital-app .display-controls select{max-width:100%}
+#group-site #orbital-app .setup>summary span{font-size:12px}
+#group-site #orbital-app .separation{display:block}
+#group-site #orbital-app .separation>p{margin-top:3px}
+}@media(max-width:520px){#group-site #orbital-app .wrap{padding:16px 14px 30px}
+#group-site #orbital-app h1{font-size:28px}
+#group-site #orbital-app .intro{font-size:14px;margin-bottom:10px}
+#group-site #orbital-app .formula{font-size:20px}
+#group-site #orbital-app .eyebrow{margin-bottom:7px}
+#group-site #orbital-app .head{margin-bottom:12px}
+#group-site #orbital-app .setup-body{padding:8px 10px}
+#group-site #orbital-app .seg button{min-width:29px;padding:3px 6px;font-size:12px}
+#group-site #orbital-app .seg .letter{font-size:13px;margin-left:3px}
+#group-site #orbital-app .quantum-controls{gap:4px 7px}
+#group-site #orbital-app .controls{gap:8px 10px;margin-top:10px}
+#group-site #orbital-app .controls label{font-size:12px}
+#group-site #orbital-app .controls select{font-size:12px;max-width:180px}
+#group-site #orbital-app .iso{flex-basis:100%;width:100%}
+#group-site #orbital-app .iso input{flex:1}
+#group-site #orbital-app .basis-note{display:none}
+#group-site #orbital-app .view-options{margin-top:8px}
+#group-site #orbital-app .setup>summary span{margin-left:7px}
+#group-site #orbital-app .bar{gap:8px;flex-wrap:wrap;margin-top:10px}
+#group-site #orbital-app .reveal-label{display:none}
+#group-site #orbital-app .bar .btn{min-width:34px;padding:3px 8px}
+#group-site #orbital-app .bar .btn span{display:none}
+#group-site #orbital-app .readout{min-width:102px;font-size:12px}
+#group-site #orbital-app .prob-readout{min-width:85px;font-size:12px}
+#group-site #orbital-app .reveal-note{font-size:11px;margin:5px 0}
+#group-site #orbital-app .display-controls{display:grid;grid-template-columns:1fr;gap:6px;margin-top:10px}
+#group-site #orbital-app .display-controls label{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:center;font-size:12px}
+#group-site #orbital-app .display-controls select{width:100%;font-size:12px;min-height:30px;padding:3px 5px}
+#group-site #orbital-app .status{font-size:11px;margin:7px 0}
+#group-site #orbital-app .cells{display:flex;flex-direction:column;gap:10px}
+#group-site #orbital-app .hyd{order:0;width:100%}
+#group-site #orbital-app .angular{order:1;width:100%}
+#group-site #orbital-app .view3d{max-width:340px;margin:auto}
+#group-site #orbital-app .pane-body{padding:7px 10px 10px}
+#group-site #orbital-app .panel>summary{font-size:14px;padding:8px 10px}
+#group-site #orbital-app .plot-symbol{font-size:17px;min-height:24px}
+#group-site #orbital-app .row-title small{font-size:11px;flex-basis:100%}
+#group-site #orbital-app .row-title{gap:0;line-height:20px;margin-bottom:6px}
+#group-site #orbital-app .shared-label{min-height:20px;margin:0 0 6px}
+#group-site #orbital-app .slice-content{display:block;padding-inline:0}
+#group-site #orbital-app .slice-content figure{max-width:340px;margin:auto}
+#group-site #orbital-app .slice-explanation{max-width:none;margin-top:15px}
+#group-site #orbital-app .radial .rplot{aspect-ratio:1.15}
+#group-site #orbital-app .reading{margin-top:12px;padding-top:18px}
+#group-site #orbital-app .reading h2{font-size:21px}
+#group-site #orbital-app .reading>math{font-size:17px}
+#group-site #orbital-app .guide{font-size:13px}
+#group-site #orbital-app .explain-grid{gap:9px}
+}@media(pointer:coarse){#group-site #orbital-app .seg button,#group-site #orbital-app .btn,#group-site #orbital-app select,#group-site #orbital-app input[type=number]{min-height:36px}
+#group-site #orbital-app input[type=range]{height:30px}
+}@media(prefers-reduced-motion:reduce){#group-site #orbital-app *{scroll-behavior:auto}
+}#group-site #orbital-app .separation>.formula{font:22px/1.45 var(--math);color:var(--ink)}
+#group-site #orbital-app .display-options>summary{display:none;cursor:pointer;font-size:12px;color:#355b2d;padding:6px 0}
+#group-site #orbital-app .display-options:not([open])>summary{display:list-item}
+#group-site #orbital-app .display-options{margin:0}
+#group-site #orbital-app .display-options[open]{border:0}
+@media(max-width:650px){#group-site #orbital-app .display-options>summary{display:list-item}
+}@media(max-width:520px){#group-site #orbital-app .display-options{border-bottom:1px solid var(--rule)}
+#group-site #orbital-app .display-options>summary{display:list-item;cursor:pointer;font-size:12px;color:#355b2d;padding:6px 0}
+#group-site #orbital-app .display-options .display-controls{margin:4px 0 9px}
+#group-site #orbital-app .separation>p{display:none}
+#group-site #orbital-app .intro{font-size:13px}
+#group-site #orbital-app .head{margin-bottom:10px}
+}@media(max-width:520px){#group-site #orbital-app .separation>.formula{display:block;font-size:20px}
+}#group-site #orbital-app .plot-controls{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;min-height:38px;margin:0 0 7px}
+#group-site #orbital-app .plot-controls label{display:flex;align-items:center;gap:6px;min-width:0;font-size:12px;color:var(--muted)}
+#group-site #orbital-app .plot-controls select{font-size:12px;min-width:0;max-width:100%;width:auto;flex:1 1 auto;padding:3px 6px}
+#group-site #orbital-app .plot-controls>label:not(.cut-label){flex:1 1 200px}
+#group-site #orbital-app .plot-controls .cut-label{flex:0 0 auto;cursor:pointer;white-space:nowrap}
+#group-site #orbital-app .plot-controls input[type=checkbox]{margin:0;width:15px;height:15px;min-width:15px;cursor:pointer}
+@media(min-width:761px){#group-site #orbital-app .hyd .plot-controls>label:not(.cut-label){flex-basis:160px}
+}@media(max-width:520px){#group-site #orbital-app .plot-controls{min-height:40px}
+#group-site #orbital-app .plot-controls select{font-size:12px}
+#group-site #orbital-app .plot-controls>label:not(.cut-label){flex-basis:180px}
+#group-site #orbital-app .plot-controls .cut-label{min-height:32px}
+}
+
+#group-site #orbital-app{margin:.75rem 0 2rem;min-width:0}
+#group-site #orbital-app .separation{margin-bottom:14px}
+#group-site #orbital-app .offline-download{margin-top:18px}

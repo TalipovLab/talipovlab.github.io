@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Explore how radial functions and spherical harmonics combine into hydrogen orbitals. Compare radial probabilities, angular patterns on a sphere, and full orbital isosurfaces.">
+<title>Hydrogen Orbitals | Talipov Lab</title>
+<style>:root{--page:#ffffff;--panel:#f5f8f3;--ink:#27312d;--muted:#53604f;--axis:#53604f;--rule:#cbd5c8;--green:#3e6534;--blue:#3e6534;--gold:#a43c68;--positive:#3e6534;--negative:#a43c68;--red:#386a91;--font:system-ui,-apple-system,"Segoe UI",sans-serif;--math:"STIX Two Math","Cambria Math",Cambria,Georgia,serif;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 var(--font);-webkit-font-smoothing:antialiased}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button:disabled{cursor:default;opacity:.4}button,input,select,summary{-webkit-tap-highlight-color:transparent}:focus-visible{outline:3px solid #a43c68;outline-offset:3px}[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}a{color:#355b2d;text-underline-offset:.18em}.skip-link{position:absolute;left:12px;top:-100px;background:white;padding:8px;z-index:20}.skip-link:focus{top:8px}
+.wrap{max-width:1320px;margin:auto;padding:22px max(18px,env(safe-area-inset-right)) 45px max(18px,env(safe-area-inset-left))}.head{margin-bottom:16px}.eyebrow{font-size:12px;color:var(--muted);margin:0 0 9px}.eyebrow a{font-weight:650;text-decoration:none}.eyebrow span{margin:0 8px;color:#8c9c87}h1{font-size:32px;line-height:1.2;margin:0 0 7px;font-weight:650;letter-spacing:-.02em}.intro{margin:0 0 13px;color:var(--muted);font-size:15px}.separation{display:flex;align-items:center;flex-wrap:wrap;gap:5px 25px;border-left:3px solid #a43c68;padding:7px 12px;background:#f8f5f7}.separation p{margin:0}.separation>p{font-size:13px;color:var(--muted)}.formula{font:22px/1.45 var(--math)}math{font-family:var(--math);font-size:1.15em}.formula math{font-size:1em}sub,sup{font-size:.72em;line-height:0}.math{font-family:var(--math);font-style:italic}
+.panel{border:1px solid var(--rule);border-radius:5px;min-width:0;background:#fff;overflow:hidden}.panel>summary{padding:8px 12px;background:#f3f6f1;color:var(--ink);font-size:15px;font-weight:650;cursor:pointer}.panel[open]>summary{border-bottom:1px solid var(--rule)}summary::marker{color:var(--green)}.setup>summary{padding:7px 12px}.setup>summary span{font-weight:400;color:var(--muted);font-size:13px;margin-left:12px}.setup-body{padding:10px 12px}.quantum-controls{display:grid;grid-template-columns:16px 1fr;align-items:center;gap:5px 9px;max-width:580px}.seg{display:flex;gap:4px;flex-wrap:wrap}.seg button,.btn,select{min-height:32px;padding:3px 9px;border:1px solid #8c9c87;background:#fff;border-radius:4px;font-size:13px;line-height:1.4}.seg button,.btn{color:#355b2d}.seg button{min-width:32px}.seg [aria-checked=true],.btn[aria-pressed=true],.primary{background:var(--green);color:#fff;border-color:var(--green);font-weight:650}.seg .letter{font:italic 14px var(--math);margin-left:4px}.btn:hover,.seg button:hover:not(:disabled){background:#eef4ea;border-color:var(--green);color:#27312d}select:hover{border-color:var(--green)}input[type=range]{accent-color:var(--green);min-width:40px;margin:0;height:25px}input[type=checkbox]{accent-color:var(--green)}select{max-width:260px}input[type=number]{width:78px;height:32px;background:#fff;border:1px solid #8c9c87;border-radius:4px;padding:4px 7px;font-size:14px}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:9px 16px;margin-top:12px}.controls label,.options-inner label,.display-controls label{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted)}.iso{margin-left:auto}.iso input{width:110px}.iso output{color:var(--ink);min-width:32px;font-variant-numeric:tabular-nums}.basis-note{font-size:12px;color:var(--muted);margin:9px 0 5px;max-width:105ch}.view-options{margin:4px 0 0;font-size:13px}.view-options summary{cursor:pointer;color:#355b2d;width:fit-content}.options-inner{display:flex;gap:9px 18px;flex-wrap:wrap;align-items:center;padding:10px 0 2px}.options-inner label{white-space:nowrap}.display-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin:13px 0 4px}.display-controls select{font-size:12px;max-width:245px}.display-controls label{font-size:12px}
+.bar{display:flex;align-items:center;gap:12px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#fff;border-block:1px solid var(--rule);padding:8px 0;margin-top:12px}.reveal-label{font-size:13px;font-weight:650;white-space:nowrap}.bar .btn{min-width:67px}.scrub{display:flex;flex:1;min-width:40px}.scrub input{width:100%}.readout,.prob-readout{font-size:13px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.readout{min-width:125px}.prob-readout{min-width:100px}.reveal-note{font-size:12px;line-height:1.5;color:var(--muted);margin:6px 0}.status{font-size:12px;color:var(--muted);min-height:1.5em;margin:8px 0}.swatch{display:inline-block;width:12px;height:10px;vertical-align:0;margin:0 4px;border-radius:2px}.phase-ramp{display:inline-block;width:75px;height:9px;border-radius:2px;background:linear-gradient(90deg,var(--positive),#28677a,var(--negative),#b47124,var(--positive));vertical-align:0;margin:0 5px}.magnitude-ramp{display:inline-block;width:80px;height:9px;background:linear-gradient(90deg,var(--panel),var(--positive));border:1px solid var(--rule);vertical-align:0;margin:0 6px}
+.fig{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,2.12fr);gap:14px;align-items:start;scroll-margin-top:65px}.radial{position:sticky;top:65px;min-width:0}.shared-label,.row-title{min-height:25px;line-height:25px;font-size:14px;margin:0 0 7px;font-weight:650}.shared-label{color:var(--muted);font-size:12px;font-weight:400}.row{padding:0 0 18px;min-width:0}.row+.row{border-top:1px solid var(--rule);padding-top:14px}.row-title{display:flex;align-items:baseline;justify-content:space-between;gap:5px 12px;flex-wrap:wrap}.row-title small{font:12px/1.45 var(--font);font-weight:400;color:var(--muted)}.cells{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.cell{margin:0;min-width:0}.step{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border:1px solid #9faf97;color:var(--green);font-size:11px;line-height:1;margin-right:7px;border-radius:50%}.pane-body{padding:8px 10px 12px}.plot-symbol{font:18px/1.4 var(--math);margin:0 0 4px;min-height:27px;text-align:center}.rplot{position:relative;width:100%;aspect-ratio:1}.rplot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.axis-title{text-align:center;font-size:12px;color:var(--muted);margin:5px 0 9px}.plot-note{font-size:12px;color:var(--muted);line-height:1.55;margin:7px 0}.small{font-size:12px;color:var(--muted);line-height:1.55;margin:8px 0}.view3d{display:block;width:100%;aspect-ratio:1;cursor:grab;touch-action:pan-y;border-radius:4px}.view3d.dragging{cursor:grabbing}.view-caption{text-align:center;font-size:12px;color:var(--muted);margin-top:7px;line-height:1.55}.angular-legend{font-size:11px;line-height:1.6;min-height:18px;text-align:center;margin:4px 0 7px}.view-caption p{margin:6px 0}.hyd-caption{border-bottom:1px solid #e1e6de;padding-bottom:7px}.angular-story{margin:9px 0 0;font-size:12px;line-height:1.55;color:var(--ink)}
+.diagnostics{margin-top:9px;font-size:13px;border-top:1px solid var(--rule)}.diagnostics>summary{cursor:pointer;color:#355b2d;padding:8px 0}.slice-content{display:grid;grid-template-columns:minmax(180px,320px) minmax(0,1fr);gap:20px;align-items:center;padding:3px 10px 13px}.slice-content figure{margin:0}.slice-heading{font-size:13px;font-weight:600;text-align:center;margin:0 0 5px}.cs{position:relative;aspect-ratio:1}.cs canvas,.cs svg{position:absolute;inset:0;width:100%;height:100%}.cs svg{overflow:visible}.slice-note{font-size:12px;color:var(--muted);line-height:1.5;margin:6px 0 0;text-align:center}.colorbar{height:8px;background:linear-gradient(90deg,var(--panel),var(--ink));border:1px solid var(--rule);margin:9px 27px 3px 38px}.colorbar-labels{margin:0 25px 0 36px;font-size:10px;color:var(--muted);text-align:center}.slice-legend{font-size:11px;text-align:center;color:var(--muted);margin-top:6px}.legend-line{display:inline-block;width:22px;border-top:2px solid var(--blue);vertical-align:3px;margin-right:4px}.legend-dashed{border-top:1px dashed var(--muted)}.slice-explanation{font-size:13px;color:var(--muted);line-height:1.6;max-width:45ch}.slice-explanation p{margin:0 0 10px}
+.reading{border-top:1px solid var(--rule);margin-top:20px;padding-top:22px}.reading h2{font-size:23px;line-height:1.3;margin:0 0 12px;font-weight:650}.reading>p{font-size:14px;max-width:95ch;color:var(--muted);margin:0 0 16px}.explain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}.explain-grid h3{font-size:16px;color:var(--green);margin:0 0 9px}.explain-grid p{font-size:13px;line-height:1.65;margin:0 0 10px;color:var(--muted)}.reading .combined-probability{margin:15px 0 5px}.reading>math{font-size:20px;margin:9px 0 18px;overflow-x:auto;max-width:100%}.guide{border-top:1px solid var(--rule);margin-top:18px;padding-top:13px;max-width:95ch;font-size:14px}.guide summary{cursor:pointer;color:#355b2d;font-weight:600}.guide p{color:var(--muted);margin:14px 0}svg text{font:11px var(--font);fill:var(--axis)}.pbg{fill:var(--panel);stroke:var(--rule)}.tick{stroke:var(--axis)}.zero{stroke:var(--rule)}.curve{fill:none;stroke-width:1.8;stroke-linejoin:round}.node-line{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 4;opacity:.9}.iso-line{fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linejoin:round}.frame{fill:none;stroke:var(--axis)}.nogl{padding:35px 12px;background:var(--panel);font-size:13px;text-align:center}
+@media(max-width:1050px){.wrap{padding-inline:18px}.fig{grid-template-columns:minmax(200px,.85fr) minmax(0,2fr)}.pane-body{padding-inline:7px}.panel>summary{font-size:14px;padding-inline:9px}.step{margin-right:4px}.iso{margin-left:0}.display-controls{gap:7px 14px}.display-controls label{gap:5px}.display-controls select{max-width:220px}.row-title small{flex-basis:100%}.row-title,.shared-label{min-height:43px;line-height:21px}.shared-label{display:flex;align-items:center}.readout{min-width:115px}}
+@media(max-width:760px){.fig{display:flex;flex-direction:column;gap:12px}.rows{order:0;width:100%}.radial{order:1;position:static;width:100%}.cells{gap:12px}.shared-label,.row-title{min-height:24px;line-height:24px}.shared-label{margin-top:0}.row-title small{flex-basis:auto}.radial .rplot{aspect-ratio:1.65;max-height:300px}.radial-body{max-width:600px;margin:auto}.explain-grid{grid-template-columns:1fr;gap:12px}.explain-grid h3{font-size:16px}.explain-grid p{font-size:14px}.reading>p{font-size:14px}.display-controls{align-items:start}.display-controls label{flex-direction:column;align-items:start;gap:3px}.display-controls select{max-width:100%}.setup>summary span{font-size:12px}.separation{display:block}.separation>p{margin-top:3px}}
+@media(max-width:520px){.wrap{padding:16px 14px 30px}h1{font-size:28px}.intro{font-size:14px;margin-bottom:10px}.formula{font-size:20px}.eyebrow{margin-bottom:7px}.head{margin-bottom:12px}.setup-body{padding:8px 10px}.seg button{min-width:29px;padding:3px 6px;font-size:12px}.seg .letter{font-size:13px;margin-left:3px}.quantum-controls{gap:4px 7px}.controls{gap:8px 10px;margin-top:10px}.controls label{font-size:12px}.controls select{font-size:12px;max-width:180px}.iso{flex-basis:100%;width:100%}.iso input{flex:1}.basis-note{display:none}.view-options{margin-top:8px}.setup>summary span{margin-left:7px}.bar{gap:8px;flex-wrap:wrap;margin-top:10px}.reveal-label{display:none}.bar .btn{min-width:34px;padding:3px 8px}.bar .btn span{display:none}.readout{min-width:102px;font-size:12px}.prob-readout{min-width:85px;font-size:12px}.reveal-note{font-size:11px;margin:5px 0}.display-controls{display:grid;grid-template-columns:1fr;gap:6px;margin-top:10px}.display-controls label{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:center;font-size:12px}.display-controls select{width:100%;font-size:12px;min-height:30px;padding:3px 5px}.status{font-size:11px;margin:7px 0}.cells{display:flex;flex-direction:column;gap:10px}.hyd{order:0;width:100%}.angular{order:1;width:100%}.view3d{max-width:340px;margin:auto}.pane-body{padding:7px 10px 10px}.panel>summary{font-size:14px;padding:8px 10px}.plot-symbol{font-size:17px;min-height:24px}.row-title small{font-size:11px;flex-basis:100%}.row-title{gap:0;line-height:20px;margin-bottom:6px}.shared-label{min-height:20px;margin:0 0 6px}.slice-content{display:block;padding-inline:0}.slice-content figure{max-width:340px;margin:auto}.slice-explanation{max-width:none;margin-top:15px}.radial .rplot{aspect-ratio:1.15}.reading{margin-top:12px;padding-top:18px}.reading h2{font-size:21px}.reading>math{font-size:17px}.guide{font-size:13px}.explain-grid{gap:9px}}
+@media(pointer:coarse){.seg button,.btn,select,input[type=number]{min-height:36px}input[type=range]{height:30px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+.separation>.formula{font:22px/1.45 var(--math);color:var(--ink)}
+.display-options>summary{display:none;cursor:pointer;font-size:12px;color:#355b2d;padding:6px 0}.display-options:not([open])>summary{display:list-item}.display-options{margin:0}.display-options[open]{border:0}
+@media(max-width:650px){.display-options>summary{display:list-item}}
+@media(max-width:520px){.display-options{border-bottom:1px solid var(--rule)}.display-options>summary{display:list-item;cursor:pointer;font-size:12px;color:#355b2d;padding:6px 0}.display-options .display-controls{margin:4px 0 9px}.separation>p{display:none}.intro{font-size:13px}.head{margin-bottom:10px}}
+@media(max-width:520px){.separation>.formula{display:block;font-size:20px}}
+
+/* Keep each display choice next to the plot it changes. */
+.plot-controls{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;min-height:38px;margin:0 0 7px}
+.plot-controls label{display:flex;align-items:center;gap:6px;min-width:0;font-size:12px;color:var(--muted)}
+.plot-controls select{font-size:12px;min-width:0;max-width:100%;width:auto;flex:1 1 auto;padding:3px 6px}
+.plot-controls>label:not(.cut-label){flex:1 1 200px}.plot-controls .cut-label{flex:0 0 auto;cursor:pointer;white-space:nowrap}
+.plot-controls input[type=checkbox]{margin:0;width:15px;height:15px;min-width:15px;cursor:pointer}
+@media(min-width:761px){.hyd .plot-controls>label:not(.cut-label){flex-basis:160px}}
+@media(max-width:520px){.plot-controls{min-height:40px}.plot-controls select{font-size:12px}.plot-controls>label:not(.cut-label){flex-basis:180px}.plot-controls .cut-label{min-height:32px}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#orbital-views">Skip to the plots</a>
+<div class="wrap">
+ <header class="head">
+  <p class="eyebrow"><a href="https://talipovlab.github.io/">Talipov Lab</a><span> / </span>Interactive models</p>
+  <h1>Hydrogen orbitals</h1>
+  <p class="intro">See how distance from the nucleus and direction combine to give an orbital its shape.</p>
+  <div class="separation"><p id="formula" class="formula"></p><p>Radial factor × angular factor = full orbital</p></div>
+ </header>
+ <details id="modelSetup" class="setup panel" open><summary>Model setup <span id="modelSummary"></span></summary><div class="setup-body">
+  <div class="quantum-controls">
+   <span id="nLabel"><span class="math">n</span><span class="sr">, principal quantum number</span></span><div id="nSeg" class="seg" role="radiogroup" aria-labelledby="nLabel"></div>
+   <span id="lLabel"><span class="math">ℓ</span><span class="sr">, angular momentum quantum number</span></span><div id="lSeg" class="seg" role="radiogroup" aria-labelledby="lLabel"></div>
+  </div>
+  <div class="controls">
+   <label>Basis <select id="basis"><option value="real">Real orbitals</option><option value="complex">Complex m states</option></select></label>
+   <label>Orbital <select id="orbital"></select></label>
+   <button id="compare" aria-pressed="false" class="btn">Compare orbitals</button>
+   <label class="iso">Final probability region <input id="iso" type="range" min="30" max="95" step="1" value="80"><output id="isoOut" for="iso">80%</output></label>
+  </div>
+  <p class="basis-note" id="basisNote"></p>
+  <details id="viewOptions" class="view-options"><summary>Scale, slice, and camera</summary><div class="options-inner">
+   <label>3D scale <select id="scale"><option value="shared">Shared Bohr scale</option><option value="fit">Fit each orbital</option></select></label>
+   <label id="extentLabel">Extent ± <input id="extent" type="number" min="0.5" max="1000" step="0.5" value="15"> a₀</label>
+   <label><input id="lock" type="checkbox"> Keep this extent</label>
+   <label>Slice plane <select id="slice"><option value="xz">x–z</option><option value="yz">y–z</option><option value="xy">x–y</option></select></label>
+   <label>Slice offset <input id="offset" type="number" min="-1000" max="1000" step="0.5" value="0"> a₀</label>
+   <button id="nodes" class="btn" aria-pressed="true">Radial nodes</button>
+   <button id="spin" class="btn" aria-pressed="false">Rotate</button>
+   <button id="reset" class="btn">Reset view</button>
+   <button id="copy" class="btn">Copy view link</button>
+  </div></details>
+ </div></details>
+ <div id="bar" class="bar">
+  <span class="reveal-label">Isosurface reveal</span>
+  <button id="play" class="btn primary" aria-label="Play the isosurface reveal">▶ <span>Play</span></button>
+  <label class="scrub"><span class="sr">Isosurface reveal level</span><input id="level" type="range" min="0" max="1000" step="1" value="1000"></label>
+  <span class="readout">Level / peak: <output id="levelVal">—</output></span>
+  <span class="prob-readout">Enclosed: <output id="probVal">—</output></span>
+ </div>
+ <p class="reveal-note">Play lowers the density level to reveal more of the orbital. The state is stationary; this is not time evolution.</p>
+ <p id="status" role="status" aria-live="polite" class="status">Preparing the orbitals…</p>
+ <main class="fig" id="orbital-views" tabindex="-1">
+  <aside class="radial">
+   <p class="shared-label" id="radialShared"></p>
+   <details class="panel" id="radialDetails" open><summary><span class="step">1</span>Radial dependence</summary>
+    <div class="pane-body radial-body">
+     <div class="plot-controls"><label>Plot <select id="radialMode"><option value="probability">Shell probability r²|R|²</option><option value="amplitude">Radial amplitude R</option><option value="squared">Squared radial factor |R|²</option></select></label></div>
+     <p class="plot-symbol" id="radialQuantity"></p>
+     <div class="rplot" id="plotR"><svg role="img" aria-label="Radial amplitude R as a function of distance"></svg></div>
+     <div class="rplot" id="plotR2"><svg role="img" aria-label="Squared radial factor, not shell probability"></svg></div>
+     <div class="rplot" id="plotP"><svg role="img" aria-label="Radial probability density r squared R squared"></svg></div>
+     <p class="axis-title">Distance from the nucleus, <span class="math">r</span> (a₀)</p>
+     <p class="plot-note" id="radialExplanation"></p>
+     <p class="small" id="nodeCount"></p>
+     <p class="small">The same <span class="math">n</span> and <span class="math">ℓ</span> give the same radial function for every orientation and basis shown here.</p>
+    </div>
+   </details>
+  </aside>
+  <div id="rows" class="rows"></div>
+ </main>
+ <section class="reading" aria-labelledby="readingTitle">
+  <h2 id="readingTitle">How the three views fit together</h2>
+  <p>The radial factor <span class="math">R</span> sets the dependence on distance. The angular factor <span class="math">Y</span>, a spherical harmonic or a real combination of harmonics, sets the dependence on direction. Multiplying them gives the spatial wavefunction <span class="math">ψ</span>. Its squared magnitude is the probability density.</p>
+  <div class="explain-grid">
+   <div><h3>1. Distance: radial dependence</h3><p>The shell probability plot includes the factor <span class="math">r</span>²: a shell farther from the nucleus has more volume. The area between two distances gives the probability of finding the electron in that interval, summed over all directions. The total area is 1.</p><p>Switch to <strong>Radial amplitude</strong> to see the sign changes of <span class="math">R</span>. Its square alone is not the shell probability. Dashed lines mark radial nodes at nonzero distances.</p></div>
+   <div><h3>2. Direction: angular dependence</h3><p>Every point on the sphere represents a direction, not an electron’s distance. The polar angle <span class="math">θ</span> is measured from +<span class="math">z</span>; the azimuth <span class="math">φ</span> runs around the <span class="math">z</span> axis. Color shows <span class="math">|Y|</span>² per unit solid angle. Its integral over all directions is 1.</p><p>The sign/phase view shows <span class="math">Y</span> itself through color, with pale regions near nodes. The lobed alternative uses distance from the center to encode <span class="math">|Y|</span>²; those radii are a plotting convention, not lengths in the atom.</p></div>
+   <div><h3>3. Together: the hydrogen orbital</h3><p>The full orbital combines both factors. Its surface joins points with the same <span class="math">|ψ|</span>². Color identifies the sign of a real wavefunction or the phase of a complex one; it does not mean that probability can be negative.</p><p>The selected probability is integrated over all regions above the density level, including hidden parts. Cutaway only changes visibility. This orbital has a diffuse tail beyond the surface, not a hard edge.</p></div>
+  </div>
+  <p class="combined-probability">For a small radial interval and a small solid angle:</p>
+  <math display="block" aria-label="Probability equals r squared times absolute R squared dr, times absolute Y squared d omega"><mrow><mi>dP</mi><mo>=</mo><msup><mi>r</mi><mn>2</mn></msup><msup><mrow><mo>|</mo><mi>R</mi><mo>|</mo></mrow><mn>2</mn></msup><mi>dr</mi><mo>·</mo><msup><mrow><mo>|</mo><mi>Y</mi><mo>|</mo></mrow><mn>2</mn></msup><mi>dΩ</mi><mo>,</mo><mspace width="1em"/><mi>dΩ</mi><mo>=</mo><mi>sin</mi><mi>θ</mi><mi>dθ</mi><mi>dφ</mi></mrow></math>
+ </section>
+ <details class="guide"><summary>Basis conventions, slices, and numerical details</summary>
+  <p>For a fixed <span class="math">ℓ</span>, real orbitals with nonzero angular index combine the +<span class="math">m</span> and −<span class="math">m</span> complex states. Familiar p and d labels identify their orientations. Except for the <span class="math">m</span> = 0 member, these real functions are not eigenstates of angular momentum along <span class="math">z</span>. Complex states have definite <span class="math">m</span>; opposite values share a density and have opposite azimuthal phase winding. An overall sign or phase is conventional.</p>
+  <p>A density slice evaluates <span class="math">|ψ|</span>² in the selected plane. It does not integrate over the missing coordinate. Its logarithmic scale reveals faint regions, and its contour matches the full orbital’s density level. A blank slice can be a nodal plane; change the plane or its offset to see the orbital.</p>
+  <p>The reveal lowers the threshold logarithmically from near the peak to the level enclosing the final probability. “Level / peak” compares the current level with each orbital’s maximum density. The radial and angular factors stay unchanged, and the orbital’s viewing scale stays fixed throughout the reveal.</p>
+  <p>Hydrogen, nuclear charge <span class="math">Z</span> = 1, in atomic units; a₀ is the Bohr radius. The volume probability density has units a₀⁻³; the radial probability density has units a₀⁻¹. Probability thresholds use angular quadrature and radial integration. Surfaces use a finite mesh; fine features of high-<span class="math">n</span> states depend on numerical resolution. Calculations and mathematical notation work without external libraries.</p>
+  <p>Background: <a href="https://dlmf.nist.gov/14.30">NIST: spherical harmonics</a> · <a href="https://ocw.mit.edu/courses/5-111-principles-of-chemical-science-fall-2008/resources/lecnotes06/">MIT: hydrogen wavefunctions and radial distributions</a>.</p>
+ </details>
+</div>
+<script id="orbital-core">/* Normalized hydrogen functions and geometry. No browser or network dependency. */
+(function(root){
+'use strict';
+const PI=Math.PI, TAU=2*PI, factorial=[1];
+for(let i=1;i<=24;i++)factorial[i]=factorial[i-1]*i;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+function laguerre(k,a,x){let p=1,q=1+a-x;if(!k)return p;for(let j=1;j<k;j++){const t=((2*j+1+a-x)*q-(j+a)*p)/(j+1);p=q;q=t;}return q;}
+function legendre(l,m,x){let p=1,s=Math.sqrt(Math.max(0,1-x*x));for(let j=1;j<=m;j++)p*=-(2*j-1)*s;if(l===m)return p;let q=x*(2*m+1)*p;for(let j=m+2;j<=l;j++){const t=((2*j-1)*x*q-(j+m-1)*p)/(j-m);p=q;q=t;}return q;}
+function radial(n,l){const k=n-l-1,c=Math.sqrt((2/n)**3*factorial[k]/(2*n*factorial[n+l]));return r=>{const x=2*r/n;return c*Math.exp(-x/2)*x**l*laguerre(k,2*l+1,x);};}
+function angularBase(l,m,u){m=Math.abs(m);return Math.sqrt((2*l+1)/(4*PI)*factorial[l-m]/factorial[l+m])*legendre(l,m,clamp(u,-1,1));}
+function angular(l,d,theta,phi){
+ const m=Math.abs(d.m),b=angularBase(l,m,Math.cos(theta));
+ if(d.kind==='complex')return {density:b*b,sign:Math.sign(b)*(d.m<0?(-1)**m:1)};
+ const a=m?Math.SQRT2*(-1)**m*b*(d.kind==='sin'?Math.sin(m*phi):Math.cos(m*phi)):b;
+ return {density:a*a,sign:Math.sign(a)};
+}
+function descriptors(l,basis){
+ if(basis==='complex')return Array.from({length:2*l+1},(_,i)=>({key:'m'+(i-l),m:i-l,kind:'complex',label:'m = '+(i-l)}));
+ const names=l===1?['p_z','p_x','p_y']:l===2?['d_z²','d_xz','d_yz','d_x²−y²','d_xy']:null;
+ const a=[{key:'real0',m:0,kind:'cos',label:names?names[0]:'m = 0 (real)'}];
+ for(let m=1;m<=l;m++)for(const kind of ['cos','sin'])a.push({key:kind+m,m,kind,label:names?names[a.length]:(kind==='cos'?'cos':'sin')+'('+m+'φ), |m| = '+m});
+ if(l===0)a[0].label='s';return a;
+}
+function gaussLegendre(n){
+ const out=[];for(let i=0;i<n;i++){let z=Math.cos(PI*(i+.75)/(n+.5)),p=0,pp=0;for(let it=0;it<20;it++){let a=1,b=0;for(let j=1;j<=n;j++){const c=b;b=a;a=((2*j-1)*z*b-(j-1)*c)/j;}p=a;pp=n*(z*p-b)/(z*z-1);const t=z-p/pp;if(Math.abs(t-z)<1e-15){z=t;break;}z=t;}out.push([z,2/((1-z*z)*pp*pp)]);}return out;
+}
+function bisect(f,a,b){let fa=f(a);for(let k=0;k<52;k++){const c=(a+b)/2,fc=f(c);if(fa*fc<=0)b=c;else{a=c;fa=fc;}}return (a+b)/2;}
+function goldenMax(f,a,b){const g=(Math.sqrt(5)-1)/2;let c=b-g*(b-a),d=a+g*(b-a),fc=f(c),fd=f(d);for(let k=0;k<80;k++){if(fc>fd){b=d;d=c;fd=fc;c=b-g*(b-a);fc=f(c);}else{a=c;c=d;fc=fd;d=a+g*(b-a);fd=f(d);}}return (a+b)/2;}
+function interpolate(xs,ys,x){let a=0,b=xs.length-1;if(x<=xs[a])return ys[a];if(x>=xs[b])return ys[b];while(b-a>1){const c=(a+b)>>1;if(xs[c]<x)a=c;else b=c;}const t=(x-xs[a])/(xs[b]-xs[a]);return ys[a]+t*(ys[b]-ys[a]);}
+function nice(x){const p=10**Math.floor(Math.log10(x)),f=x/p;return (f<=1?1:f<=2?2:f<=5?5:10)*p;}
+function buildOrbital(n,l){
+ if(!Number.isInteger(n)||n<1||n>8||!Number.isInteger(l)||l<0||l>=n)throw Error('Invalid quantum numbers');
+ const R=radial(n,l),limit=5*n*n+20,N=16384,h=limit/N,cdf=new Float64Array(N+1);let prev=0;
+ const nodes=[];let lastR=R(0),lastX=0;
+ for(let i=1;i<=N;i++){const r=i*h,v=R(r),p=r*r*v*v;cdf[i]=cdf[i-1]+(prev+p)*h/2;prev=p;if(lastR*v<0)nodes.push(bisect(R,lastX,r));if(v!==0){lastR=v;lastX=r;}}
+ const probability=r=>{if(r<=0)return 0;if(r>=limit)return cdf[N];const j=r/h,i=Math.floor(j);return cdf[i]+(cdf[i+1]-cdf[i])*(j-i);};
+ let i=0;while(i<N&&cdf[i]<.9995)i++;const rPlot=nice(Math.max(h,i*h)/5)*Math.ceil(Math.max(h,i*h)/nice(Math.max(h,i*h)/5));
+ const end=Math.min(limit,rPlot*1.4),bounds=[0,...nodes,end],lobes=[];let maxR=0;
+ for(let j=0;j<bounds.length-1;j++){
+  const lo=bounds[j],hi=bounds[j+1];let peak=goldenMax(r=>Math.abs(R(r)),lo,hi);
+  if(lo===0&&Math.abs(R(0))>Math.abs(R(peak)))peak=0;
+  const height=Math.abs(R(peak));maxR=Math.max(maxR,height);
+  // Inverse amplitudes use dense monotone radial branches, not a 3D histogram.
+  const M=768,leftA=[],leftR=[],rightA=[],rightR=[];
+  if(peak>lo)for(let k=0;k<=M;k++){const r=lo+(peak-lo)*k/M;leftA.push(Math.abs(R(r)));leftR.push(r);}
+  for(let k=M;k>=0;k--){const r=peak+(hi-peak)*k/M;rightA.push(Math.abs(R(r)));rightR.push(r);}
+  const interval=a=>a>=height?null:[peak===0?0:interpolate(leftA,leftR,a),interpolate(rightA,rightR,a)];
+  lobes.push({lo,hi,peak,height,interval});
+ }
+ return {n,l,R,nodes,rPlot,limit,end,maxR,lobes,probability};
+}
+function prepareDensity(orb,d,nu=112,nphi=72){
+ const angles=[],m=Math.abs(d.m),real=d.kind!=='complex'&&m>0;
+ for(const [u,w] of gaussLegendre(nu)){
+  const b=angularBase(orb.l,m,u),base=b*b;
+  if(real)for(let j=0;j<nphi;j++){const a=2*base*Math.cos(TAU*(j+.5)/nphi)**2;angles.push([a,w*TAU/nphi]);}
+  else angles.push([base,w*TAU]);
+ }
+ const maxDensity=orb.maxR**2*(2*orb.l+1)/(4*PI);
+ const above=q=>{let sum=0;for(const [a,w] of angles){if(a<=0)continue;const target=Math.sqrt(q/a);let mass=0;for(const lobe of orb.lobes){const p=lobe.interval(target);if(p)mass+=orb.probability(p[1])-orb.probability(p[0]);}sum+=a*w*mass;}return sum;};
+ const level=P=>{let a=0,b=maxDensity;for(let k=0;k<38;k++){const q=(a+b)/2;if(above(q)>P)a=q;else b=q;}const q=(a+b)/2;return {q,probability:above(q)};};
+ let peakAngular=0,peakIndex=0;const steps=2048;for(let i=0;i<=steps;i++){const u=-1+2*i/steps,v=angularBase(orb.l,m,u)**2*(real?2:1);if(v>peakAngular){peakAngular=v;peakIndex=i;}}
+ const peakU=goldenMax(u=>angularBase(orb.l,m,u)**2*(real?2:1),Math.max(-1,-1+2*(peakIndex-1)/steps),Math.min(1,-1+2*(peakIndex+1)/steps));peakAngular=Math.max(peakAngular,angularBase(orb.l,m,peakU)**2*(real?2:1));
+ return {above,level,maxDensity,peak:orb.maxR**2*peakAngular};
+}
+function normalize(v){const r=Math.hypot(...v);return r>1e-20?v.map(x=>x/r):[0,0,1];}
+function direction(t,p){return [Math.sin(t)*Math.cos(p),Math.sin(t)*Math.sin(p),Math.cos(t)];}
+function densityNormal(orb,d,r,t,p){
+ const e=1e-4,hr=Math.max(1e-5,r*1e-4),a=angular(orb.l,d,t,p).density,R=orb.R(r),lo=Math.max(0,r-hr);
+ const dr=2*R*(orb.R(r+hr)-orb.R(lo))/(r+hr-lo)*a;
+ const dt=R*R*(angular(orb.l,d,t+e,p).density-angular(orb.l,d,t-e,p).density)/(2*e*Math.max(r,1e-8));
+ const dp=R*R*(angular(orb.l,d,t,p+e).density-angular(orb.l,d,t,p-e).density)/(2*e*Math.max(r*Math.sin(t),1e-8));
+ const st=Math.sin(t),ct=Math.cos(t),sp=Math.sin(p),cp=Math.cos(p);
+ return normalize([-(dr*st*cp+dt*ct*cp-dp*sp),-(dr*st*sp+dt*ct*sp+dp*cp),-(dr*ct-dt*st)]);
+}
+function meshBuilder(){const values=[];return {triangle(a,b,c){
+ const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];
+ if(Math.hypot(u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0])<1e-14)return;
+ values.push(...a,...b,...c);
+ },finish(){return new Float32Array(values);}};}
+function buildIso(orb,d,q){
+ const nt=orb.l===0?32:48+6*orb.l,np=orb.l===0?64:72+12*Math.abs(d.m),grid=[];
+ for(let j=0;j<=nt;j++)for(let k=0;k<=np;k++){const t=PI*j/nt,p=TAU*k/np,a=angular(orb.l,d,t,p);grid.push({id:grid.length,t,p,a:Math.sqrt(a.density)});}
+ const mesh=meshBuilder();let rSurf=0;
+ for(const lobe of orb.lobes){
+  const critical=Math.sqrt(q)/lobe.height;if(!(critical>0))continue;
+  const boundary=new Map(),lifted=new Map();
+  const edge=(a,b)=>{const key=Math.min(a.id,b.id)+':'+Math.max(a.id,b.id);if(boundary.has(key))return boundary.get(key);let lo=0,hi=1,fa=a.a-critical;
+   for(let k=0;k<26;k++){const f=(lo+hi)/2,t=a.t+(b.t-a.t)*f,p=a.p+(b.p-a.p)*f,g=Math.sqrt(angular(orb.l,d,t,p).density)-critical;if(fa*g<=0)hi=f;else{lo=f;fa=g;}}
+   const f=(lo+hi)/2,v={id:'e'+key,t:a.t+(b.t-a.t)*f,p:a.p+(b.p-a.p)*f,a:critical,boundary:true};boundary.set(key,v);return v;
+  };
+  const lift=v=>{if(lifted.has(v.id))return lifted.get(v.id);const a=angular(orb.l,d,v.t,v.p),interval=v.boundary?[lobe.peak,lobe.peak]:lobe.interval(Math.sqrt(q)/Math.max(v.a,1e-30));
+   if(!interval)return null;
+   const dir=direction(v.t,v.p),vertices=interval.map(r=>{rSurf=Math.max(rSurf,r);const n=densityNormal(orb,d,r,v.t,v.p),sign=Math.sign(orb.R(r))*a.sign;return [...dir.map(x=>x*r),...n,sign,1];});lifted.set(v.id,vertices);return vertices;
+  };
+  const triangle=(a,b,c)=>{
+   let input=[a,b,c],polygon=[];
+   for(let i=0;i<3;i++){const v=input[i],z=input[(i+1)%3],iv=v.a>=critical,iz=z.a>=critical;if(iv)polygon.push(v);if(iv!==iz)polygon.push(edge(v,z));}
+   if(polygon.length<3)return;const lifts=polygon.map(lift);if(lifts.some(x=>!x))return;
+   for(let j=1;j<lifts.length-1;j++){mesh.triangle(lifts[0][1],lifts[j][1],lifts[j+1][1]);if(lobe.peak>0)mesh.triangle(lifts[0][0],lifts[j+1][0],lifts[j][0]);}
+  };
+  for(let j=0;j<nt;j++)for(let k=0;k<np;k++){const a=grid[j*(np+1)+k],b=grid[(j+1)*(np+1)+k],c=grid[(j+1)*(np+1)+k+1],d0=grid[j*(np+1)+k+1];triangle(a,b,c);triangle(a,c,d0);}
+ }
+ return {vertices:mesh.finish(),rSurf};
+}
+function buildAngular(l,d,sphere){
+ const nt=48+6*l,np=72+12*Math.abs(d.m),grid=[],mesh=meshBuilder();let maximum=0;
+ for(let j=0;j<=nt;j++)for(let k=0;k<=np;k++)maximum=Math.max(maximum,angular(l,d,PI*j/nt,TAU*k/np).density);
+ const e=1e-4;
+ for(let j=0;j<=nt;j++)for(let k=0;k<=np;k++){
+  const t=PI*j/nt,p=TAU*k/np,a=angular(l,d,t,p),dir=direction(t,p),r=sphere?1:a.density/maximum;
+  let normal=dir;
+  if(!sphere){const dt=(angular(l,d,t+e,p).density-angular(l,d,t-e,p).density)/(2*e*maximum),dp=(angular(l,d,t,p+e).density-angular(l,d,t,p-e).density)/(2*e*maximum*Math.max(Math.sin(t),1e-6));const st=Math.sin(t),ct=Math.cos(t),cp=Math.cos(p),sp=Math.sin(p);normal=normalize([r*dir[0]-dt*ct*cp+dp*sp,r*dir[1]-dt*ct*sp-dp*cp,r*dir[2]+dt*st]);}
+  grid.push([...dir.map(x=>x*r),...normal,a.sign,a.density/maximum]);
+ }
+ for(let j=0;j<nt;j++)for(let k=0;k<np;k++){const a=j*(np+1)+k,b=a+np+1;mesh.triangle(grid[a],grid[b],grid[b+1]);mesh.triangle(grid[a],grid[b+1],grid[a+1]);}
+ return {vertices:mesh.finish(),maximum};
+}
+function densityAt(orb,d,x,y,z){const r=Math.hypot(x,y,z);if(r===0)return orb.l===0?orb.R(0)**2/(4*PI):0;const a=angular(orb.l,d,Math.acos(clamp(z/r,-1,1)),Math.atan2(y,x));return orb.R(r)**2*a.density;}
+function revealLevel(peak,target,fraction){return Math.exp(Math.log(.98*peak)+(Math.log(target)-Math.log(.98*peak))*clamp(fraction,0,1));}
+root.OrbitalMath={revealLevel,factorial,clamp,radial,legendre,angularBase,angular,descriptors,gaussLegendre,buildOrbital,prepareDensity,buildIso,buildAngular,densityAt};
+})(typeof globalThis!=='undefined'?globalThis:this);
+</script>
+<script>(() => {
+'use strict';
+const M=OrbitalMath,$=s=>document.querySelector(s),PI=Math.PI,TAU=2*PI;
+const letters=['s','p','d','f','g','h','i','k'],mobile=()=>innerWidth<=650;
+const state={n:2,l:1,basis:'real',selection:'real0',compare:false,color:'phase',P:.8,scale:'shared',extent:15,lock:false,slice:'xz',offset:0,angular:'sphere',radialMode:'probability',nodes:true,cut:true,spin:false,playing:false,frac:1,az:-.9,el:.4};
+let orb=M.buildOrbital(state.n,state.l),rows=[],worker=null,job=0,dirty=true,needLayout=false,timer=0,drag=null,colors={},last=performance.now(),workerBusy=false,shownFrac=state.frac,lastFrameSent=0,frameBatch=new Map();
+const dpr=()=>Math.min(2,devicePixelRatio||1),fmt=x=>x===0?'0':Math.abs(x)>=100?x.toFixed(0):Math.abs(x)>=10?x.toFixed(1):x.toFixed(2),percent=x=>x>=.999?'≥99.9%':x<=0?'0%':x<.0001?'<0.01%':(100*M.clamp(x,0,1)).toFixed(x<.01?2:1)+'%';
+function S(tag,attrs,parent,text){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;if(parent)parent.append(e);return e;}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function rgb(css){const v=css.trim().replace('#','');return [0,2,4].map(i=>parseInt(v.slice(i,i+2),16)/255);}
+function theme(){const c=getComputedStyle(document.documentElement),get=k=>c.getPropertyValue(k).trim();colors={panel:rgb(get('--panel')),ink:rgb(get('--ink')),axis:rgb(get('--axis')),blue:rgb(get('--positive')),gold:rgb(get('--negative')),red:rgb(get('--red')),axisCss:get('--axis')};for(const row of rows)row.sliceKey='';needLayout=true;dirty=true;}
+function visibleDescriptors(){let ds=M.descriptors(state.l,state.basis);if(!state.compare)return [ds.find(d=>d.key===state.selection)||ds.find(d=>d.m===0)];if(state.basis==='complex'&&state.color==='density')ds=ds.filter(d=>d.m>=0).map(d=>({...d,label:d.m?'m = ±'+d.m+' (equal density)':'m = 0'}));return ds;}
+function syncText(){
+ const real=state.basis==='real',rindex='<mrow><mn>'+state.n+'</mn><mo>,</mo><mn>'+state.l+'</mn></mrow>',yindex=real?'<mn>'+state.l+'</mn>':'<mrow><mn>'+state.l+'</mn><mo>,</mo><mi>m</mi></mrow>';
+ $('#formula').innerHTML='<math aria-label="The wavefunction equals the radial factor times the angular factor"><mrow><mi>ψ</mi><mo>(</mo><mi>r</mi><mo>,</mo><mi>θ</mi><mo>,</mo><mi>φ</mi><mo>)</mo><mo>=</mo><msub><mi>R</mi>'+rindex+'</msub><mo>(</mo><mi>r</mi><mo>)</mo><msub><mi>Y</mi>'+yindex+'</msub><mo>(</mo><mi>θ</mi><mo>,</mo><mi>φ</mi><mo>)</mo></mrow></math>';
+ $('#basisNote').textContent=real?'Real p and d orbitals use familiar orientation labels. Nonzero-m real harmonics combine the +m and −m complex states.':'Complex states have a definite angular-momentum projection m. Opposite m values have equal densities and opposite phase winding around z.';
+ $('#modelSummary').textContent=state.n+letters[state.l]+' · '+(state.compare?'compare '+(2*state.l+1)+' states':(M.descriptors(state.l,state.basis).find(d=>d.key===state.selection)||{}).label||'');
+ $('#isoOut').textContent=Math.round(state.P*100)+'%';$('#extent').value=fmt(state.extent);$('#extentLabel').hidden=state.scale!=='shared';
+ $('#compare').setAttribute('aria-pressed',state.compare);$('#nodes').setAttribute('aria-pressed',state.nodes);$('#spin').setAttribute('aria-pressed',state.spin);
+ const count=state.n-state.l-1;$('#nodeCount').textContent=count+' radial node'+(count===1?'':'s')+(count?' at r = '+orb.nodes.map(fmt).join(', ')+' a₀.':'.');
+ $('#radialShared').textContent='Shared radial factor · n = '+state.n+', ℓ = '+state.l;
+ radialText();syncPlay();
+}
+function radialText(){
+ const mode=state.radialMode,amplitude=mode==='amplitude',squared=mode==='squared';
+ $('#plotR').hidden=!amplitude;$('#plotR2').hidden=!squared;$('#plotP').hidden=amplitude||squared;
+ $('#radialQuantity').innerHTML=amplitude?'R<sub>'+state.n+','+state.l+'</sub>(r) · a₀<sup>−3/2</sup>':squared?'|R<sub>'+state.n+','+state.l+'</sub>(r)|² · a₀⁻³':'P(r) = r²|R<sub>'+state.n+','+state.l+'</sub>(r)|² · a₀⁻¹';
+ $('#radialExplanation').textContent=amplitude?'The radial wavefunction can be positive or negative. Its zeros at r > 0 mark radial nodes; its sign also contributes to the color of the full orbital.':squared?'Squaring removes the sign of R. This factor contributes to the volume density; multiply by r² to obtain the probability density for a spherical shell.':'The area under this curve between two distances is the probability in that spherical shell, summed over every direction. The total area is 1.';
+}
+function syncPickers(){for(const b of $('#nSeg').children){const on=+b.dataset.value===state.n;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1;}for(const b of $('#lSeg').children){const on=+b.dataset.value===state.l;b.disabled=+b.dataset.value>=state.n;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1;}}
+function setOrbital(n,l){state.n=n;state.l=Math.min(l,n-1);orb=M.buildOrbital(n,state.l);if(!M.descriptors(state.l,state.basis).some(d=>d.key===state.selection))state.selection=state.basis==='real'?'real0':'m0';if(!state.lock)state.extent=orb.rPlot;buildSelect();syncPickers();syncText();rebuild();}
+function buildPickers(){
+ for(const [id,max,fn] of [['nSeg',8,v=>setOrbital(v,state.l)],['lSeg',8,v=>setOrbital(state.n,v)]]){
+  const group=$('#'+id);for(let i=0;i<max;i++){const value=id==='nSeg'?i+1:i,b=document.createElement('button');b.type='button';b.dataset.value=value;b.setAttribute('role','radio');b.setAttribute('aria-label',id==='nSeg'?String(value):'ell = '+value+', '+letters[value]+' orbitals');b.innerHTML=id==='nSeg'?String(value):value+'<span class="letter">'+letters[value]+'</span>';b.addEventListener('click',()=>fn(value));group.append(b);}
+  group.addEventListener('keydown',e=>{if(!['ArrowRight','ArrowLeft','ArrowUp','ArrowDown','Home','End'].includes(e.key))return;e.preventDefault();const bs=[...group.children].filter(b=>!b.disabled),i=bs.indexOf(document.activeElement),step=['ArrowRight','ArrowDown'].includes(e.key)?1:-1,j=e.key==='Home'?0:e.key==='End'?bs.length-1:(i+step+bs.length)%bs.length;bs[j].click();bs[j].focus();});
+ }
+}
+function buildSelect(){const el=$('#orbital');el.replaceChildren();for(const d of M.descriptors(state.l,state.basis)){const o=document.createElement('option');o.value=d.key;o.textContent=d.label;el.append(o);}el.value=state.selection;}
+
+/* One shared WebGL context, copied to the visible canvases. */
+const glc=document.createElement('canvas');let gl=glc.getContext('webgl2',{alpha:true,antialias:true,preserveDrawingBuffer:true});
+let surfaceProgram,lineProgram,axes,sphereGrid;
+const VS=`#version 300 es
+layout(location=0) in vec3 aPos;layout(location=1) in vec3 aNormal;layout(location=2) in float aSign;layout(location=3) in float aValue;
+uniform mat3 uRot;uniform float uExtent;out vec3 vWorld;out vec3 vNormal;out float vSign;out float vValue;
+void main(){vWorld=aPos;vNormal=uRot*aNormal;vSign=aSign;vValue=aValue;vec3 v=uRot*aPos;gl_Position=vec4(v.xy/uExtent,-v.z/(uExtent*3.),1.);}`;
+const FS=`#version 300 es
+precision highp float;in vec3 vWorld;in vec3 vNormal;in float vSign;in float vValue;uniform int uCut;uniform int uPhase;uniform int uComplex;uniform float uM;uniform int uSphere;uniform vec3 uPositive;uniform vec3 uNegative;uniform vec3 uPanel;uniform vec3 uInk;out vec4 outColor;
+vec3 phaseColor(float h){h=fract(h)*4.;if(h<1.)return mix(uPositive,vec3(.157,.404,.478),h);if(h<2.)return mix(vec3(.157,.404,.478),uNegative,h-1.);if(h<3.)return mix(uNegative,vec3(.706,.443,.141),h-2.);return mix(vec3(.706,.443,.141),uPositive,h-3.);}
+void main(){if(uCut==1&&vWorld.x>0.&&vWorld.y<0.)discard;vec3 base=uPositive;
+ if(uPhase==1){if(uComplex==1){float p=uM*atan(vWorld.y,vWorld.x)+(vSign<0.?3.14159265359:0.);base=phaseColor(p/6.28318530718);}else base=vSign>=0.?uPositive:uNegative;if(uSphere==1)base=mix(uPanel,base,sqrt(clamp(vValue,0.,1.)));else if(vValue<.00001)base=uPanel;}
+ else if(uSphere==1)base=mix(uPanel,uPositive,clamp(vValue,0.,1.));
+ vec3 n=normalize(vNormal);if(!gl_FrontFacing)n=-n;float light=uSphere==1?1.:.64+.30*max(dot(n,normalize(vec3(-.4,.7,.7))),0.)+.06*max(dot(n,normalize(vec3(.7,-.1,.5))),0.);outColor=vec4(base*light,1.);}`;
+const LVS=`#version 300 es
+layout(location=0) in vec3 aPos;uniform mat3 uRot;uniform float uExtent;uniform float uLength;void main(){vec3 v=uRot*aPos*uLength;gl_Position=vec4(v.xy/uExtent,-v.z/(3.*uExtent),1.);}`;
+const LFS=`#version 300 es
+precision mediump float;uniform vec3 uColor;out vec4 outColor;void main(){outColor=vec4(uColor,1.);}`;
+function program(vs,fs){const p=gl.createProgram();for(const [type,text] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const s=gl.createShader(type);gl.shaderSource(s,text);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(p,s);}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));const u={};for(let i=0;i<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i++){const info=gl.getActiveUniform(p,i);u[info.name]=gl.getUniformLocation(p,info.name);}return {p,u};}
+function upload(a,surface=true){if(!gl)return null;const vao=gl.createVertexArray(),vbo=gl.createBuffer();gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,vbo);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);if(surface){for(const [loc,size,offset] of [[0,3,0],[1,3,12],[2,1,24],[3,1,28]]){gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,size,gl.FLOAT,false,32,offset);}}else{gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,12,0);}gl.bindVertexArray(null);return {vao,vbo,count:a.length/(surface?8:3)};}
+function dispose(mesh){if(mesh&&gl){gl.deleteVertexArray(mesh.vao);gl.deleteBuffer(mesh.vbo);}}
+function initGL(){if(!gl)return;surfaceProgram=program(VS,FS);lineProgram=program(LVS,LFS);axes=upload(new Float32Array([-1,0,0,1,0,0,0,-1,0,0,1,0,0,0,-1,0,0,1]),false);const lines=[],point=(t,p)=>[Math.sin(t)*Math.cos(p),Math.sin(t)*Math.sin(p),Math.cos(t)];for(let j=1;j<6;j++)for(let k=0;k<144;k++)lines.push(...point(PI*j/6,TAU*k/144),...point(PI*j/6,TAU*(k+1)/144));for(let j=0;j<12;j++)for(let k=0;k<72;k++)lines.push(...point(PI*k/72,TAU*j/12),...point(PI*(k+1)/72,TAU*j/12));sphereGrid=upload(new Float32Array(lines),false);gl.enable(gl.DEPTH_TEST);gl.enable(gl.SCISSOR_TEST);gl.disable(gl.CULL_FACE);gl.clearColor(0,0,0,0);}
+function rotMatrix(){const ca=Math.cos(state.az),sa=Math.sin(state.az),t=state.el-PI/2,ct=Math.cos(t),st=Math.sin(t);return new Float32Array([ca,ct*sa,st*sa,-sa,ct*ca,st*ca,0,-st,ct]);}
+function extent(row){return state.scale==='shared'?state.extent:Math.max(.1,row.targetRadius||row.rSurf||orb.rPlot)*1.18;}
+function drawView(v,rot){
+ if(!gl||!v.row.ready)return;const cv=v.canvas,rect=cv.getBoundingClientRect();if(rect.bottom< -150||rect.top>innerHeight+150)return;const k=dpr(),w=Math.max(2,Math.round(rect.width*k)),h=w;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}if(glc.width<w||glc.height<h){glc.width=Math.max(glc.width,w);glc.height=Math.max(glc.height,h);}gl.viewport(0,glc.height-h,w,h);gl.scissor(0,glc.height-h,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ const hyd=v.kind==='hyd',sphere=!hyd&&state.angular!=='polar',mesh=hyd?v.row.hyd:sphere?v.row.sphere:v.row.polar,E=hyd?extent(v.row):1.25;
+ gl.useProgram(surfaceProgram.p);const u=surfaceProgram.u;gl.uniformMatrix3fv(u.uRot,false,rot);gl.uniform1f(u.uExtent,E);gl.uniform1i(u.uCut,hyd&&state.cut?1:0);gl.uniform1i(u.uPhase,(hyd?state.color==='phase':state.angular!=='sphere')?1:0);gl.uniform1i(u.uComplex,v.row.d.kind==='complex'?1:0);gl.uniform1f(u.uM,v.row.d.m);gl.uniform1i(u.uSphere,sphere?1:0);for(const [name,c] of [['uPositive',colors.blue],['uNegative',colors.gold],['uPanel',colors.panel],['uInk',colors.ink]])gl.uniform3fv(u[name],c);
+ if(mesh){gl.bindVertexArray(mesh.vao);gl.drawArrays(gl.TRIANGLES,0,mesh.count);}
+ gl.useProgram(lineProgram.p);const l=lineProgram.u;gl.uniformMatrix3fv(l.uRot,false,rot);gl.uniform1f(l.uExtent,E);if(sphere){gl.uniform1f(l.uLength,1.003);gl.uniform3fv(l.uColor,colors.panel.map((c,i)=>.65*c+.35*colors.axis[i]));gl.bindVertexArray(sphereGrid.vao);gl.drawArrays(gl.LINES,0,sphereGrid.count);}gl.uniform1f(l.uLength,E*.86);gl.uniform3fv(l.uColor,colors.axis);gl.bindVertexArray(axes.vao);gl.drawArrays(gl.LINES,0,axes.count);
+
+ const ctx=v.ctx;ctx.clearRect(0,0,w,h);ctx.drawImage(glc,0,0,w,h,0,0,w,h);ctx.fillStyle=colors.axisCss;ctx.font=(13*k)+'px Georgia';ctx.textAlign='center';ctx.textBaseline='middle';for(const [name,x,y] of [['x',rot[0],rot[1]],['y',rot[3],rot[4]],['z',rot[6],rot[7]]])ctx.fillText(name,(x*.94/2+.5)*w,(.5-y*.94/2)*h);
+}
+
+/* Geometry runs in a local Blob worker, with no downloaded libraries. */
+function workerMain(){
+ const M=OrbitalMath;let current=null,prepared=[],activeJob=0;
+ onmessage=e=>{const c=e.data;try{
+  if(c.type==='init'){
+   current=M.buildOrbital(c.n,c.l);prepared=[];activeJob=c.job;const cache=new Map();
+   for(const d of c.descriptors){
+    const key=(d.kind==='complex'?'c':'r')+Math.abs(d.m);let density=cache.get(key);if(!density){density=M.prepareDensity(current,d);cache.set(key,density);}
+    const target=density.level(c.P),finalIso=M.buildIso(current,d,target.q),polar=M.buildAngular(c.l,d,false),sphere=M.buildAngular(c.l,d,true);
+    const q=M.revealLevel(density.peak,target.q,c.frac),iso=c.frac===1?finalIso:M.buildIso(current,d,q);
+    prepared.push({d,density,target:target.q,targetRadius:finalIso.rSurf,peak:density.peak});
+    postMessage({job:c.job,key:d.key,q,enclosed:density.above(q),peak:density.peak,targetRadius:finalIso.rSurf,rSurf:iso.rSurf,angularMax:polar.maximum,hyd:iso.vertices,polar:polar.vertices,sphere:sphere.vertices},[iso.vertices.buffer,polar.vertices.buffer,sphere.vertices.buffer]);
+   }
+   postMessage({job:c.job,done:true,initial:true,frac:c.frac});
+  }else if(c.type==='frame'&&c.job===activeJob){
+   for(const row of prepared){const q=M.revealLevel(row.peak,row.target,c.frac),iso=M.buildIso(current,row.d,q);postMessage({job:c.job,key:row.d.key,q,enclosed:row.density.above(q),rSurf:iso.rSurf,hyd:iso.vertices},[iso.vertices.buffer]);}
+   postMessage({job:c.job,done:true,initial:false,frac:c.frac});
+  }
+ }catch(err){postMessage({job:c.job,error:err.message});}};
+}
+const workerUrl=URL.createObjectURL(new Blob([$('#orbital-core').textContent,'\n('+workerMain.toString()+')();'],{type:'text/javascript'}));
+function rebuild(){
+ clearTimeout(timer);if(worker){worker.terminate();worker=null;}job++;workerBusy=true;frameBatch=new Map();shownFrac=state.frac;for(const row of rows){dispose(row.hyd);dispose(row.polar);dispose(row.sphere);}rows=[];$('#rows').replaceChildren();
+ const ds=visibleDescriptors();for(const d of ds){
+  const row={d,ready:false,rSurf:0,sliceKey:'',views:[]},sec=document.createElement('section');sec.className='row';
+  sec.innerHTML='<h2 class="row-title"><span>'+state.n+letters[state.l]+' · '+esc(d.label)+'</span><small class="row-metric">Preparing…</small></h2><div class="cells"><details class="cell panel angular" '+(!mobile()?'open':'')+'><summary><span class="step">2</span>Angular dependence</summary><div class="pane-body"><div class="plot-controls"><label>Display <select class="angular-control" aria-label="Angular display"><option value="sphere">Probability |Y|² on a sphere</option><option value="phase">Sign / phase of Y on a sphere</option><option value="polar">Probability |Y|² as lobes</option></select></label></div><p class="plot-symbol angular-heading"></p><canvas class="view3d" role="img" aria-label="Angular factor for '+esc(d.label)+'"></canvas><div class="angular-legend"></div><div class="view-caption angular-caption"></div><p class="angular-story"></p></div></details><details class="cell panel hyd" open><summary><span class="step">3</span>Hydrogen orbital</summary><div class="pane-body"><div class="plot-controls"><label>Color <select class="color-control" aria-label="Orbital color"><option value="phase">Sign / phase of ψ</option><option value="density">One color</option></select></label><label class="cut-label"><input type="checkbox" class="cut-control"> Cutaway</label></div><p class="plot-symbol">ψ(r, θ, φ) = R(r)Y(θ, φ)</p><canvas class="view3d" role="img" aria-label="Full hydrogen orbital for '+esc(d.label)+'"></canvas><div class="angular-legend hyd-legend"></div><div class="view-caption"><p class="hyd-caption"></p><p class="hyd-explanation"></p></div></div></details></div><details class="diagnostics"><summary>Probability-density slice |ψ|²</summary><div class="slice-content"><figure><h3 class="slice-heading">Probability-density slice</h3><div class="cs"><canvas></canvas><svg role="img" aria-label="Probability-density slice for '+esc(d.label)+'"></svg></div><div class="colorbar"></div><div class="colorbar-labels"></div><p class="slice-note"></p><figcaption class="slice-legend"><span class="legend-line"></span>orbital surface level <span class="legend-line legend-dashed"></span>radial nodes</figcaption></figure><div class="slice-explanation"><p>This heat map shows <strong>|ψ|²</strong>, the nonnegative probability density in a plane. It is not the signed wavefunction and not a projection through the atom.</p><p>The contour uses the same density threshold as the full orbital. The scale is logarithmic to reveal faint regions. Change the slice plane or offset in Model setup.</p></div></div></details>';
+  $('#rows').append(sec);row.el=sec;
+  const angularControl=sec.querySelector('.angular-control'),colorControl=sec.querySelector('.color-control'),cutControl=sec.querySelector('.cut-control');
+  if(!rows.length){angularControl.id='angular';colorControl.id='color';cutControl.id='cut';}
+  angularControl.value=state.angular;colorControl.value=state.color;cutControl.checked=state.cut;
+  angularControl.addEventListener('change',e=>{state.angular=e.target.value;syncPlotControls();for(const item of rows)updateCaptions(item);dirty=true;});
+  colorControl.addEventListener('change',e=>{state.color=e.target.value;syncPlotControls();if(state.compare&&state.basis==='complex')rebuild();else{for(const item of rows)updateCaptions(item);dirty=true;}});
+  cutControl.addEventListener('change',e=>{state.cut=e.target.checked;syncPlotControls();for(const item of rows)updateCaptions(item);dirty=true;});
+  row.views=[{kind:'hyd',row,canvas:sec.querySelector('.hyd .view3d')},{kind:'angular',row,canvas:sec.querySelector('.angular .view3d')}];for(const v of row.views){v.ctx=v.canvas.getContext('2d');attachDrag(v.canvas);}
+  row.cs={wrap:sec.querySelector('.cs'),canvas:sec.querySelector('.cs canvas'),svg:sec.querySelector('.cs svg')};row.cs.ctx=row.cs.canvas.getContext('2d');
+  for(const panel of sec.querySelectorAll('details'))panel.addEventListener('toggle',()=>{needLayout=true;dirty=true;});
+  if(!gl)for(const v of row.views){v.canvas.hidden=true;const note=document.createElement('p');note.className='nogl';note.textContent='3D views require WebGL 2. The density slice and radial plots remain available.';v.canvas.after(note);}rows.push(row);
+ }
+ $('#status').textContent='Calculating '+rows.length+' orbital'+(rows.length===1?'':'s')+' locally…';layout();dirty=true;
+ worker=new Worker(workerUrl);const thisJob=job;
+ worker.onmessage=e=>{
+  const a=e.data;if(a.job!==job||thisJob!==job)return;
+  if(a.error){$('#status').textContent='Calculation could not finish: '+a.error;state.playing=false;syncPlay();worker.terminate();worker=null;workerBusy=false;return;}
+  if(!a.done){frameBatch.set(a.key,a);return;}
+  for(const row of rows){const data=frameBatch.get(row.d.key);if(!data)continue;dispose(row.hyd);row.hyd=upload(data.hyd);for(const key of ['q','enclosed','peak','targetRadius','rSurf','angularMax'])if(data[key]!==undefined)row[key]=data[key];if(data.polar){dispose(row.polar);dispose(row.sphere);row.polar=upload(data.polar);row.sphere=upload(data.sphere);}row.ready=true;row.el.querySelector('.row-metric').textContent='Level ρ₀ = '+scientific(row.q)+' a₀⁻³ · enclosed ≈'+percent(row.enclosed);}
+  frameBatch.clear();shownFrac=a.frac;workerBusy=false;
+  if(a.initial&&!state.lock&&state.scale==='shared'){state.extent=Math.max(.5,1.18*Math.max(...rows.map(row=>row.targetRadius)));syncText();}
+  if(a.initial)layout();else for(const row of rows)drawSlice(row);
+  $('#status').textContent='Drag a 3D view to rotate both views.'+(state.compare?' Display choices apply to all compared orbitals.':'');dirty=true;
+ };
+ worker.onerror=e=>{$('#status').textContent='Calculation could not finish. '+(e.message||'This browser may restrict local workers.');state.playing=false;syncPlay();workerBusy=false;worker.terminate();worker=null;};
+ worker.postMessage({type:'init',job,n:state.n,l:state.l,P:state.P,frac:state.frac,descriptors:ds});
+}
+function scientific(x){if(!x)return '0';let e=Math.floor(Math.log10(Math.abs(x))),v=x/10**e;if(Math.abs(+v.toFixed(1))>=10){v/=10;e++;}return v.toFixed(1)+'×10'+toSuper(e);}
+function toSuper(n){return String(n).split('').map(c=>({'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'}[c])).join('');}
+function phaseLegend(real,symbol){return real?'<span class="swatch" style="background:var(--positive)"></span>positive '+symbol+' <span class="swatch" style="background:var(--negative)"></span>negative '+symbol:'arg '+symbol+': 0<span class="phase-ramp"></span>2π';}
+function angularStory(d){
+ if(state.l===0)return 'An s orbital has no preferred direction: |Y|² = 1/(4π) everywhere on the sphere.';
+ if(state.l===1&&d.kind!=='complex'){const axis=d.m===0?'z':d.kind==='cos'?'x':'y';return 'This p orbital’s angular factor changes sign across '+axis+' = 0. Probability is largest along ±'+axis+' and zero in that nodal plane.';}
+ if(state.l===2&&d.kind!=='complex'){
+  const description={real0:'The d_z² harmonic has angular nodes on two cones. Its sign along z is opposite to its sign around the equator.',cos1:'The d_xz harmonic vanishes in the x = 0 and z = 0 planes. Its sign alternates between the four angular lobes.',sin1:'The d_yz harmonic vanishes in the y = 0 and z = 0 planes. Its sign alternates between the four angular lobes.',cos2:'The d_x²−y² harmonic vanishes in the x = y and x = −y planes. Its largest angular probability points along x and y.',sin2:'The d_xy harmonic vanishes in the x = 0 and y = 0 planes. Its lobes lie between the x and y axes.'};
+  return description[d.key]+' The sign/phase sphere makes the sign changes visible.';
+ }
+ if(d.kind==='complex'&&d.m!==0)return 'The angular probability is independent of azimuth φ. The phase winds '+(d.m>0?'+':'−')+Math.abs(d.m)+' turn'+(Math.abs(d.m)===1?'':'s')+' around z. Select the sign/phase sphere to see this winding.';
+ if(d.kind==='complex'&&d.m===0)return 'This m = 0 harmonic is independent of azimuth φ. Its dependence on the polar angle θ creates bands separated by angular nodes.';
+ return 'This real harmonic has positive and negative angular regions separated by nodes. Changing n keeps this angular pattern; changing ℓ or the selected harmonic changes it.';
+}
+function updateCaptions(row){
+ const real=row.d.kind!=='complex',sphere=state.angular!=='polar',probability=state.angular==='sphere';
+ row.el.querySelector('.angular-heading').textContent=probability?'|Y(θ, φ)|² on a unit sphere':sphere?'Y(θ, φ) on a unit sphere':'Lobed diagram of |Y(θ, φ)|²';
+ row.el.querySelector('.hyd-caption').textContent=(state.scale==='shared'?'Shared scale':'Fit view')+' · ±'+fmt(extent(row))+' a₀'+(state.cut?' · quarter cut away':' · complete surface');
+ row.el.querySelector('.hyd-legend').innerHTML=state.color==='phase'?phaseLegend(real,'ψ'):'One color · no sign or phase information';
+ row.el.querySelector('.hyd-explanation').textContent='Surface: |ψ|² = ρ₀. Every point on the surface has the same density; its size is measured in Bohr radii.';
+ row.el.querySelector('.angular-legend').innerHTML=probability?'0<span class="magnitude-ramp"></span>'+ (row.angularMax===undefined?'…':fmt(row.angularMax))+' sr⁻¹':phaseLegend(real,'Y');
+ row.el.querySelector('.angular-caption').textContent=probability?'Color intensity shows probability per solid angle. The sphere represents directions, not distances.':sphere?'Color shows '+(real?'the sign of Y':'the phase of Y')+'; intensity scales with |Y|. Pale directions are near nodes.':'Radius ∝ |Y|², divided by its maximum. Color shows '+(real?'the sign of Y':'the phase of Y')+'. These are not physical lengths.';
+ row.el.querySelector('.angular-story').textContent=angularStory(row.d);
+}
+
+/* Radial amplitude, its square, and shell probability. */
+const radialPlots=[{id:'plotR',f:r=>orb.R(r),color:'var(--blue)'},{id:'plotR2',f:r=>orb.R(r)**2,color:'var(--gold)'},{id:'plotP',f:r=>r*r*orb.R(r)**2,color:'var(--red)',fill:true}];
+function niceStep(x){const p=10**Math.floor(Math.log10(Math.max(x,1e-20))),f=x/p;return (f<=1?1:f<=2?2:f<=5?5:10)*p;}
+function radialLayout(){if(!$('#radialDetails').open)return;for(const p of radialPlots){const el=$('#'+p.id),svg=el.querySelector('svg'),w=el.clientWidth,h=el.clientHeight;svg.replaceChildren();if(el.hidden||w<80)continue;svg.setAttribute('viewBox','0 0 '+w+' '+h);const values=Array.from({length:901},(_,i)=>p.f(orb.rPlot*i/900)),lo=Math.min(0,...values),hi=Math.max(...values),span=hi-lo,x0=47,x1=w-9,y0=15,y1=h-23,ymin=lo<0?lo-.07*span:0,ymax=hi+.12*span,sx=r=>x0+(x1-x0)*r/orb.rPlot,sy=y=>y1-(y1-y0)*(y-ymin)/(ymax-ymin);Object.assign(p,{sx,sy,x0});
+ S('rect',{x:x0,y:y0,width:x1-x0,height:y1-y0,class:'pbg'},svg);const step=niceStep((ymax-ymin)/3.8),power=hi<.01?Math.floor(Math.log10(hi)):0,factor=10**power;for(let v=Math.ceil(ymin/step)*step;v<=ymax;v+=step){S('line',{x1:x0,x2:x0+4,y1:sy(v),y2:sy(v),class:'tick'},svg);S('text',{x:x0-5,y:sy(v)+4,'text-anchor':'end'},svg,(v/factor).toFixed(Math.max(0,-Math.floor(Math.log10(step/factor)+1e-8))));}if(power)S('text',{x:x0,y:y0-4},svg,'×10'+toSuper(power));const dx=niceStep(orb.rPlot/4);for(let r=0;r<=orb.rPlot;r+=dx){S('line',{x1:sx(r),x2:sx(r),y1:y1,y2:y1-4,class:'tick'},svg);S('text',{x:sx(r),y:y1+17,'text-anchor':'middle'},svg,String(+r.toFixed(3)));}
+ if(lo<0)S('line',{x1:x0,x2:x1,y1:sy(0),y2:sy(0),class:'zero'},svg);let path='';for(let i=0;i<values.length;i++)path+=(i?'L':'M')+sx(i*orb.rPlot/900).toFixed(2)+' '+sy(values[i]).toFixed(2);if(p.fill){S('path',{d:path+'L'+x1+' '+y1+'L'+x0+' '+y1+'Z',fill:p.color,opacity:.16},svg);}S('path',{d:path,class:'curve',stroke:p.color},svg);if(state.nodes)for(const node of orb.nodes)S('line',{x1:sx(node),x2:sx(node),y1:y0,y2:y1,class:'node-line'},svg);
+ }}
+function slicePoint(a,b){return state.slice==='xz'?[a,state.offset,b]:state.slice==='yz'?[state.offset,a,b]:[a,b,state.offset];}
+function contour(values,N,level,transform){let path='';const pairs=[[0,1],[1,2],[2,3],[3,0]];for(let j=0;j<N-1;j++)for(let i=0;i<N-1;i++){const ids=[j*N+i,j*N+i+1,(j+1)*N+i+1,(j+1)*N+i],xy=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]],hits=[];for(const [a,b] of pairs){const va=values[ids[a]]-level,vb=values[ids[b]]-level;if((va>0)!==(vb>0)){const t=va/(va-vb);hits.push(transform(xy[a][0]+t*(xy[b][0]-xy[a][0]),xy[a][1]+t*(xy[b][1]-xy[a][1])));}}for(let k=0;k+1<hits.length;k+=2)path+='M'+hits[k][0].toFixed(2)+' '+hits[k][1].toFixed(2)+'L'+hits[k+1][0].toFixed(2)+' '+hits[k+1][1].toFixed(2);}return path;}
+function drawSlice(row){
+ if(!row.ready)return;const cs=row.cs,box=cs.wrap.getBoundingClientRect();if(box.width<40||box.height<40)return;const E=extent(row),N=181,key=[state.n,state.l,row.d.key,state.slice,state.offset,E].join(':'),max=orb.maxR**2*(2*state.l+1)/(4*PI),min=max*1e-6;
+ if(row.sliceKey!==key){row.sliceKey=key;cs.values=new Float32Array(N*N);let highest=0;for(let j=0;j<N;j++)for(let i=0;i<N;i++){const a=(i/(N-1)*2-1)*E,b=(1-j/(N-1)*2)*E,v=M.densityAt(orb,row.d,...slicePoint(a,b));cs.values[j*N+i]=v;highest=Math.max(highest,v);}cs.nodal=highest<max*1e-22;const image=new ImageData(N,N);for(let i=0;i<cs.values.length;i++){const v=cs.values[i],t=v>min?M.clamp(Math.log10(v/min)/6,0,1):0;for(let c=0;c<3;c++)image.data[i*4+c]=Math.round(255*(colors.panel[c]+(colors.ink[c]-colors.panel[c])*(t?.12+.75*t:0)));image.data[i*4+3]=255;}cs.image=document.createElement('canvas');cs.image.width=N;cs.image.height=N;cs.image.getContext('2d').putImageData(image,0,0);}
+ const W=box.width,H=box.height,pad={l:39,r:12,t:8,b:34},side=Math.max(20,Math.min(W-pad.l-pad.r,H-pad.t-pad.b)),x0=pad.l+(W-pad.l-pad.r-side)/2,y0=pad.t,k=dpr();cs.canvas.width=Math.round(W*k);cs.canvas.height=Math.round(H*k);cs.ctx.setTransform(k,0,0,k,0,0);cs.ctx.clearRect(0,0,W,H);cs.ctx.drawImage(cs.image,x0,y0,side,side);const svg=cs.svg;svg.replaceChildren();svg.setAttribute('viewBox','0 0 '+W+' '+H);const clip=S('clipPath',{id:'sliceClip-'+row.d.key},svg);S('rect',{x:x0,y:y0,width:side,height:side},clip);S('rect',{x:x0,y:y0,width:side,height:side,class:'frame'},svg);const ticks=niceStep(E/3);for(let v=-Math.floor(E/ticks)*ticks;v<=E;v+=ticks){const x=x0+(v/E+1)*side/2,y=y0+(1-v/E)*side/2;S('line',{x1:x,x2:x,y1:y0+side,y2:y0+side-4,class:'tick'},svg);S('text',{x,y:y0+side+16,'text-anchor':'middle'},svg,String(+v.toFixed(2)));S('text',{x:x0-5,y:y+4,'text-anchor':'end'},svg,String(+v.toFixed(2)));}
+ const names=state.slice==='xz'?['x','z','y']:state.slice==='yz'?['y','z','x']:['x','y','z'];S('text',{x:x0+side/2,y:y0+side+31,'text-anchor':'middle'},svg,names[0]+' (a₀)');S('text',{x:x0+side+4,y:y0+12},svg,names[1]);
+ const overlay=S('g',{'clip-path':'url(#sliceClip-'+row.d.key+')'},svg);if(state.nodes)for(const node of orb.nodes)if(node>Math.abs(state.offset))S('circle',{cx:x0+side/2,cy:y0+side/2,r:Math.sqrt(node*node-state.offset*state.offset)/E*side/2,class:'node-line'},overlay);S('path',{d:contour(cs.values,N,row.q,(x,y)=>[x0+x/(N-1)*side,y0+y/(N-1)*side]),class:'iso-line'},overlay);cs.side=side;cs.E=E;
+ row.el.querySelector('.slice-heading').textContent=names[0]+'–'+names[1]+' probability density |ψ|²';row.el.querySelector('.slice-note').textContent=cs.nodal?'This slice is a nodal plane. Try another plane or an offset slice.':names[2]+' = '+fmt(state.offset)+' a₀ · logarithmic |ψ|² scale';row.el.querySelector('.colorbar-labels').textContent=scientific(min)+'   →   '+scientific(max)+' a₀⁻³';
+}
+function layout(){radialLayout();for(const row of rows){updateCaptions(row);drawSlice(row);}dirty=true;}
+function attachDrag(canvas){canvas.addEventListener('pointerdown',e=>{drag={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);canvas.classList.add('dragging');});canvas.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;state.az+=(e.clientX-drag.x)*.01;state.el=M.clamp(state.el+(e.clientY-drag.y)*.01,-1.5,1.5);drag.x=e.clientX;drag.y=e.clientY;dirty=true;});for(const type of ['pointerup','pointercancel'])canvas.addEventListener(type,()=>{drag=null;canvas.classList.remove('dragging');});}
+function syncPlay(){$('#play').innerHTML=state.playing?'Ⅱ <span>Pause</span>':'▶ <span>Play</span>';$('#play').setAttribute('aria-label',state.playing?'Pause the isosurface reveal':'Play the isosurface reveal');}
+function levelRange(values,asPercent=false){if(!values.length)return '—';const min=Math.min(...values),max=Math.max(...values),f=x=>asPercent?percent(x):(100*x).toFixed(x<.1?1:0)+'%',lo=f(min),hi=f(max);return lo===hi?lo:lo+'–'+hi;}
+function requestLevelFrame(now){if(workerBusy||!worker||rows.some(row=>!row.ready))return;workerBusy=true;lastFrameSent=now;frameBatch.clear();worker.postMessage({type:'frame',job,frac:state.frac});}
+function render(){
+ const ready=rows.filter(row=>row.ready);$('#levelVal').textContent=levelRange(ready.map(row=>row.q/row.peak));$('#probVal').textContent=levelRange(ready.map(row=>row.enclosed),true);
+ $('#level').setAttribute('aria-valuetext','Density threshold '+$('#levelVal').textContent+' of peak; enclosed probability '+$('#probVal').textContent);
+ if(document.activeElement!==$('#level'))$('#level').value=String(Math.round(state.frac*1000));
+ const rot=rotMatrix();for(const row of rows)for(const v of row.views)drawView(v,rot);
+}
+
+function syncPlotControls(){for(const input of document.querySelectorAll('.angular-control'))input.value=state.angular;for(const input of document.querySelectorAll('.color-control'))input.value=state.color;for(const input of document.querySelectorAll('.cut-control'))input.checked=state.cut;}
+
+/* Controls and shareable, validated view parameters. */
+$('#basis').addEventListener('change',e=>{state.basis=e.target.value;state.selection=state.basis==='real'?'real0':'m0';buildSelect();syncText();rebuild();});
+$('#orbital').addEventListener('change',e=>{state.selection=e.target.value;state.compare=false;syncText();rebuild();});
+$('#compare').addEventListener('click',()=>{state.compare=!state.compare;syncText();rebuild();});
+$('#iso').addEventListener('input',e=>{state.P=+e.target.value/100;state.frac=1;state.playing=false;syncPlay();$('#isoOut').textContent=e.target.value+'%';$('#status').textContent='Updating the final probability regions…';clearTimeout(timer);timer=setTimeout(rebuild,140);});
+$('#level').addEventListener('input',e=>{state.frac=+e.target.value/1000;state.playing=false;syncPlay();requestLevelFrame(performance.now());dirty=true;});
+$('#play').addEventListener('click',()=>{if(!state.playing&&state.frac>=1)state.frac=0;state.playing=!state.playing;syncPlay();dirty=true;});
+for(const key of ['spin','nodes'])$('#'+key).addEventListener('click',()=>{state[key]=!state[key];syncText();if(key==='nodes')layout();dirty=true;});
+$('#radialMode').addEventListener('change',e=>{state.radialMode=e.target.value;radialText();radialLayout();});
+$('#slice').addEventListener('change',e=>{state.slice=e.target.value;for(const row of rows)drawSlice(row);dirty=true;});
+function applyOffset(){const input=$('#offset');if(input.value==='')return;const v=+input.value;if(Number.isFinite(v)&&Math.abs(v)<=1000){state.offset=v;for(const row of rows)drawSlice(row);dirty=true;}}
+let offsetTimer=0;$('#offset').addEventListener('input',()=>{clearTimeout(offsetTimer);offsetTimer=setTimeout(applyOffset,120);});$('#offset').addEventListener('change',applyOffset);
+$('#scale').addEventListener('change',e=>{state.scale=e.target.value;syncText();layout();});
+function applyExtent(){const input=$('#extent');if(input.value==='')return;const v=+input.value;if(Number.isFinite(v)&&v>=.5&&v<=1000){state.extent=v;state.lock=true;$('#lock').checked=true;layout();}}
+let extentTimer=0;$('#extent').addEventListener('input',()=>{clearTimeout(extentTimer);extentTimer=setTimeout(applyExtent,120);});$('#extent').addEventListener('change',applyExtent);
+$('#lock').addEventListener('change',e=>{state.lock=e.target.checked;});
+$('#reset').addEventListener('click',()=>{state.az=-.9;state.el=.4;state.spin=false;if(state.scale==='shared'){state.extent=Math.max(.5,1.18*Math.max(...rows.map(row=>row.targetRadius||row.rSurf||orb.rPlot)));$('#extent').value=fmt(state.extent);}syncText();layout();});
+$('#radialDetails').addEventListener('toggle',()=>{needLayout=true;});
+$('#copy').addEventListener('click',async()=>{const u=new URL(location.href);u.search='';for(const [k,v] of Object.entries(state))if(!['playing','spin'].includes(k))u.searchParams.set(k,String(v));try{await navigator.clipboard.writeText(u.href);$('#copy').textContent='Copied';setTimeout(()=>$('#copy').textContent='Copy view link',1600);}catch{prompt('Copy this view link:',u.href);}});
+function restore(){const p=new URLSearchParams(location.search);for(const k of ['n','l'])if(p.has(k))state[k]=Number(p.get(k));if(!Number.isInteger(state.n)||state.n<1||state.n>8)state.n=2;if(!Number.isInteger(state.l)||state.l<0||state.l>=state.n)state.l=Math.min(1,state.n-1);for(const [k,values] of Object.entries({basis:['real','complex'],color:['phase','density'],scale:['shared','fit'],slice:['xz','yz','xy'],angular:['polar','sphere','phase'],radialMode:['probability','amplitude','squared']}))if(values.includes(p.get(k)))state[k]=p.get(k);for(const k of ['cut','nodes','compare','lock'])if(p.has(k))state[k]=p.get(k)==='true';for(const [k,a,b] of [['P',.3,.95],['extent',.5,1000],['frac',0,1],['offset',-1000,1000],['az',-1000,1000],['el',-1.5,1.5]])if(p.has(k)&&Number.isFinite(+p.get(k)))state[k]=M.clamp(+p.get(k),a,b);const ds=M.descriptors(state.l,state.basis);if(ds.some(d=>d.key===p.get('selection')))state.selection=p.get('selection');else state.selection=state.basis==='real'?'real0':'m0';orb=M.buildOrbital(state.n,state.l);if(!p.has('extent'))state.extent=orb.rPlot;}
+restore();for(const k of ['basis','scale','slice','radialMode','offset','extent'])$('#'+k).value=state[k];$('#iso').value=Math.round(state.P*100);$('#lock').checked=state.lock;$('#radialDetails').open=!mobile();$('#modelSetup').open=false;
+try{initGL();}catch(e){console.error(e);gl=null;}
+theme();buildPickers();buildSelect();syncPickers();syncText();rebuild();
+window.addEventListener('resize',()=>{needLayout=true;});window.addEventListener('scroll',()=>{dirty=true;},{passive:true});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',theme);new ResizeObserver(()=>{needLayout=true;}).observe($('#rows'));
+function tick(now){const dt=Math.min(.1,(now-last)/1000);last=now;if(state.playing){state.frac+=dt/16;if(state.frac>=1){state.frac=1;state.playing=false;syncPlay();}}if(Math.abs(state.frac-shownFrac)>.00001&&!workerBusy&&worker&&now-lastFrameSent>=110)requestLevelFrame(now);if(state.spin&&!drag){state.az+=dt*.2;dirty=true;}if(needLayout){needLayout=false;layout();}if(dirty){dirty=false;render();}requestAnimationFrame(tick);}requestAnimationFrame(tick);
+window.addEventListener('pagehide',()=>{state.playing=false;syncPlay();if(worker){worker.terminate();worker=null;}workerBusy=false;});
+window.addEventListener('pageshow',e=>{if(e.persisted)rebuild();});
+})();
+</script>
+</body>
+</html>

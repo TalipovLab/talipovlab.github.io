@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="js">
+<head>
+<meta charset="utf-8">
+<title>Hydrogen Orbital Explorer: Radial Functions and Spherical Harmonics | Talipov Lab</title>
+
+<meta name="theme-color" content="#008800"/>
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="assets/export/3171dd0679483c47b417.css"/>
+
+
+
+
+
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="assets/group-logo.png" type="image/png">
+<link rel="stylesheet" href="assets/public.css">
+<link rel="stylesheet" href="assets/about-website.css?v=20261208">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script src="assets/public.js" defer></script>
+<script src="assets/katex/katex.min.js" defer></script>
+<script src="assets/katex/contrib/auto-render.min.js" defer></script>
+<script src="assets/math-render.js" defer></script>
+
+
+
+
+
+
+<link rel="stylesheet" href="assets/discovery.css?v=20261203">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="assets/orbitals/style.css?v=20261211">
+<script src="assets/orbitals/core.js?v=20261211" defer></script>
+<script src="assets/orbitals/ui.js?v=20261211" defer></script>
+<link rel="canonical" href="https://talipovlab.github.io/orbitals.html">
+<meta name="description" content="Explore hydrogen orbitals with radial probability plots, spherical harmonics on a sphere, real and complex states, density isosurfaces, phase colors, and optional cutaway.">
+<meta name="robots" content="index,follow">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Hydrogen Orbital Explorer: Radial Functions and Spherical Harmonics | Talipov Lab">
+<meta name="twitter:description" content="Explore hydrogen orbitals with radial probability plots, spherical harmonics on a sphere, real and complex states, density isosurfaces, phase colors, and optional cutaway.">
+<meta name="twitter:image" content="https://talipovlab.github.io/assets/group-logo.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Talipov Lab">
+<meta property="og:title" content="Hydrogen Orbital Explorer: Radial Functions and Spherical Harmonics | Talipov Lab">
+<meta property="og:description" content="Explore hydrogen orbitals with radial probability plots, spherical harmonics on a sphere, real and complex states, density isosurfaces, phase colors, and optional cutaway.">
+<meta property="og:url" content="https://talipovlab.github.io/orbitals.html">
+<meta property="og:image" content="https://talipovlab.github.io/assets/group-logo.png">
+<meta property="og:image:alt" content="Talipov Lab emblem">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ResearchOrganization", "@id": "https://talipovlab.github.io/#lab", "name": "Talipov Lab", "url": "https://talipovlab.github.io/", "description": "Computational chemistry research group at New Mexico State University.", "sameAs": ["https://github.com/TalipovLab"]}, {"@type": "WebSite", "@id": "https://talipovlab.github.io/#website", "name": "Talipov Lab", "url": "https://talipovlab.github.io/", "publisher": {"@id": "https://talipovlab.github.io/#lab"}, "inLanguage": "en"}, {"@type": "WebPage", "@id": "https://talipovlab.github.io/orbitals.html#webpage", "url": "https://talipovlab.github.io/orbitals.html", "name": "Hydrogen Orbital Explorer: Radial Functions and Spherical Harmonics | Talipov Lab", "description": "Explore hydrogen orbitals with radial probability plots, spherical harmonics on a sphere, real and complex states, density isosurfaces, phase colors, and optional cutaway.", "isPartOf": {"@id": "https://talipovlab.github.io/#website"}, "inLanguage": "en", "mainEntity": {"@id": "https://talipovlab.github.io/orbitals.html#application"}}, {"@type": "WebApplication", "@id": "https://talipovlab.github.io/orbitals.html#application", "name": "Hydrogen orbital explorer", "url": "https://talipovlab.github.io/orbitals.html", "description": "Explore hydrogen orbitals with radial probability plots, spherical harmonics on a sphere, real and complex states, density isosurfaces, phase colors, and optional cutaway.", "applicationCategory": "EducationalApplication", "applicationSubCategory": "Computational chemistry", "operatingSystem": "Any", "browserRequirements": "Requires a modern browser with JavaScript for calculations. Guides are available as HTML.", "isAccessibleForFree": true, "publisher": {"@id": "https://talipovlab.github.io/#lab"}}]}</script>
+</head>
+<body id="group-site" class="tg-public">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead"><div class="wrap header-inner">
+<a class="brand" href="index.html"><img class="original-logo" src="assets/group-logo.png" width="64" height="64" alt="Talipov Lab emblem"><span><strong>Talipov Lab</strong><small>Computational Chemistry<br>New Mexico State University</small></span></a>
+<button class="menu-button" aria-controls="main-nav" aria-expanded="false">Menu</button>
+<nav id="main-nav" aria-label="Main navigation">
+<a href="research.html">Research</a><a href="people.html">People</a><a href="publications.html">Publications</a><a href="software.html">Software</a><a href="teaching.html">Teaching</a><a href="resources.html">Resources</a><a href="join.html" class="nav-join">Join us</a></nav></div></header>
+<main id="main" class="dokuwiki"><div class="wrap">
+<div class="page">
+
+
+<div class="page-intro plugin_wrap"><div class="eyebrow plugin_wrap">
+<p>
+Stationary quantum mechanics
+</p>
+</div>
+<h1 class="sectionedit5" id="hydrogen_orbitals">Hydrogen orbitals</h1>
+<div class="lead plugin_wrap">
+<p>
+See how distance from the nucleus and direction combine to give an orbital its shape.
+</p>
+</div></div>
+<div id="orbital-app">
+  <div class="separation"><p id="formula" class="formula"></p><p>Radial factor × angular factor = full orbital</p></div>
+ <details id="modelSetup" class="setup panel" open><summary>Model setup <span id="modelSummary"></span></summary><div class="setup-body">
+  <div class="quantum-controls">
+   <span id="nLabel"><span class="math">n</span><span class="sr">, principal quantum number</span></span><div id="nSeg" class="seg" role="radiogroup" aria-labelledby="nLabel"></div>
+   <span id="lLabel"><span class="math">ℓ</span><span class="sr">, angular momentum quantum number</span></span><div id="lSeg" class="seg" role="radiogroup" aria-labelledby="lLabel"></div>
+  </div>
+  <div class="controls">
+   <label>Basis <select id="basis"><option value="real">Real orbitals</option><option value="complex">Complex m states</option></select></label>
+   <label>Orbital <select id="orbital"></select></label>
+   <button id="compare" aria-pressed="false" class="btn">Compare orbitals</button>
+   <label class="iso">Final probability region <input id="iso" type="range" min="30" max="95" step="1" value="80"><output id="isoOut" for="iso">80%</output></label>
+  </div>
+  <p class="basis-note" id="basisNote"></p>
+  <details id="viewOptions" class="view-options"><summary>Scale, slice, and camera</summary><div class="options-inner">
+   <label>3D scale <select id="scale"><option value="shared">Shared Bohr scale</option><option value="fit">Fit each orbital</option></select></label>
+   <label id="extentLabel">Extent ± <input id="extent" type="number" min="0.5" max="1000" step="0.5" value="15"> a₀</label>
+   <label><input id="lock" type="checkbox"> Keep this extent</label>
+   <label>Slice plane <select id="slice"><option value="xz">x–z</option><option value="yz">y–z</option><option value="xy">x–y</option></select></label>
+   <label>Slice offset <input id="offset" type="number" min="-1000" max="1000" step="0.5" value="0"> a₀</label>
+   <button id="nodes" class="btn" aria-pressed="true">Radial nodes</button>
+   <button id="spin" class="btn" aria-pressed="false">Rotate</button>
+   <button id="reset" class="btn">Reset view</button>
+   <button id="copy" class="btn">Copy view link</button>
+  </div></details>
+ </div></details>
+ <div id="bar" class="bar">
+  <span class="reveal-label">Isosurface reveal</span>
+  <button id="play" class="btn primary" aria-label="Play the isosurface reveal">▶ <span>Play</span></button>
+  <label class="scrub"><span class="sr">Isosurface reveal level</span><input id="level" type="range" min="0" max="1000" step="1" value="1000"></label>
+  <span class="readout">Level / peak: <output id="levelVal">—</output></span>
+  <span class="prob-readout">Enclosed: <output id="probVal">—</output></span>
+ </div>
+ <p class="reveal-note">Play lowers the density level to reveal more of the orbital. The state is stationary; this is not time evolution.</p>
+ <p id="status" role="status" aria-live="polite" class="status">Preparing the orbitals…</p>
+ <div role="region" aria-label="Orbital views" class="fig" id="orbital-views" tabindex="-1">
+  <aside class="radial">
+   <p class="shared-label" id="radialShared"></p>
+   <details class="panel" id="radialDetails" open><summary><span class="step">1</span>Radial dependence</summary>
+    <div class="pane-body radial-body">
+     <div class="plot-controls"><label>Plot <select id="radialMode"><option value="probability">Shell probability r²|R|²</option><option value="amplitude">Radial amplitude R</option><option value="squared">Squared radial factor |R|²</option></select></label></div>
+     <p class="plot-symbol" id="radialQuantity"></p>
+     <div class="rplot" id="plotR"><svg role="img" aria-label="Radial amplitude R as a function of distance"></svg></div>
+     <div class="rplot" id="plotR2"><svg role="img" aria-label="Squared radial factor, not shell probability"></svg></div>
+     <div class="rplot" id="plotP"><svg role="img" aria-label="Radial probability density r squared R squared"></svg></div>
+     <p class="axis-title">Distance from the nucleus, <span class="math">r</span> (a₀)</p>
+     <p class="plot-note" id="radialExplanation"></p>
+     <p class="small" id="nodeCount"></p>
+     <p class="small">The same <span class="math">n</span> and <span class="math">ℓ</span> give the same radial function for every orientation and basis shown here.</p>
+    </div>
+   </details>
+  </aside>
+  <div id="rows" class="rows"></div>
+ </div>
+ <section class="reading" aria-labelledby="readingTitle">
+  <h2 id="readingTitle">How the three views fit together</h2>
+  <p>The radial factor <span class="math">R</span> sets the dependence on distance. The angular factor <span class="math">Y</span>, a spherical harmonic or a real combination of harmonics, sets the dependence on direction. Multiplying them gives the spatial wavefunction <span class="math">ψ</span>. Its squared magnitude is the probability density.</p>
+  <div class="explain-grid">
+   <div><h3>1. Distance: radial dependence</h3><p>The shell probability plot includes the factor <span class="math">r</span>²: a shell farther from the nucleus has more volume. The area between two distances gives the probability of finding the electron in that interval, summed over all directions. The total area is 1.</p><p>Switch to <strong>Radial amplitude</strong> to see the sign changes of <span class="math">R</span>. Its square alone is not the shell probability. Dashed lines mark radial nodes at nonzero distances.</p></div>
+   <div><h3>2. Direction: angular dependence</h3><p>Every point on the sphere represents a direction, not an electron’s distance. The polar angle <span class="math">θ</span> is measured from +<span class="math">z</span>; the azimuth <span class="math">φ</span> runs around the <span class="math">z</span> axis. Color shows <span class="math">|Y|</span>² per unit solid angle. Its integral over all directions is 1.</p><p>The sign/phase view shows <span class="math">Y</span> itself through color, with pale regions near nodes. The lobed alternative uses distance from the center to encode <span class="math">|Y|</span>²; those radii are a plotting convention, not lengths in the atom.</p></div>
+   <div><h3>3. Together: the hydrogen orbital</h3><p>The full orbital combines both factors. Its surface joins points with the same <span class="math">|ψ|</span>². Color identifies the sign of a real wavefunction or the phase of a complex one; it does not mean that probability can be negative.</p><p>The selected probability is integrated over all regions above the density level, including hidden parts. Cutaway only changes visibility. This orbital has a diffuse tail beyond the surface, not a hard edge.</p></div>
+  </div>
+  <p class="combined-probability">For a small radial interval and a small solid angle:</p>
+  <math display="block" aria-label="Probability equals r squared times absolute R squared dr, times absolute Y squared d omega"><mrow><mi>dP</mi><mo>=</mo><msup><mi>r</mi><mn>2</mn></msup><msup><mrow><mo>|</mo><mi>R</mi><mo>|</mo></mrow><mn>2</mn></msup><mi>dr</mi><mo>·</mo><msup><mrow><mo>|</mo><mi>Y</mi><mo>|</mo></mrow><mn>2</mn></msup><mi>dΩ</mi><mo>,</mo><mspace width="1em"/><mi>dΩ</mi><mo>=</mo><mi>sin</mi><mi>θ</mi><mi>dθ</mi><mi>dφ</mi></mrow></math>
+ </section>
+ <details class="guide"><summary>Basis conventions, slices, and numerical details</summary>
+  <p>For a fixed <span class="math">ℓ</span>, real orbitals with nonzero angular index combine the +<span class="math">m</span> and −<span class="math">m</span> complex states. Familiar p and d labels identify their orientations. Except for the <span class="math">m</span> = 0 member, these real functions are not eigenstates of angular momentum along <span class="math">z</span>. Complex states have definite <span class="math">m</span>; opposite values share a density and have opposite azimuthal phase winding. An overall sign or phase is conventional.</p>
+  <p>A density slice evaluates <span class="math">|ψ|</span>² in the selected plane. It does not integrate over the missing coordinate. Its logarithmic scale reveals faint regions, and its contour matches the full orbital’s density level. A blank slice can be a nodal plane; change the plane or its offset to see the orbital.</p>
+  <p>The reveal lowers the threshold logarithmically from near the peak to the level enclosing the final probability. “Level / peak” compares the current level with each orbital’s maximum density. The radial and angular factors stay unchanged, and the orbital’s viewing scale stays fixed throughout the reveal.</p>
+  <p>Hydrogen, nuclear charge <span class="math">Z</span> = 1, in atomic units; a₀ is the Bohr radius. The volume probability density has units a₀⁻³; the radial probability density has units a₀⁻¹. Probability thresholds use angular quadrature and radial integration. Surfaces use a finite mesh; fine features of high-<span class="math">n</span> states depend on numerical resolution. Calculations and mathematical notation work without external libraries.</p>
+  <p>Background: <a href="https://dlmf.nist.gov/14.30">NIST: spherical harmonics</a> · <a href="https://ocw.mit.edu/courses/5-111-principles-of-chemical-science-fall-2008/resources/lecnotes06/">MIT: hydrogen wavefunctions and radial distributions</a>.</p>
+ </details>
+ <p class="small offline-download"><a href="assets/orbitals/offline.html" download="talipov-lab-hydrogen-orbitals.html">Download the orbital viewer for offline use</a></p>
+</div>
+
+</div>
+</div></main>
+<footer class="footer"><div class="wrap"><div class="footer-grid">
+<div><p class="footer-name">Talipov Lab</p><p>Computational chemistry at New Mexico State University.<br>Department of Chemistry and Biochemistry · Las Cruces, NM</p></div>
+<div><h3>Explore</h3><div class="footer-links"><a href="research.html">Research</a><a href="people.html">People</a><a href="publications.html">Publications</a><a href="software.html">Software</a><a href="teaching.html">Teaching</a><a href="resources.html">Resources</a><a href="join.html">Join us</a></div></div>
+<div><h3>Get in touch</h3><p><a href="mailto:talipovm@nmsu.edu">talipovm@nmsu.edu</a><br><a href="https://chemistry.nmsu.edu/">NMSU Chemistry &amp; Biochemistry</a></p></div>
+</div><div class="footer-bottom"><span>© 2026 Talipov Lab · <a href="about-this-website.html">About this website &amp; AI use</a></span><span><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Edited with DokuWiki · Hosted on GitHub Pages</span></div></div></footer>
+<div id="screen__mode" class="no"></div>
+</body></html>
