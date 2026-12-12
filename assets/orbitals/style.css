@@ -240,6 +240,12 @@
 #group-site #orbital-app .plot-controls select{font-size:12px}
 #group-site #orbital-app .plot-controls>label:not(.cut-label){flex-basis:180px}
 #group-site #orbital-app .plot-controls .cut-label{min-height:32px}
+}#group-site #orbital-app .slice-toolbar{padding:5px 10px 4px;margin:0;justify-content:flex-start;gap:8px 18px}
+#group-site #orbital-app .slice-toolbar>label:not(.cut-label){flex:0 1 auto}
+#group-site #orbital-app .slice-toolbar select{min-width:85px}
+#group-site #orbital-app .slice-toolbar input[type=number]{width:78px}
+@media(max-width:520px){#group-site #orbital-app .slice-toolbar{padding-inline:0}
+#group-site #orbital-app .slice-toolbar>label:not(.cut-label){flex:0 1 auto}
 }
 
 #group-site #orbital-app{margin:.75rem 0 2rem;min-width:0}

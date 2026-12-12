@@ -13,12 +13,10 @@
    <label class="iso">Final probability region <input id="iso" type="range" min="30" max="95" step="1" value="80"><output id="isoOut" for="iso">80%</output></label>
   </div>
   <p class="basis-note" id="basisNote"></p>
-  <details id="viewOptions" class="view-options"><summary>Scale, slice, and camera</summary><div class="options-inner">
+  <details id="viewOptions" class="view-options"><summary>Scale and camera</summary><div class="options-inner">
    <label>3D scale <select id="scale"><option value="shared">Shared Bohr scale</option><option value="fit">Fit each orbital</option></select></label>
    <label id="extentLabel">Extent ± <input id="extent" type="number" min="0.5" max="1000" step="0.5" value="15"> a₀</label>
    <label><input id="lock" type="checkbox"> Keep this extent</label>
-   <label>Slice plane <select id="slice"><option value="xz">x–z</option><option value="yz">y–z</option><option value="xy">x–y</option></select></label>
-   <label>Slice offset <input id="offset" type="number" min="-1000" max="1000" step="0.5" value="0"> a₀</label>
    <button id="nodes" class="btn" aria-pressed="true">Radial nodes</button>
    <button id="spin" class="btn" aria-pressed="false">Rotate</button>
    <button id="reset" class="btn">Reset view</button>
@@ -55,7 +53,7 @@
  </div>
  <section class="reading" aria-labelledby="readingTitle">
   <h2 id="readingTitle">How the three views fit together</h2>
-  <p>The radial factor <span class="math">R</span> sets the dependence on distance. The angular factor <span class="math">Y</span>, a spherical harmonic or a real combination of harmonics, sets the dependence on direction. Multiplying them gives the spatial wavefunction <span class="math">ψ</span>. Its squared magnitude is the probability density.</p>
+  <p>Think of an orbital’s shape in terms of distance and direction. The radial part, <span class="math">R</span>, tells us how the wavefunction changes as we move away from the nucleus; the angular part, <span class="math">Y</span>, tells us how it changes from one direction to another. Multiplying them gives the full wavefunction, <span class="math">ψ</span>. Its squared magnitude, <span class="math">|ψ|</span>², is the probability density: it shows where we are more or less likely to find the electron.</p>
   <div class="explain-grid">
    <div><h3>1. Distance: radial dependence</h3><p>The shell probability plot includes the factor <span class="math">r</span>²: a shell farther from the nucleus has more volume. The area between two distances gives the probability of finding the electron in that interval, summed over all directions. The total area is 1.</p><p>Switch to <strong>Radial amplitude</strong> to see the sign changes of <span class="math">R</span>. Its square alone is not the shell probability. Dashed lines mark radial nodes at nonzero distances.</p></div>
    <div><h3>2. Direction: angular dependence</h3><p>Every point on the sphere represents a direction, not an electron’s distance. The polar angle <span class="math">θ</span> is measured from +<span class="math">z</span>; the azimuth <span class="math">φ</span> runs around the <span class="math">z</span> axis. Color shows <span class="math">|Y|</span>² per unit solid angle. Its integral over all directions is 1.</p><p>The sign/phase view shows <span class="math">Y</span> itself through color, with pale regions near nodes. The lobed alternative uses distance from the center to encode <span class="math">|Y|</span>²; those radii are a plotting convention, not lengths in the atom.</p></div>
