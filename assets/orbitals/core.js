@@ -106,11 +106,11 @@ function buildIso(orb,d,q){
 function buildAngular(l,d,sphere){
  const nt=48+6*l,np=72+12*Math.abs(d.m),grid=[],mesh=meshBuilder();let maximum=0;
  for(let j=0;j<=nt;j++)for(let k=0;k<=np;k++)maximum=Math.max(maximum,angular(l,d,PI*j/nt,TAU*k/np).density);
- const e=1e-4;
+ const e=1e-4,radiusAt=(t,p)=>Math.sqrt(Math.max(0,angular(l,d,t,p).density)/maximum);
  for(let j=0;j<=nt;j++)for(let k=0;k<=np;k++){
-  const t=PI*j/nt,p=TAU*k/np,a=angular(l,d,t,p),dir=direction(t,p),r=sphere?1:a.density/maximum;
+  const t=PI*j/nt,p=TAU*k/np,a=angular(l,d,t,p),dir=direction(t,p),r=sphere?1:Math.sqrt(Math.max(0,a.density)/maximum);
   let normal=dir;
-  if(!sphere){const dt=(angular(l,d,t+e,p).density-angular(l,d,t-e,p).density)/(2*e*maximum),dp=(angular(l,d,t,p+e).density-angular(l,d,t,p-e).density)/(2*e*maximum*Math.max(Math.sin(t),1e-6));const st=Math.sin(t),ct=Math.cos(t),cp=Math.cos(p),sp=Math.sin(p);normal=normalize([r*dir[0]-dt*ct*cp+dp*sp,r*dir[1]-dt*ct*sp-dp*cp,r*dir[2]+dt*st]);}
+  if(!sphere){const dt=(radiusAt(t+e,p)-radiusAt(t-e,p))/(2*e),dp=(radiusAt(t,p+e)-radiusAt(t,p-e))/(2*e*Math.max(Math.sin(t),1e-6));const st=Math.sin(t),ct=Math.cos(t),cp=Math.cos(p),sp=Math.sin(p);normal=normalize([r*dir[0]-dt*ct*cp+dp*sp,r*dir[1]-dt*ct*sp-dp*cp,r*dir[2]+dt*st]);}
   grid.push([...dir.map(x=>x*r),...normal,a.sign,a.density/maximum]);
  }
  for(let j=0;j<nt;j++)for(let k=0;k<np;k++){const a=j*(np+1)+k,b=a+np+1;mesh.triangle(grid[a],grid[b],grid[b+1]);mesh.triangle(grid[a],grid[b+1],grid[a+1]);}
