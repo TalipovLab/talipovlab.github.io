@@ -294,6 +294,30 @@
 #group-site #orbital-app .setup-actions .iso{flex-basis:100%}
 #group-site #orbital-app .setup-actions .iso input{flex:1}
 #group-site #orbital-app .setup>summary #modelSummary{margin-left:9px}
+}#group-site #orbital-app .orbital-equation{min-width:0;border:1px solid var(--rule);border-radius:4px;background:#fafbf9;margin:0 0 12px}
+#group-site #orbital-app .selected-equation{margin:10px 0 12px}
+#group-site #orbital-app .orbital-equation>summary{cursor:pointer;padding:6px 10px;color:#355b2d;font-size:12px;font-weight:600}
+#group-site #orbital-app .orbital-equation>summary>span{font-weight:400;color:var(--muted);margin-left:9px}
+#group-site #orbital-app .equation-body{padding:3px 12px 9px;min-width:0}
+#group-site #orbital-app .equation-line{overflow-x:auto;max-width:100%;padding:5px 0 7px;overscroll-behavior-x:contain}
+#group-site #orbital-app .equation-line math{display:block;width:max-content;max-width:none;font-size:19px;text-align:left;margin:0;line-height:1.6}
+#group-site #orbital-app .equation-key{display:flex;align-items:center;flex-wrap:wrap;gap:3px;font-size:11px;color:var(--muted);margin:2px 0 5px}
+#group-site #orbital-app .equation-key math{font-size:16px;color:var(--ink)}
+#group-site #orbital-app .equation-factors{border-top:1px solid var(--rule);margin-top:6px;padding-top:5px}
+#group-site #orbital-app .equation-factors>summary{cursor:pointer;color:#355b2d;font-size:12px}
+#group-site #orbital-app .factor-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 22px;margin-top:10px}
+#group-site #orbital-app .factor-label{font-size:11px;color:var(--muted);font-weight:600;margin:4px 0}
+#group-site #orbital-app .factor-grid .equation-line math,#group-site #orbital-app .equation-polynomial .equation-line math{font-size:18px}
+#group-site #orbital-app .equation-polynomial{margin-top:8px}
+#group-site #orbital-app .equation-note{font-size:11px;color:var(--muted);line-height:1.55;margin:7px 0 2px;max-width:110ch}
+@media(max-width:760px){#group-site #orbital-app .factor-grid{grid-template-columns:minmax(0,1fr);gap:7px}
+#group-site #orbital-app .equation-line math{font-size:18px}
+}@media(max-width:520px){#group-site #orbital-app .equation-body{padding-inline:9px}
+#group-site #orbital-app .equation-line math,#group-site #orbital-app .factor-grid .equation-line math,#group-site #orbital-app .equation-polynomial .equation-line math{font-size:17px}
+#group-site #orbital-app .equation-key{font-size:11px}
+#group-site #orbital-app .equation-key math{font-size:15px}
+}#group-site #orbital-app .equation-scroll-hint{display:none}
+@media(max-width:520px){#group-site #orbital-app .equation-scroll-hint{display:block;flex-basis:100%;margin-top:3px}
 }
 
 #group-site #orbital-app{margin:.75rem 0 2rem;min-width:0}

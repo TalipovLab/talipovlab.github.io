@@ -70,9 +70,9 @@
 
 
 
-<link rel="stylesheet" href="assets/orbitals/style.css?v=20261212-selector">
+<link rel="stylesheet" href="assets/orbitals/style.css?v=20261212-equations">
 <script src="assets/orbitals/core.js?v=20261212-lobes" defer></script>
-<script src="assets/orbitals/ui.js?v=20261212-selector" defer></script>
+<script src="assets/orbitals/ui.js?v=20261212-equations" defer></script>
 <link rel="canonical" href="https://talipovlab.github.io/orbitals.html">
 <meta name="description" content="Explore hydrogen orbitals with radial probability plots, spherical harmonics on a sphere, real and complex states, density isosurfaces, phase colors, and optional cutaway.">
 <meta name="robots" content="index,follow">
@@ -115,6 +115,7 @@ See how distance from the nucleus and direction combine to give an orbital its s
 </div></div>
 
 
+
 <div id="orbital-app">
   <div class="separation"><p id="formula" class="formula"></p><p>Radial factor × angular factor = full orbital</p></div>
  <details id="modelSetup" class="setup panel" open><summary>Choose an orbital <span id="modelSummary"></span></summary><div class="setup-body">
@@ -155,6 +156,7 @@ See how distance from the nucleus and direction combine to give an orbital its s
    <button id="copy" class="btn">Copy view link</button>
   </div></details>
  </div></details>
+ <details id="wavefunctionPanel" class="orbital-equation selected-equation" open><summary>Selected wavefunction <span id="wavefunctionName"></span></summary><div id="wavefunctionEquation" class="equation-body"></div></details>
  <div id="bar" class="bar">
   <span class="reveal-label">Isosurface reveal</span>
   <button id="play" class="btn primary" aria-label="Play the isosurface reveal">▶ <span>Play</span></button>
@@ -199,7 +201,7 @@ See how distance from the nucleus and direction combine to give an orbital its s
   <p>A density slice evaluates <span class="math">|ψ|</span>² in the selected plane. It does not integrate over the missing coordinate. Its logarithmic scale reveals faint regions, and its contour matches the full orbital’s density level. A blank slice can be a nodal plane; change the plane or its offset to see the orbital.</p>
   <p>The reveal lowers the threshold logarithmically from near the peak to the level enclosing the final probability. “Level / peak” compares the current level with each orbital’s maximum density. The radial and angular factors stay unchanged, and the orbital’s viewing scale stays fixed throughout the reveal.</p>
   <p>Hydrogen, nuclear charge <span class="math">Z</span> = 1, in atomic units; a₀ is the Bohr radius. The volume probability density has units a₀⁻³; the radial probability density has units a₀⁻¹. Probability thresholds use angular quadrature and radial integration. Surfaces use a finite mesh; fine features of high-<span class="math">n</span> states depend on numerical resolution. Calculations and mathematical notation work without external libraries.</p>
-  <p>Background: <a href="https://dlmf.nist.gov/14.30">NIST: spherical harmonics</a> · <a href="https://ocw.mit.edu/courses/5-111-principles-of-chemical-science-fall-2008/resources/lecnotes06/">MIT: hydrogen wavefunctions and radial distributions</a>.</p>
+  <p>Background: <a href="https://dlmf.nist.gov/14.30">NIST: spherical harmonics</a> · <a href="https://dlmf.nist.gov/18.5.E12">NIST: Laguerre polynomials</a> · <a href="https://ocw.mit.edu/courses/5-111-principles-of-chemical-science-fall-2008/resources/lecnotes06/">MIT: hydrogen wavefunctions and radial distributions</a>.</p>
  </details>
  <p class="small offline-download"><a href="assets/orbitals/offline.html" download="talipov-lab-hydrogen-orbitals.html">Download the orbital viewer for offline use</a></p>
 </div>

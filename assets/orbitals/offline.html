@@ -66,6 +66,28 @@
 .setup .view-options{margin-top:8px}
 @media(max-width:900px){.selection-result{flex-basis:100%;border-left:0;padding:0}.selector-main{gap:10px;margin-bottom:3px}#selectionResult{min-height:25px}.setup-actions .iso{margin-left:0}}
 @media(max-width:520px){.selector-topline{gap:10px}.picker-mode button{padding:4px 9px;font-size:12px}.basis-control{font-size:12px}.basis-control select{font-size:13px;width:150px}.picker-fields{gap:9px 8px}.picker-fields select{font-size:16px;min-height:36px;padding:3px 7px}#family{width:76px}#orbital{min-width:0;max-width:100%;width:auto}#quantumN,#quantumL{width:51px}#quantumM{width:166px}.field-hint{font-size:10px}.selection-note{font-size:12px;margin-bottom:10px}.setup-actions{gap:9px}.setup-actions .iso{flex-basis:100%}.setup-actions .iso input{flex:1}.setup>summary #modelSummary{margin-left:9px}}
+
+.orbital-equation{min-width:0;border:1px solid var(--rule);border-radius:4px;background:#fafbf9;margin:0 0 12px}
+.selected-equation{margin:10px 0 12px}
+.orbital-equation>summary{cursor:pointer;padding:6px 10px;color:#355b2d;font-size:12px;font-weight:600}
+.orbital-equation>summary>span{font-weight:400;color:var(--muted);margin-left:9px}
+.equation-body{padding:3px 12px 9px;min-width:0}
+.equation-line{overflow-x:auto;max-width:100%;padding:5px 0 7px;overscroll-behavior-x:contain}
+.equation-line math{display:block;width:max-content;max-width:none;font-size:19px;text-align:left;margin:0;line-height:1.6}
+.equation-key{display:flex;align-items:center;flex-wrap:wrap;gap:3px;font-size:11px;color:var(--muted);margin:2px 0 5px}
+.equation-key math{font-size:16px;color:var(--ink)}
+.equation-factors{border-top:1px solid var(--rule);margin-top:6px;padding-top:5px}
+.equation-factors>summary{cursor:pointer;color:#355b2d;font-size:12px}
+.factor-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 22px;margin-top:10px}
+.factor-label{font-size:11px;color:var(--muted);font-weight:600;margin:4px 0}
+.factor-grid .equation-line math,.equation-polynomial .equation-line math{font-size:18px}
+.equation-polynomial{margin-top:8px}
+.equation-note{font-size:11px;color:var(--muted);line-height:1.55;margin:7px 0 2px;max-width:110ch}
+@media(max-width:760px){.factor-grid{grid-template-columns:minmax(0,1fr);gap:7px}.equation-line math{font-size:18px}}
+@media(max-width:520px){.equation-body{padding-inline:9px}.equation-line math,.factor-grid .equation-line math,.equation-polynomial .equation-line math{font-size:17px}.equation-key{font-size:11px}.equation-key math{font-size:15px}}
+
+.equation-scroll-hint{display:none}
+@media(max-width:520px){.equation-scroll-hint{display:block;flex-basis:100%;margin-top:3px}}
 </style>
 </head>
 <body>
@@ -115,6 +137,7 @@
    <button id="copy" class="btn">Copy view link</button>
   </div></details>
  </div></details>
+ <details id="wavefunctionPanel" class="orbital-equation selected-equation" open><summary>Selected wavefunction <span id="wavefunctionName"></span></summary><div id="wavefunctionEquation" class="equation-body"></div></details>
  <div id="bar" class="bar">
   <span class="reveal-label">Isosurface reveal</span>
   <button id="play" class="btn primary" aria-label="Play the isosurface reveal">▶ <span>Play</span></button>
@@ -159,7 +182,7 @@
   <p>A density slice evaluates <span class="math">|ψ|</span>² in the selected plane. It does not integrate over the missing coordinate. Its logarithmic scale reveals faint regions, and its contour matches the full orbital’s density level. A blank slice can be a nodal plane; change the plane or its offset to see the orbital.</p>
   <p>The reveal lowers the threshold logarithmically from near the peak to the level enclosing the final probability. “Level / peak” compares the current level with each orbital’s maximum density. The radial and angular factors stay unchanged, and the orbital’s viewing scale stays fixed throughout the reveal.</p>
   <p>Hydrogen, nuclear charge <span class="math">Z</span> = 1, in atomic units; a₀ is the Bohr radius. The volume probability density has units a₀⁻³; the radial probability density has units a₀⁻¹. Probability thresholds use angular quadrature and radial integration. Surfaces use a finite mesh; fine features of high-<span class="math">n</span> states depend on numerical resolution. Calculations and mathematical notation work without external libraries.</p>
-  <p>Background: <a href="https://dlmf.nist.gov/14.30">NIST: spherical harmonics</a> · <a href="https://ocw.mit.edu/courses/5-111-principles-of-chemical-science-fall-2008/resources/lecnotes06/">MIT: hydrogen wavefunctions and radial distributions</a>.</p>
+  <p>Background: <a href="https://dlmf.nist.gov/14.30">NIST: spherical harmonics</a> · <a href="https://dlmf.nist.gov/18.5.E12">NIST: Laguerre polynomials</a> · <a href="https://ocw.mit.edu/courses/5-111-principles-of-chemical-science-fall-2008/resources/lecnotes06/">MIT: hydrogen wavefunctions and radial distributions</a>.</p>
  </details>
 </div>
 <script id="orbital-core">/* Normalized hydrogen functions and geometry. No browser or network dependency. */
@@ -287,6 +310,132 @@ root.OrbitalMath={revealLevel,factorial,clamp,radial,legendre,angularBase,angula
 </script>
 <script>(() => {
 'use strict';
+/* Exact selected-state formulas. Native MathML; no downloaded math renderer. */
+const W=(() => {
+ 'use strict';
+ const abs=x=>x<0n?-x:x;
+ function gcd(a,b){a=abs(a);b=abs(b);while(b){const t=a%b;a=b;b=t;}return a;}
+ function Q(n,d=1n){n=BigInt(n);d=BigInt(d);if(d===0n)throw Error('Zero denominator');if(d<0n){n=-n;d=-d;}const g=gcd(n,d);return {n:n/g,d:d/g};}
+ const mul=(a,b)=>Q(a.n*b.n,a.d*b.d),square=a=>mul(a,a);
+ const factorial=[1n];for(let i=1;i<=28;i++)factorial[i]=factorial[i-1]*BigInt(i);
+ const choose=(n,k)=>factorial[n]/(factorial[k]*factorial[n-k]);
+ const xml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const mi=s=>'<mi>'+xml(s)+'</mi>',mn=n=>'<mn>'+xml(n)+'</mn>',mo=s=>'<mo>'+xml(s)+'</mo>',row=s=>'<mrow>'+s+'</mrow>';
+ const fraction=(n,d)=>'<mfrac>'+row(n)+row(d)+'</mfrac>',power=(base,p)=>'<msup>'+row(base)+row(p)+'</msup>',root=s=>'<msqrt>'+s+'</msqrt>';
+ const sub=(base,index)=>'<msub>'+base+row(index)+'</msub>',a0=sub(mi('a'),mn(0)),rho=mi('ρ'),theta=mi('θ'),phi=mi('φ');
+ const join=parts=>parts.filter(Boolean).join('<mspace width="0.16em"/>');
+ const one={type:'one'},variable=name=>({type:'variable',name});
+ function product(factors){return {type:'product',factors:factors.filter(x=>x.type!=='one')};}
+ function pow(base,n){return n===0?one:n===1?base:{type:'power',base,n};}
+ function laguerre(k,a){return Array.from({length:k+1},(_,j)=>Q((j%2?-1n:1n)*choose(k+a,k-j),factorial[j]));}
+ function legendreDerivative(l,m){
+  const coefficients=Array.from({length:l-m+1},()=>Q(0));
+  for(let j=0;j<=Math.floor(l/2);j++){
+   const p=l-2*j;if(p<m)continue;
+   coefficients[p-m]=Q((j%2?-1n:1n)*factorial[2*l-2*j],2n**BigInt(l)*factorial[j]*factorial[l-j]*factorial[p-m]);
+  }
+  return coefficients;
+ }
+ function primitive(coefficients){
+  let denominator=1n;for(const q of coefficients)denominator=denominator/gcd(denominator,q.d)*q.d;
+  const values=coefficients.map(q=>q.n*(denominator/q.d));let common=0n;for(const c of values)common=gcd(common,c);
+  return {scale:Q(common,denominator),values:values.map(c=>c/common)};
+ }
+ function polynomial(values,base,descending=false){if(values.length===1&&values[0]===1n)return one;return {type:'polynomial',values,base,descending};}
+ function make(n,l,d){
+  const m=Math.abs(d.m),real=d.kind!=='complex';
+  if(!Number.isInteger(n)||n<1||n>8||!Number.isInteger(l)||l<0||l>=n||!Number.isInteger(d.m)||m>l||!['complex','cos','sin'].includes(d.kind)||real&&d.m<0)throw Error('Invalid orbital equation');
+  const k=n-l-1,alpha=2*l+1,lag=laguerre(k,alpha),lp=primitive(lag),ap=primitive(legendreDerivative(l,m)),shortRadial=k<=2;
+  const radialQ=mul(Q(4n*factorial[k],BigInt(n)**4n*factorial[n+l]),shortRadial?square(lp.scale):Q(1));
+  const angularQ=mul(Q(BigInt((2*l+1)*(real&&m?2:1))*factorial[l-m],4n*factorial[l+m]),square(ap.scale));
+  const radialShape=[pow(variable('rho'),l),{type:'radialExponential'},shortRadial?polynomial(lp.values,variable('rho')):{type:'laguerre',k,alpha,coefficients:lag}];
+  const angularShape=[pow({type:'trig',fn:'sin',angle:'theta'},m),polynomial(ap.values,{type:'trig',fn:'cos',angle:'theta'},true)];
+  if(m)angularShape.push(real?{type:'trig',fn:d.kind==='sin'?'sin':'cos',angle:'phi',multiple:m}:{type:'phase',m:d.m});
+  const negative=!real&&d.m>0&&m%2===1,sign=negative?[{type:'negative'}]:[];
+  const radial=product([{type:'normalization',q:radialQ,pi:false,units:true},...radialShape]);
+  const angular=product([...sign,{type:'normalization',q:angularQ,pi:true,units:false},...angularShape]);
+  const full=product([...sign,{type:'normalization',q:mul(radialQ,angularQ),pi:true,units:true},...radialShape,...angularShape]);
+  return {n,l,d:{...d},radial,angular,full,laguerre:shortRadial?null:{type:'product',factors:[{type:'rational',q:lp.scale},polynomial(lp.values,variable('rho'))]},k,alpha};
+ }
+ function squareParts(n){
+  let outside=1n,inside=1n;
+  for(let p=2n;p*p<=n;p++){
+   let count=0;while(n%p===0n){n/=p;count++;}
+   if(count){outside*=p**BigInt(Math.floor(count/2));if(count%2)inside*=p;}
+  }
+  if(n>1n)inside*=n;return [outside,inside];
+ }
+ function coefficient(q,pi=false,units=false){
+  const [a,b]=squareParts(q.n),[c,d]=squareParts(q.d);
+  const numerator=join([a!==1n||b===1n?mn(a):'',b!==1n?root(mn(b)):'']);
+  const denominator=join([c!==1n?mn(c):'',d!==1n||pi?root(join([d!==1n?mn(d):'',pi?mi('π'):''])):'',units?power(a0,fraction(mn(3),mn(2))):'']);
+  return denominator?fraction(numerator||mn(1),denominator):numerator||mn(1);
+ }
+ function trig(node,p=1){
+  const name='<mi mathvariant="normal">'+node.fn+'</mi>',arg=join([node.multiple&&node.multiple!==1?mn(node.multiple):'',node.angle==='theta'?theta:phi]);
+  return join([p===1?name:power(name,mn(p)),arg]);
+ }
+ function render(node){
+  switch(node.type){
+   case 'one':return mn(1);
+   case 'variable':return node.name==='rho'?rho:mi(node.name);
+   case 'negative':return mo('−');
+   case 'rational':return node.q.d===1n?mn(node.q.n):fraction(mn(node.q.n),mn(node.q.d));
+   case 'normalization':return coefficient(node.q,node.pi,node.units);
+   case 'trig':return trig(node);
+   case 'power':return node.base.type==='trig'?trig(node.base,node.n):power(render(node.base),mn(node.n));
+   case 'radialExponential':return power('<mi mathvariant="normal">e</mi>',mo('−')+fraction(rho,mn(2)));
+   case 'phase':return power('<mi mathvariant="normal">e</mi>',join([node.m<0?mo('−'):'',Math.abs(node.m)!==1?mn(Math.abs(node.m)):'',mi('i'),phi]));
+   case 'laguerre':return row('<msubsup><mi>L</mi>'+mn(node.k)+mn(node.alpha)+'</msubsup>'+args(['ρ']));
+   case 'product':return join(node.factors.map(render));
+   case 'polynomial':{
+    let indices=node.values.map((_,i)=>i).filter(i=>node.values[i]!==0n);if(node.descending)indices.reverse();let text='';
+    for(const i of indices){const c=node.values[i],n=abs(c);text+=(c<0n?mo('−'):text?mo('+'):'')+join([n!==1n||i===0?mn(n):'',i?render(pow(node.base,i)):'']);}
+    return indices.length>1?row(mo('(')+text+mo(')')):text;
+   }
+   default:throw Error('Unknown equation term');
+  }
+ }
+ function evaluate(equation,node,r,t,p,a=1){
+  const rho=2*r/(equation.n*a),number=q=>Number(q.n)/Number(q.d),complexMul=(x,y)=>[x[0]*y[0]-x[1]*y[1],x[0]*y[1]+x[1]*y[0]];
+  const value=e=>{
+   switch(e.type){
+    case 'one':return [1,0];case 'negative':return [-1,0];case 'variable':return [e.name==='rho'?rho:NaN,0];
+    case 'rational':return [number(e.q),0];case 'normalization':return [Math.sqrt(number(e.q)/(e.pi?Math.PI:1))/(e.units?a**1.5:1),0];
+    case 'trig':return [Math[e.fn]((e.multiple||1)*(e.angle==='theta'?t:p)),0];
+    case 'power':return [value(e.base)[0]**e.n,0];case 'radialExponential':return [Math.exp(-rho/2),0];
+    case 'phase':return [Math.cos(e.m*p),Math.sin(e.m*p)];
+    case 'polynomial':{const x=value(e.base)[0];let sum=0;for(let i=e.values.length-1;i>=0;i--)sum=sum*x+Number(e.values[i]);return [sum,0];}
+    case 'laguerre':{let sum=0;for(let i=e.coefficients.length-1;i>=0;i--)sum=sum*rho+number(e.coefficients[i]);return [sum,0];}
+    case 'product':return e.factors.reduce((v,f)=>complexMul(v,value(f)),[1,0]);
+    default:throw Error('Unknown equation term');
+   }
+  };return value(node);
+ }
+ function psiLabel(e){
+  const {n,l,d}=e;
+  if(d.kind!=='complex'&&l<=2){const letter=['s','p','d'][l],suffix=l?d.label.split('_')[1]:null;return sub(mi('ψ'),mn(n)+(suffix?sub(mi(letter),mi(suffix)):mi(letter)));}
+  const index=mn(n)+mo(',')+mn(l)+mo(',')+(d.m<0?mo('−'):'')+mn(Math.abs(d.m));
+  return d.kind==='complex'?sub(mi('ψ'),index):'<msubsup><mi>ψ</mi>'+row(index)+'<mtext>real '+(d.kind==='sin'?'sin':'cos')+'</mtext></msubsup>';
+ }
+ function yLabel(e){const index=mn(e.l),m=(e.d.m<0?mo('−'):'')+mn(Math.abs(e.d.m));return e.d.kind==='complex'||e.d.m===0?'<msubsup><mi>Y</mi>'+index+row(m)+'</msubsup>':'<msubsup><mi>Y</mi>'+row(index+mo(',')+m)+'<mtext>real '+(e.d.kind==='sin'?'sin':'cos')+'</mtext></msubsup>';}
+ const args=names=>row(mo('(')+names.map(mi).join(mo(','))+mo(')'));
+ function equation(e,which){
+  const label=which==='radial'?sub(mi('R'),mn(e.n)+mo(',')+mn(e.l))+args(['r']):which==='angular'?yLabel(e)+args(['θ','φ']):psiLabel(e)+args(['r','θ','φ']);
+  return label+mo('=')+render(e[which]);
+ }
+ function rhoDefinition(n){const g=gcd(2n,BigInt(n)),top=2n/g,bottom=BigInt(n)/g;return rho+mo('=')+fraction(join([top===1n?'':mn(top),mi('r')]),join([bottom===1n?'':mn(bottom),a0]));}
+ function math(body,label,display='block'){return '<math xmlns="http://www.w3.org/1998/Math/MathML" display="'+display+'" aria-label="'+xml(label)+'">'+row(body)+'</math>';}
+ function expandedLaguerre(e){return row('<msubsup><mi>L</mi>'+mn(e.k)+mn(e.alpha)+'</msubsup>'+args(['ρ']))+mo('=')+render(e.laguerre);}
+ function realCombination(e){
+  if(e.d.kind==='complex'||e.d.m===0)return '';
+  const y=m=>'<msubsup><mi>Y</mi>'+mn(e.l)+row((m<0?mo('−'):'')+mn(Math.abs(m)))+'</msubsup>',m=e.d.m;
+  const numerator=(m%2?mo('−'):'')+y(m)+mo(e.d.kind==='sin'?'−':'+')+y(-m);
+  return yLabel(e)+mo('=')+fraction(numerator,join([e.d.kind==='sin'?mi('i'):'',root(mn(2))]));
+ }
+ return {make,render,evaluate,equation,rhoDefinition,math,expandedLaguerre,realCombination};
+})();
+
 const M=OrbitalMath,$=s=>document.querySelector(s),PI=Math.PI,TAU=2*PI;
 const letters=['s','p','d','f','g','h','i','k'],mobile=()=>innerWidth<=650;
 const state={n:2,l:1,basis:'real',selection:'real0',picker:'name',compare:false,color:'phase',P:.8,scale:'shared',extent:15,lock:false,slice:'xz',offset:0,angular:'phase',radialMode:'amplitude',nodes:true,cut:true,spin:false,playing:false,frac:1,az:-.9,el:.4};
@@ -348,6 +497,7 @@ function syncText(){
  $('#formula').innerHTML='<math aria-label="The wavefunction equals the radial factor times the angular factor"><mrow><mi>ψ</mi><mo>(</mo><mi>r</mi><mo>,</mo><mi>θ</mi><mo>,</mo><mi>φ</mi><mo>)</mo><mo>=</mo><msub><mi>R</mi>'+rindex+'</msub><mo>(</mo><mi>r</mi><mo>)</mo><msub><mi>Y</mi>'+yindex+'</msub><mo>(</mo><mi>θ</mi><mo>,</mo><mi>φ</mi><mo>)</mo></mrow></math>';
  $('#modelSummary').innerHTML=state.compare?state.n+letters[state.l]+' · comparing '+(2*state.l+1)+' states':orbitalName(selectedDescriptor(),true);
  syncSelection();
+ syncEquation();
  $('#isoOut').textContent=Math.round(state.P*100)+'%';$('#extent').value=fmt(state.extent);$('#extentLabel').hidden=state.scale!=='shared';
  $('#compare').setAttribute('aria-pressed',state.compare);$('#nodes').setAttribute('aria-pressed',state.nodes);$('#spin').setAttribute('aria-pressed',state.spin);
  const count=state.n-state.l-1;$('#nodeCount').textContent=count+' radial node'+(count===1?'':'s')+(count?' at r = '+orb.nodes.map(fmt).join(', ')+' a₀.':'.');
@@ -379,6 +529,22 @@ function buildSelect(){
  $('#orbital').replaceChildren();$('#quantumM').replaceChildren();
  for(const d of M.descriptors(state.l,state.basis)){addOption($('#orbital'),d.key,orbitalName(d));addOption($('#quantumM'),d.key,quantumLabel(d));}
  syncPickers();
+}
+let equationKey='';
+function equationBody(d){
+ const pair=d.kind==='complex'&&d.m>0&&d.label.includes('equal density'),descriptors=pair?[d,{...d,m:-d.m}]:[d],equations=descriptors.map(item=>W.make(state.n,state.l,pair?{...item,label:'m = '+signed(item.m)}:item)),first=equations[0];
+ const full=equations.map(e=>'<div class="equation-line full-wavefunction">'+W.math(W.equation(e,'full'),'Normalized spatial wavefunction for '+orbitalName(e.d))+'</div>').join('');
+ const angular=equations.map(e=>'<div class="equation-line">'+W.math(W.equation(e,'angular'),'Angular factor for '+orbitalName(e.d))+'</div>').join('');
+ const combination=W.realCombination(first);
+ const polynomial=first.laguerre?'<div class="equation-polynomial"><p class="factor-label">Generalized Laguerre polynomial</p><div class="equation-line">'+W.math(W.expandedLaguerre(first),'Expanded radial Laguerre polynomial')+'</div></div>':'';
+ return full+'<p class="equation-key">'+W.math(W.rhoDefinition(state.n),'Scaled radial coordinate rho','inline')+'<span> · a₀ is the Bohr radius.</span><span class="equation-scroll-hint">Long equations scroll sideways.</span></p>'+(pair?'<p class="equation-note">These two states have the same probability density and opposite phase winding.</p>':'')+'<details class="equation-factors"><summary>Radial and angular factors</summary><div class="factor-grid"><div><p class="factor-label">Radial factor</p><div class="equation-line">'+W.math(W.equation(first,'radial'),'Normalized radial factor')+'</div></div><div><p class="factor-label">Angular factor</p>'+angular+'</div></div>'+polynomial+(combination?'<p class="factor-label">Combination of complex states</p><div class="equation-line">'+W.math(combination,'Real angular factor as a normalized combination of complex states')+'</div>':'')+'<p class="equation-note">Normalized spatial wavefunction for hydrogen (Z = 1). The overall sign and phase match the plots. The time factor is omitted for these stationary states.</p></details>';
+}
+function syncEquation(){
+ $('#wavefunctionPanel').hidden=state.compare;
+ const key=[state.n,state.l,state.basis,state.selection].join(':');if(key===equationKey)return;equationKey=key;
+ const expanded=$('#wavefunctionEquation').querySelector('.equation-factors')?.open;
+ $('#wavefunctionName').innerHTML=orbitalName(selectedDescriptor(),true);$('#wavefunctionEquation').innerHTML=equationBody(selectedDescriptor());
+ if(expanded)$('#wavefunctionEquation').querySelector('.equation-factors').open=true;
 }
 
 /* One shared WebGL context, copied to the visible canvases. */
@@ -452,7 +618,7 @@ function rebuild(){
  clearTimeout(timer);if(worker){worker.terminate();worker=null;}job++;workerBusy=true;frameBatch=new Map();shownFrac=state.frac;for(const row of rows){dispose(row.hyd);dispose(row.polar);dispose(row.sphere);}rows=[];$('#rows').replaceChildren();
  const ds=visibleDescriptors();for(const d of ds){
   const row={d,ready:false,rSurf:0,sliceKey:'',views:[]},sec=document.createElement('section');sec.className='row';
-  sec.innerHTML='<h2 class="row-title"><span>'+orbitalName(d,true)+'</span><small class="row-metric">Preparing…</small></h2><div class="cells"><details class="cell panel angular" '+(!mobile()?'open':'')+'><summary><span class="step">2</span>Angular dependence</summary><div class="pane-body"><div class="plot-controls"><label>Display <select class="angular-control" aria-label="Angular display"><option value="sphere">Probability |Y|² on a sphere</option><option value="phase">Sign / phase of Y on a sphere</option><option value="polar">Value of Y as lobes</option></select></label></div><p class="plot-symbol angular-heading"></p><canvas class="view3d" role="img" aria-label="Angular factor for '+esc(d.label)+'"></canvas><div class="angular-legend"></div><div class="view-caption angular-caption"></div><p class="angular-story"></p></div></details><details class="cell panel hyd" open><summary><span class="step">3</span>Hydrogen orbital</summary><div class="pane-body"><div class="plot-controls"><label>Color <select class="color-control" aria-label="Orbital color"><option value="phase">Sign / phase of ψ</option><option value="density">Probability density |ψ|²</option></select></label><label class="cut-label"><input type="checkbox" class="cut-control"> Cutaway</label></div><p class="plot-symbol hyd-quantity">ψ(r, θ, φ) = R(r)Y(θ, φ)</p><canvas class="view3d" role="img" aria-label="Full hydrogen orbital for '+esc(d.label)+'"></canvas><div class="angular-legend hyd-legend"></div><div class="view-caption"><p class="hyd-caption"></p><p class="hyd-explanation"></p></div></div></details></div><details class="diagnostics" open><summary>Probability-density slice |ψ|²</summary><div class="slice-toolbar plot-controls"><label>Plane <select class="slice-plane" aria-label="Density slice plane"><option value="xz">x–z</option><option value="yz">y–z</option><option value="xy">x–y</option></select></label><label><span class="slice-offset-label">Offset</span> <input class="slice-offset" type="number" min="-1000" max="1000" step="0.5" value="0" aria-label="Density slice offset"> a₀</label></div><div class="slice-content"><figure><h3 class="slice-heading">Probability-density slice</h3><div class="cs"><canvas></canvas><svg role="img" aria-label="Probability-density slice for '+esc(d.label)+'"></svg></div><div class="colorbar"></div><div class="colorbar-labels"></div><p class="slice-note"></p><figcaption class="slice-legend"><span class="legend-line"></span>orbital surface level <span class="legend-line legend-dashed"></span>radial nodes</figcaption></figure><div class="slice-explanation"><p>This heat map shows <strong>|ψ|²</strong>, the nonnegative probability density in a plane. It is not the signed wavefunction and not a projection through the atom.</p><p>The contour uses the same density threshold as the full orbital. The scale is logarithmic to reveal faint regions. Choose a plane or move it with the offset control above.</p></div></div></details>';
+  sec.innerHTML='<h2 class="row-title"><span>'+orbitalName(d,true)+'</span><small class="row-metric">Preparing…</small></h2>'+(state.compare?'<details class="orbital-equation"><summary>Wavefunction</summary><div class="equation-body">'+equationBody(d)+'</div></details>':'')+'<div class="cells"><details class="cell panel angular" '+(!mobile()?'open':'')+'><summary><span class="step">2</span>Angular dependence</summary><div class="pane-body"><div class="plot-controls"><label>Display <select class="angular-control" aria-label="Angular display"><option value="sphere">Probability |Y|² on a sphere</option><option value="phase">Sign / phase of Y on a sphere</option><option value="polar">Value of Y as lobes</option></select></label></div><p class="plot-symbol angular-heading"></p><canvas class="view3d" role="img" aria-label="Angular factor for '+esc(d.label)+'"></canvas><div class="angular-legend"></div><div class="view-caption angular-caption"></div><p class="angular-story"></p></div></details><details class="cell panel hyd" open><summary><span class="step">3</span>Hydrogen orbital</summary><div class="pane-body"><div class="plot-controls"><label>Color <select class="color-control" aria-label="Orbital color"><option value="phase">Sign / phase of ψ</option><option value="density">Probability density |ψ|²</option></select></label><label class="cut-label"><input type="checkbox" class="cut-control"> Cutaway</label></div><p class="plot-symbol hyd-quantity">ψ(r, θ, φ) = R(r)Y(θ, φ)</p><canvas class="view3d" role="img" aria-label="Full hydrogen orbital for '+esc(d.label)+'"></canvas><div class="angular-legend hyd-legend"></div><div class="view-caption"><p class="hyd-caption"></p><p class="hyd-explanation"></p></div></div></details></div><details class="diagnostics" open><summary>Probability-density slice |ψ|²</summary><div class="slice-toolbar plot-controls"><label>Plane <select class="slice-plane" aria-label="Density slice plane"><option value="xz">x–z</option><option value="yz">y–z</option><option value="xy">x–y</option></select></label><label><span class="slice-offset-label">Offset</span> <input class="slice-offset" type="number" min="-1000" max="1000" step="0.5" value="0" aria-label="Density slice offset"> a₀</label></div><div class="slice-content"><figure><h3 class="slice-heading">Probability-density slice</h3><div class="cs"><canvas></canvas><svg role="img" aria-label="Probability-density slice for '+esc(d.label)+'"></svg></div><div class="colorbar"></div><div class="colorbar-labels"></div><p class="slice-note"></p><figcaption class="slice-legend"><span class="legend-line"></span>orbital surface level <span class="legend-line legend-dashed"></span>radial nodes</figcaption></figure><div class="slice-explanation"><p>This heat map shows <strong>|ψ|²</strong>, the nonnegative probability density in a plane. It is not the signed wavefunction and not a projection through the atom.</p><p>The contour uses the same density threshold as the full orbital. The scale is logarithmic to reveal faint regions. Choose a plane or move it with the offset control above.</p></div></div></details>';
   $('#rows').append(sec);row.el=sec;
   const angularControl=sec.querySelector('.angular-control'),colorControl=sec.querySelector('.color-control'),cutControl=sec.querySelector('.cut-control');
   if(!rows.length){angularControl.id='angular';colorControl.id='color';cutControl.id='cut';}
