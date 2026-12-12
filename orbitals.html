@@ -70,9 +70,9 @@
 
 
 
-<link rel="stylesheet" href="assets/orbitals/style.css?v=20261212">
+<link rel="stylesheet" href="assets/orbitals/style.css?v=20261212-selector">
 <script src="assets/orbitals/core.js?v=20261212-lobes" defer></script>
-<script src="assets/orbitals/ui.js?v=20261212-lobes" defer></script>
+<script src="assets/orbitals/ui.js?v=20261212-selector" defer></script>
 <link rel="canonical" href="https://talipovlab.github.io/orbitals.html">
 <meta name="description" content="Explore hydrogen orbitals with radial probability plots, spherical harmonics on a sphere, real and complex states, density isosurfaces, phase colors, and optional cutaway.">
 <meta name="robots" content="index,follow">
@@ -114,20 +114,37 @@ See how distance from the nucleus and direction combine to give an orbital its s
 </p>
 </div></div>
 
+
 <div id="orbital-app">
   <div class="separation"><p id="formula" class="formula"></p><p>Radial factor × angular factor = full orbital</p></div>
- <details id="modelSetup" class="setup panel" open><summary>Model setup <span id="modelSummary"></span></summary><div class="setup-body">
-  <div class="quantum-controls">
-   <span id="nLabel"><span class="math">n</span><span class="sr">, principal quantum number</span></span><div id="nSeg" class="seg" role="radiogroup" aria-labelledby="nLabel"></div>
-   <span id="lLabel"><span class="math">ℓ</span><span class="sr">, angular momentum quantum number</span></span><div id="lSeg" class="seg" role="radiogroup" aria-labelledby="lLabel"></div>
+ <details id="modelSetup" class="setup panel" open><summary>Choose an orbital <span id="modelSummary"></span></summary><div class="setup-body">
+  <div class="selector-topline">
+   <div id="pickerMode" class="picker-mode" role="radiogroup" aria-label="Choose an orbital by">
+    <button type="button" role="radio" aria-checked="true" data-mode="name" tabindex="0">By name</button>
+    <button type="button" role="radio" aria-checked="false" data-mode="numbers" tabindex="-1">By quantum numbers</button>
+   </div>
+   <label class="basis-control">Basis <select id="basis"><option value="real">Real orbitals</option><option value="complex">Complex m states</option></select></label>
   </div>
-  <div class="controls">
-   <label>Basis <select id="basis"><option value="real">Real orbitals</option><option value="complex">Complex m states</option></select></label>
-   <label>Orbital <select id="orbital"></select></label>
+  <div class="selector-main">
+   <div id="namePicker" class="picker-fields">
+    <label>Orbital family <select id="family" aria-label="Orbital family"></select></label>
+    <label>Orbital name <select id="orbital" aria-label="Orbital name"></select></label>
+   </div>
+   <div id="quantumPicker" class="picker-fields" hidden>
+    <label><span><span class="math">n</span> <span class="field-hint">principal</span></span><select id="quantumN" aria-label="Principal quantum number n"></select></label>
+    <label><span><span class="math">ℓ</span> <span class="field-hint">angular</span></span><select id="quantumL" aria-label="Angular momentum quantum number ell"></select></label>
+    <label class="magnetic-field"><span id="mLabel"><span class="math">m</span> components</span><select id="quantumM" aria-labelledby="mLabel"></select></label>
+   </div>
+   <div class="selection-result" aria-live="polite" aria-atomic="true">
+    <span id="selectionResultLabel" class="result-label">Matching quantum numbers</span>
+    <div id="selectionResult"></div>
+   </div>
+  </div>
+  <p class="selection-note" id="basisNote"></p>
+  <div class="setup-actions">
    <button id="compare" aria-pressed="false" class="btn">Compare orbitals</button>
    <label class="iso">Final probability region <input id="iso" type="range" min="30" max="95" step="1" value="80"><output id="isoOut" for="iso">80%</output></label>
   </div>
-  <p class="basis-note" id="basisNote"></p>
   <details id="viewOptions" class="view-options"><summary>Scale and camera</summary><div class="options-inner">
    <label>3D scale <select id="scale"><option value="shared">Shared Bohr scale</option><option value="fit">Fit each orbital</option></select></label>
    <label id="extentLabel">Extent ± <input id="extent" type="number" min="0.5" max="1000" step="0.5" value="15"> a₀</label>

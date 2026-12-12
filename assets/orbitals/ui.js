@@ -3,7 +3,7 @@
 const appRoot=document.getElementById('orbital-app');if(!appRoot)return;const assetBase=new URL('.',document.currentScript.src);
 const M=OrbitalMath,$=s=>appRoot.querySelector(s),PI=Math.PI,TAU=2*PI;
 const letters=['s','p','d','f','g','h','i','k'],mobile=()=>innerWidth<=650;
-const state={n:2,l:1,basis:'real',selection:'real0',compare:false,color:'phase',P:.8,scale:'shared',extent:15,lock:false,slice:'xz',offset:0,angular:'phase',radialMode:'amplitude',nodes:true,cut:true,spin:false,playing:false,frac:1,az:-.9,el:.4};
+const state={n:2,l:1,basis:'real',selection:'real0',picker:'name',compare:false,color:'phase',P:.8,scale:'shared',extent:15,lock:false,slice:'xz',offset:0,angular:'phase',radialMode:'amplitude',nodes:true,cut:true,spin:false,playing:false,frac:1,az:-.9,el:.4};
 let orb=M.buildOrbital(state.n,state.l),rows=[],worker=null,job=0,dirty=true,needLayout=false,timer=0,drag=null,colors={},last=performance.now(),workerBusy=false,shownFrac=state.frac,lastFrameSent=0,frameBatch=new Map();
 const dpr=()=>Math.min(2,devicePixelRatio||1),fmt=x=>x===0?'0':Math.abs(x)>=100?x.toFixed(0):Math.abs(x)>=10?x.toFixed(1):x.toFixed(2),percent=x=>x>=.999?'≥99.9%':x<=0?'0%':x<.0001?'<0.01%':(100*M.clamp(x,0,1)).toFixed(x<.01?2:1)+'%';
 function S(tag,attrs,parent,text){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;if(parent)parent.append(e);return e;}
@@ -23,11 +23,45 @@ function theme(){
  for(const row of rows)row.sliceKey='';needLayout=true;dirty=true;
 }
 function visibleDescriptors(){let ds=M.descriptors(state.l,state.basis);if(!state.compare)return [ds.find(d=>d.key===state.selection)||ds.find(d=>d.m===0)];if(state.basis==='complex'&&state.color==='density')ds=ds.filter(d=>d.m>=0).map(d=>({...d,label:d.m?'m = ±'+d.m+' (equal density)':'m = 0'}));return ds;}
+const signed=m=>m>0?'+'+m:m<0?'−'+Math.abs(m):'0';
+function selectedDescriptor(){return M.descriptors(state.l,state.basis).find(d=>d.key===state.selection)||M.descriptors(state.l,state.basis)[0];}
+function orbitalName(d,html=false){
+ const family=state.n+letters[state.l];
+ if(d.kind==='complex'&&d.label.includes('equal density'))return family+' · m = ±'+d.m+' (equal density)';
+ // The m=0 member is the same function in both bases. Nonzero complex m
+ // states have no single Cartesian orbital name such as p_x or d_xy.
+ const label=d.m===0?M.descriptors(state.l,'real')[0].label:d.label;
+ if(state.l===0)return family;
+ if((d.kind!=='complex'||d.m===0)&&state.l<=2){const suffix=label.split('_')[1];return html?family+'<sub>'+esc(suffix)+'</sub>':family+'_'+suffix;}
+ return family+' · '+esc(d.kind==='complex'?'m = '+signed(d.m):label);
+}
+function quantumLabel(d){return d.kind==='complex'||d.m===0?signed(d.m):'±'+d.m+', '+(d.kind==='cos'?'cosine':'sine');}
+function syncSelection(){
+ const d=selectedDescriptor(),byName=state.picker==='name',combined=d.kind!=='complex'&&d.m!==0;
+ $('#namePicker').hidden=!byName;$('#quantumPicker').hidden=byName;
+ for(const b of $('#pickerMode').children){const on=b.dataset.mode===state.picker;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1;}
+ $('#mLabel').innerHTML=state.basis==='real'?'<span class="math">m</span> components':'<span class="math">m</span> <span class="field-hint">magnetic</span>';
+ $('#selectionResultLabel').textContent=byName?'Matching quantum numbers':state.compare?'Orbital names':'Orbital name';
+ if(byName){
+  const m=state.compare?(state.basis==='real'?'all components':'−'+state.l+' … +'+state.l):combined?'±'+d.m+' <small>combined</small>':signed(d.m);
+  $('#selectionResult').innerHTML='<span class="quantum-chip"><span class="math">n</span> = '+state.n+'</span><span class="quantum-chip"><span class="math">ℓ</span> = '+state.l+'</span><span class="quantum-chip"><span class="math">m</span>: '+m+'</span>';
+ }else{
+  $('#selectionResult').innerHTML=state.compare?M.descriptors(state.l,state.basis).map(item=>'<span class="orbital-name">'+orbitalName(item,true)+'</span>').join('<span class="name-divider"> · </span>'):'<span class="orbital-name">'+orbitalName(d,true)+'</span>';
+ }
+ let note;
+ if(state.compare)note='Comparing all '+(2*state.l+1)+' '+(state.basis==='real'?'real orbitals':'complex m states')+' in the '+state.n+letters[state.l]+' family.'+(state.basis==='complex'&&state.color==='density'?' Equal-density +m and −m partners share a view.':'')+' Select an individual orbital to return to one view.';
+ else if(combined)note='This real orbital combines m = +'+d.m+' and m = −'+d.m+' ('+(d.kind==='cos'?'cosine':'sine')+' combination). It does not have a single definite m.';
+ else if(d.m===0)note='This orbital has m = 0 and is the same in the real and complex bases.';
+ else note='This complex state has a definite m = '+signed(d.m)+'. It has no single Cartesian name; real orbital shapes combine the +m and −m states.';
+ $('#basisNote').textContent=note;
+ $('#compare').textContent=state.compare?'Show selected orbital':'Compare '+(2*state.l+1)+' '+letters[state.l]+' orbital'+(state.l?'s':'');
+ $('#compare').disabled=state.l===0;
+}
 function syncText(){
  const real=state.basis==='real',rindex='<mrow><mn>'+state.n+'</mn><mo>,</mo><mn>'+state.l+'</mn></mrow>',yindex=real?'<mn>'+state.l+'</mn>':'<mrow><mn>'+state.l+'</mn><mo>,</mo><mi>m</mi></mrow>';
  $('#formula').innerHTML='<math aria-label="The wavefunction equals the radial factor times the angular factor"><mrow><mi>ψ</mi><mo>(</mo><mi>r</mi><mo>,</mo><mi>θ</mi><mo>,</mo><mi>φ</mi><mo>)</mo><mo>=</mo><msub><mi>R</mi>'+rindex+'</msub><mo>(</mo><mi>r</mi><mo>)</mo><msub><mi>Y</mi>'+yindex+'</msub><mo>(</mo><mi>θ</mi><mo>,</mo><mi>φ</mi><mo>)</mo></mrow></math>';
- $('#basisNote').textContent=real?'Real p and d orbitals use familiar orientation labels. Nonzero-m real harmonics combine the +m and −m complex states.':'Complex states have a definite angular-momentum projection m. Opposite m values have equal densities and opposite phase winding around z.';
- $('#modelSummary').textContent=state.n+letters[state.l]+' · '+(state.compare?'compare '+(2*state.l+1)+' states':(M.descriptors(state.l,state.basis).find(d=>d.key===state.selection)||{}).label||'');
+ $('#modelSummary').innerHTML=state.compare?state.n+letters[state.l]+' · comparing '+(2*state.l+1)+' states':orbitalName(selectedDescriptor(),true);
+ syncSelection();
  $('#isoOut').textContent=Math.round(state.P*100)+'%';$('#extent').value=fmt(state.extent);$('#extentLabel').hidden=state.scale!=='shared';
  $('#compare').setAttribute('aria-pressed',state.compare);$('#nodes').setAttribute('aria-pressed',state.nodes);$('#spin').setAttribute('aria-pressed',state.spin);
  const count=state.n-state.l-1;$('#nodeCount').textContent=count+' radial node'+(count===1?'':'s')+(count?' at r = '+orb.nodes.map(fmt).join(', ')+' a₀.':'.');
@@ -40,15 +74,26 @@ function radialText(){
  $('#radialQuantity').innerHTML=amplitude?'R<sub>'+state.n+','+state.l+'</sub>(r) · a₀<sup>−3/2</sup>':squared?'|R<sub>'+state.n+','+state.l+'</sub>(r)|² · a₀⁻³':'P(r) = r²|R<sub>'+state.n+','+state.l+'</sub>(r)|² · a₀⁻¹';
  $('#radialExplanation').textContent=amplitude?'The radial wavefunction can be positive or negative. Its zeros at r > 0 mark radial nodes; its sign also contributes to the color of the full orbital.':squared?'Squaring removes the sign of R. This factor contributes to the volume density; multiply by r² to obtain the probability density for a spherical shell.':'The area under this curve between two distances is the probability in that spherical shell, summed over every direction. The total area is 1.';
 }
-function syncPickers(){for(const b of $('#nSeg').children){const on=+b.dataset.value===state.n;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1;}for(const b of $('#lSeg').children){const on=+b.dataset.value===state.l;b.disabled=+b.dataset.value>=state.n;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1;}}
-function setOrbital(n,l){state.n=n;state.l=Math.min(l,n-1);orb=M.buildOrbital(n,state.l);if(!M.descriptors(state.l,state.basis).some(d=>d.key===state.selection))state.selection=state.basis==='real'?'real0':'m0';if(!state.lock)state.extent=orb.rPlot;buildSelect();syncPickers();syncText();rebuild();}
+function syncPickers(){for(const [id,value] of Object.entries({family:state.n+':'+state.l,quantumN:state.n,quantumL:state.l,quantumM:state.selection,orbital:state.selection,basis:state.basis}))$('#'+id).value=String(value);}
+function setOrbital(n,l){state.n=n;state.l=Math.min(l,n-1);if(state.l===0)state.compare=false;orb=M.buildOrbital(n,state.l);if(!M.descriptors(state.l,state.basis).some(d=>d.key===state.selection))state.selection=state.basis==='real'?'real0':'m0';if(!state.lock)state.extent=orb.rPlot;buildSelect();syncPickers();syncText();rebuild();}
+function addOption(parent,value,label){const o=document.createElement('option');o.value=String(value);o.textContent=label;parent.append(o);}
 function buildPickers(){
- for(const [id,max,fn] of [['nSeg',8,v=>setOrbital(v,state.l)],['lSeg',8,v=>setOrbital(state.n,v)]]){
-  const group=$('#'+id);for(let i=0;i<max;i++){const value=id==='nSeg'?i+1:i,b=document.createElement('button');b.type='button';b.dataset.value=value;b.setAttribute('role','radio');b.setAttribute('aria-label',id==='nSeg'?String(value):'ell = '+value+', '+letters[value]+' orbitals');b.innerHTML=id==='nSeg'?String(value):value+'<span class="letter">'+letters[value]+'</span>';b.addEventListener('click',()=>fn(value));group.append(b);}
-  group.addEventListener('keydown',e=>{if(!['ArrowRight','ArrowLeft','ArrowUp','ArrowDown','Home','End'].includes(e.key))return;e.preventDefault();const bs=[...group.children].filter(b=>!b.disabled),i=bs.indexOf(document.activeElement),step=['ArrowRight','ArrowDown'].includes(e.key)?1:-1,j=e.key==='Home'?0:e.key==='End'?bs.length-1:(i+step+bs.length)%bs.length;bs[j].click();bs[j].focus();});
+ for(let n=1;n<=8;n++){
+  addOption($('#quantumN'),n,String(n));const group=document.createElement('optgroup');group.label='n = '+n;
+  for(let l=0;l<n;l++)addOption(group,n+':'+l,n+letters[l]);$('#family').append(group);
  }
+ const mode=$('#pickerMode');for(const b of mode.children)b.addEventListener('click',()=>{state.picker=b.dataset.mode;syncSelection();});
+ mode.addEventListener('keydown',e=>{if(!['ArrowRight','ArrowLeft','ArrowUp','ArrowDown','Home','End'].includes(e.key))return;e.preventDefault();const buttons=[...mode.children],i=buttons.indexOf(document.activeElement),j=e.key==='Home'?0:e.key==='End'?1:(i+1)%2;buttons[j].click();buttons[j].focus();});
+ $('#family').addEventListener('change',e=>{const [n,l]=e.target.value.split(':').map(Number);setOrbital(n,l);});
+ $('#quantumN').addEventListener('change',e=>setOrbital(+e.target.value,state.l));
+ $('#quantumL').addEventListener('change',e=>setOrbital(state.n,+e.target.value));
 }
-function buildSelect(){const el=$('#orbital');el.replaceChildren();for(const d of M.descriptors(state.l,state.basis)){const o=document.createElement('option');o.value=d.key;o.textContent=d.label;el.append(o);}el.value=state.selection;}
+function buildSelect(){
+ $('#quantumL').replaceChildren();for(let l=0;l<state.n;l++)addOption($('#quantumL'),l,String(l));
+ $('#orbital').replaceChildren();$('#quantumM').replaceChildren();
+ for(const d of M.descriptors(state.l,state.basis)){addOption($('#orbital'),d.key,orbitalName(d));addOption($('#quantumM'),d.key,quantumLabel(d));}
+ syncPickers();
+}
 
 /* One shared WebGL context, copied to the visible canvases. */
 const glc=document.createElement('canvas');let gl=glc.getContext('webgl2',{alpha:true,antialias:true,preserveDrawingBuffer:true});
@@ -102,7 +147,7 @@ function rebuild(){
  clearTimeout(timer);if(worker){worker.terminate();worker=null;}job++;workerBusy=true;frameBatch=new Map();shownFrac=state.frac;for(const row of rows){dispose(row.hyd);dispose(row.polar);dispose(row.sphere);}rows=[];$('#rows').replaceChildren();
  const ds=visibleDescriptors();for(const d of ds){
   const row={d,ready:false,rSurf:0,sliceKey:'',views:[]},sec=document.createElement('section');sec.className='row';
-  sec.innerHTML='<h2 class="row-title"><span>'+state.n+letters[state.l]+' · '+esc(d.label)+'</span><small class="row-metric">Preparing…</small></h2><div class="cells"><details class="cell panel angular" '+(!mobile()?'open':'')+'><summary><span class="step">2</span>Angular dependence</summary><div class="pane-body"><div class="plot-controls"><label>Display <select class="angular-control" aria-label="Angular display"><option value="sphere">Probability |Y|² on a sphere</option><option value="phase">Sign / phase of Y on a sphere</option><option value="polar">Value of Y as lobes</option></select></label></div><p class="plot-symbol angular-heading"></p><canvas class="view3d" role="img" aria-label="Angular factor for '+esc(d.label)+'"></canvas><div class="angular-legend"></div><div class="view-caption angular-caption"></div><p class="angular-story"></p></div></details><details class="cell panel hyd" open><summary><span class="step">3</span>Hydrogen orbital</summary><div class="pane-body"><div class="plot-controls"><label>Color <select class="color-control" aria-label="Orbital color"><option value="phase">Sign / phase of ψ</option><option value="density">Probability density |ψ|²</option></select></label><label class="cut-label"><input type="checkbox" class="cut-control"> Cutaway</label></div><p class="plot-symbol hyd-quantity">ψ(r, θ, φ) = R(r)Y(θ, φ)</p><canvas class="view3d" role="img" aria-label="Full hydrogen orbital for '+esc(d.label)+'"></canvas><div class="angular-legend hyd-legend"></div><div class="view-caption"><p class="hyd-caption"></p><p class="hyd-explanation"></p></div></div></details></div><details class="diagnostics" open><summary>Probability-density slice |ψ|²</summary><div class="slice-toolbar plot-controls"><label>Plane <select class="slice-plane" aria-label="Density slice plane"><option value="xz">x–z</option><option value="yz">y–z</option><option value="xy">x–y</option></select></label><label><span class="slice-offset-label">Offset</span> <input class="slice-offset" type="number" min="-1000" max="1000" step="0.5" value="0" aria-label="Density slice offset"> a₀</label></div><div class="slice-content"><figure><h3 class="slice-heading">Probability-density slice</h3><div class="cs"><canvas></canvas><svg role="img" aria-label="Probability-density slice for '+esc(d.label)+'"></svg></div><div class="colorbar"></div><div class="colorbar-labels"></div><p class="slice-note"></p><figcaption class="slice-legend"><span class="legend-line"></span>orbital surface level <span class="legend-line legend-dashed"></span>radial nodes</figcaption></figure><div class="slice-explanation"><p>This heat map shows <strong>|ψ|²</strong>, the nonnegative probability density in a plane. It is not the signed wavefunction and not a projection through the atom.</p><p>The contour uses the same density threshold as the full orbital. The scale is logarithmic to reveal faint regions. Choose a plane or move it with the offset control above.</p></div></div></details>';
+  sec.innerHTML='<h2 class="row-title"><span>'+orbitalName(d,true)+'</span><small class="row-metric">Preparing…</small></h2><div class="cells"><details class="cell panel angular" '+(!mobile()?'open':'')+'><summary><span class="step">2</span>Angular dependence</summary><div class="pane-body"><div class="plot-controls"><label>Display <select class="angular-control" aria-label="Angular display"><option value="sphere">Probability |Y|² on a sphere</option><option value="phase">Sign / phase of Y on a sphere</option><option value="polar">Value of Y as lobes</option></select></label></div><p class="plot-symbol angular-heading"></p><canvas class="view3d" role="img" aria-label="Angular factor for '+esc(d.label)+'"></canvas><div class="angular-legend"></div><div class="view-caption angular-caption"></div><p class="angular-story"></p></div></details><details class="cell panel hyd" open><summary><span class="step">3</span>Hydrogen orbital</summary><div class="pane-body"><div class="plot-controls"><label>Color <select class="color-control" aria-label="Orbital color"><option value="phase">Sign / phase of ψ</option><option value="density">Probability density |ψ|²</option></select></label><label class="cut-label"><input type="checkbox" class="cut-control"> Cutaway</label></div><p class="plot-symbol hyd-quantity">ψ(r, θ, φ) = R(r)Y(θ, φ)</p><canvas class="view3d" role="img" aria-label="Full hydrogen orbital for '+esc(d.label)+'"></canvas><div class="angular-legend hyd-legend"></div><div class="view-caption"><p class="hyd-caption"></p><p class="hyd-explanation"></p></div></div></details></div><details class="diagnostics" open><summary>Probability-density slice |ψ|²</summary><div class="slice-toolbar plot-controls"><label>Plane <select class="slice-plane" aria-label="Density slice plane"><option value="xz">x–z</option><option value="yz">y–z</option><option value="xy">x–y</option></select></label><label><span class="slice-offset-label">Offset</span> <input class="slice-offset" type="number" min="-1000" max="1000" step="0.5" value="0" aria-label="Density slice offset"> a₀</label></div><div class="slice-content"><figure><h3 class="slice-heading">Probability-density slice</h3><div class="cs"><canvas></canvas><svg role="img" aria-label="Probability-density slice for '+esc(d.label)+'"></svg></div><div class="colorbar"></div><div class="colorbar-labels"></div><p class="slice-note"></p><figcaption class="slice-legend"><span class="legend-line"></span>orbital surface level <span class="legend-line legend-dashed"></span>radial nodes</figcaption></figure><div class="slice-explanation"><p>This heat map shows <strong>|ψ|²</strong>, the nonnegative probability density in a plane. It is not the signed wavefunction and not a projection through the atom.</p><p>The contour uses the same density threshold as the full orbital. The scale is logarithmic to reveal faint regions. Choose a plane or move it with the offset control above.</p></div></div></details>';
   $('#rows').append(sec);row.el=sec;
   const angularControl=sec.querySelector('.angular-control'),colorControl=sec.querySelector('.color-control'),cutControl=sec.querySelector('.cut-control');
   if(!rows.length){angularControl.id='angular';colorControl.id='color';cutControl.id='cut';}
@@ -114,7 +159,7 @@ function rebuild(){
   offsetControl.addEventListener('input',e=>{clearTimeout(offsetTimer);const value=e.target.value;offsetTimer=setTimeout(()=>applyOffset(value),120);});
   offsetControl.addEventListener('change',e=>{clearTimeout(offsetTimer);applyOffset(e.target.value);});
   angularControl.addEventListener('change',e=>{state.angular=e.target.value;syncPlotControls();for(const item of rows)updateCaptions(item);dirty=true;});
-  colorControl.addEventListener('change',e=>{state.color=e.target.value;syncPlotControls();if(state.compare&&state.basis==='complex')rebuild();else{for(const item of rows)updateCaptions(item);dirty=true;}});
+  colorControl.addEventListener('change',e=>{state.color=e.target.value;syncPlotControls();syncSelection();if(state.compare&&state.basis==='complex')rebuild();else{for(const item of rows)updateCaptions(item);dirty=true;}});
   cutControl.addEventListener('change',e=>{state.cut=e.target.checked;syncPlotControls();for(const item of rows)updateCaptions(item);dirty=true;});
   row.views=[{kind:'hyd',row,canvas:sec.querySelector('.hyd .view3d')},{kind:'angular',row,canvas:sec.querySelector('.angular .view3d')}];for(const v of row.views){v.canvas.style.width='100%';v.canvas.style.height='auto';v.canvas.style.aspectRatio='1';v.ctx=v.canvas.getContext('2d');attachDrag(v.canvas);}
   row.cs={wrap:sec.querySelector('.cs'),canvas:sec.querySelector('.cs canvas'),svg:sec.querySelector('.cs svg')};row.cs.ctx=row.cs.canvas.getContext('2d');
@@ -194,8 +239,8 @@ function render(){
 function syncPlotControls(){for(const input of appRoot.querySelectorAll('.angular-control'))input.value=state.angular;for(const input of appRoot.querySelectorAll('.color-control'))input.value=state.color;for(const input of appRoot.querySelectorAll('.cut-control'))input.checked=state.cut;}
 
 /* Controls and shareable, validated view parameters. */
-$('#basis').addEventListener('change',e=>{state.basis=e.target.value;state.selection=state.basis==='real'?'real0':'m0';buildSelect();syncText();rebuild();});
-$('#orbital').addEventListener('change',e=>{state.selection=e.target.value;state.compare=false;syncText();rebuild();});
+$('#basis').addEventListener('change',e=>{const m=selectedDescriptor().m;state.basis=e.target.value;state.selection=state.basis==='real'?(m===0?'real0':'cos'+Math.abs(m)):'m'+m;buildSelect();syncText();rebuild();});
+for(const id of ['orbital','quantumM'])$('#'+id).addEventListener('change',e=>{state.selection=e.target.value;state.compare=false;syncPickers();syncText();rebuild();});
 $('#compare').addEventListener('click',()=>{state.compare=!state.compare;syncText();rebuild();});
 $('#iso').addEventListener('input',e=>{state.P=+e.target.value/100;state.frac=1;state.playing=false;syncPlay();$('#isoOut').textContent=e.target.value+'%';$('#status').textContent='Updating the final probability regions…';clearTimeout(timer);timer=setTimeout(rebuild,140);});
 $('#level').addEventListener('input',e=>{state.frac=+e.target.value/1000;state.playing=false;syncPlay();requestLevelFrame(performance.now());dirty=true;});
@@ -216,8 +261,8 @@ $('#lock').addEventListener('change',e=>{state.lock=e.target.checked;});
 $('#reset').addEventListener('click',()=>{state.az=-.9;state.el=.4;state.spin=false;if(state.scale==='shared'){state.extent=Math.max(.5,1.18*Math.max(...rows.map(row=>row.targetRadius||row.rSurf||orb.rPlot)));$('#extent').value=fmt(state.extent);}syncText();layout();});
 $('#radialDetails').addEventListener('toggle',()=>{needLayout=true;});
 $('#copy').addEventListener('click',async()=>{const u=new URL(location.href);u.search='';for(const [k,v] of Object.entries(state))if(!['playing','spin'].includes(k))u.searchParams.set(k,String(v));try{await navigator.clipboard.writeText(u.href);$('#copy').textContent='Copied';setTimeout(()=>$('#copy').textContent='Copy view link',1600);}catch{prompt('Copy this view link:',u.href);}});
-function restore(){const p=new URLSearchParams(location.search);for(const k of ['n','l'])if(p.has(k))state[k]=Number(p.get(k));if(!Number.isInteger(state.n)||state.n<1||state.n>8)state.n=2;if(!Number.isInteger(state.l)||state.l<0||state.l>=state.n)state.l=Math.min(1,state.n-1);for(const [k,values] of Object.entries({basis:['real','complex'],color:['phase','density'],scale:['shared','fit'],slice:['xz','yz','xy'],angular:['polar','sphere','phase'],radialMode:['probability','amplitude','squared']}))if(values.includes(p.get(k)))state[k]=p.get(k);for(const k of ['cut','nodes','compare','lock'])if(p.has(k))state[k]=p.get(k)==='true';for(const [k,a,b] of [['P',.3,.95],['extent',.5,1000],['frac',0,1],['offset',-1000,1000],['az',-1000,1000],['el',-1.5,1.5]])if(p.has(k)&&Number.isFinite(+p.get(k)))state[k]=M.clamp(+p.get(k),a,b);const ds=M.descriptors(state.l,state.basis);if(ds.some(d=>d.key===p.get('selection')))state.selection=p.get('selection');else state.selection=state.basis==='real'?'real0':'m0';orb=M.buildOrbital(state.n,state.l);if(!p.has('extent'))state.extent=orb.rPlot;}
-restore();for(const k of ['basis','scale','radialMode','extent'])$('#'+k).value=state[k];$('#iso').value=Math.round(state.P*100);$('#lock').checked=state.lock;$('#radialDetails').open=!mobile();$('#modelSetup').open=false;
+function restore(){const p=new URLSearchParams(location.search);for(const k of ['n','l'])if(p.has(k))state[k]=Number(p.get(k));if(!Number.isInteger(state.n)||state.n<1||state.n>8)state.n=2;if(!Number.isInteger(state.l)||state.l<0||state.l>=state.n)state.l=Math.min(1,state.n-1);for(const [k,values] of Object.entries({basis:['real','complex'],picker:['name','numbers'],color:['phase','density'],scale:['shared','fit'],slice:['xz','yz','xy'],angular:['polar','sphere','phase'],radialMode:['probability','amplitude','squared']}))if(values.includes(p.get(k)))state[k]=p.get(k);for(const k of ['cut','nodes','compare','lock'])if(p.has(k))state[k]=p.get(k)==='true';for(const [k,a,b] of [['P',.3,.95],['extent',.5,1000],['frac',0,1],['offset',-1000,1000],['az',-1000,1000],['el',-1.5,1.5]])if(p.has(k)&&Number.isFinite(+p.get(k)))state[k]=M.clamp(+p.get(k),a,b);const ds=M.descriptors(state.l,state.basis);if(ds.some(d=>d.key===p.get('selection')))state.selection=p.get('selection');else state.selection=state.basis==='real'?'real0':'m0';orb=M.buildOrbital(state.n,state.l);if(!p.has('extent'))state.extent=orb.rPlot;}
+restore();for(const k of ['basis','scale','radialMode','extent'])$('#'+k).value=state[k];$('#iso').value=Math.round(state.P*100);$('#lock').checked=state.lock;$('#radialDetails').open=!mobile();$('#modelSetup').open=true;
 try{initGL();}catch(e){console.error(e);gl=null;}
 theme();buildPickers();buildSelect();syncPickers();syncText();rebuild();
 // Stylesheets may finish after the first model frame. Never leave cached fallback colors on screen.

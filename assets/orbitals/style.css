@@ -246,6 +246,54 @@
 #group-site #orbital-app .slice-toolbar input[type=number]{width:78px}
 @media(max-width:520px){#group-site #orbital-app .slice-toolbar{padding-inline:0}
 #group-site #orbital-app .slice-toolbar>label:not(.cut-label){flex:0 1 auto}
+}#group-site #orbital-app .selector-topline{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 20px}
+#group-site #orbital-app .picker-mode{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--rule);border-radius:5px;background:var(--panel)}
+#group-site #orbital-app .picker-mode button{border:0;border-radius:3px;min-height:30px;padding:4px 11px;background:transparent;font-size:13px;color:#355b2d;line-height:1.4}
+#group-site #orbital-app .picker-mode button[aria-checked=true]{background:var(--green);color:#fff;font-weight:650}
+#group-site #orbital-app .picker-mode button:hover:not([aria-checked=true]){background:#e8eee4}
+#group-site #orbital-app .basis-control{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+#group-site #orbital-app .basis-control select{width:154px;font-size:13px}
+#group-site #orbital-app .selector-main{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px;margin:12px 0 7px}
+#group-site #orbital-app .picker-fields{display:flex;align-items:end;flex-wrap:wrap;gap:10px 12px;max-width:100%}
+#group-site #orbital-app .picker-fields label{display:flex;flex-direction:column;align-items:start;gap:4px;min-width:0;max-width:100%;font-size:12px;font-weight:600;color:var(--muted)}
+#group-site #orbital-app .picker-fields select{font-size:14px;min-height:34px;max-width:100%;font-weight:400}
+#group-site #orbital-app #family{width:88px}
+#group-site #orbital-app #orbital{min-width:155px;width:auto;max-width:350px}
+#group-site #orbital-app #quantumN,#group-site #orbital-app #quantumL{width:64px}
+#group-site #orbital-app #quantumM{width:176px}
+#group-site #orbital-app .field-hint{font-size:11px;font-weight:400}
+#group-site #orbital-app .selection-result{flex:1 1 230px;min-width:0;border-left:1px solid var(--rule);padding-left:20px}
+#group-site #orbital-app .result-label{display:block;font-size:11px;color:var(--muted);margin-bottom:3px}
+#group-site #orbital-app #selectionResult{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 14px;min-height:30px}
+#group-site #orbital-app .quantum-chip{font-size:15px;white-space:nowrap}
+#group-site #orbital-app .quantum-chip .math{font-size:18px}
+#group-site #orbital-app .quantum-chip small{font:11px var(--font);color:var(--muted)}
+#group-site #orbital-app .orbital-name{font:22px/1.4 var(--math);color:var(--ink);overflow-wrap:anywhere}
+#group-site #orbital-app .name-divider{color:var(--muted);margin-inline:-7px}
+#group-site #orbital-app .selection-note{font-size:12px;color:var(--muted);line-height:1.55;margin:6px 0 11px;max-width:110ch}
+#group-site #orbital-app .setup-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;border-top:1px solid var(--rule);padding-top:9px}
+#group-site #orbital-app .setup-actions .iso{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+#group-site #orbital-app .setup .view-options{margin-top:8px}
+@media(max-width:900px){#group-site #orbital-app .selection-result{flex-basis:100%;border-left:0;padding:0}
+#group-site #orbital-app .selector-main{gap:10px;margin-bottom:3px}
+#group-site #orbital-app #selectionResult{min-height:25px}
+#group-site #orbital-app .setup-actions .iso{margin-left:0}
+}@media(max-width:520px){#group-site #orbital-app .selector-topline{gap:10px}
+#group-site #orbital-app .picker-mode button{padding:4px 9px;font-size:12px}
+#group-site #orbital-app .basis-control{font-size:12px}
+#group-site #orbital-app .basis-control select{font-size:13px;width:150px}
+#group-site #orbital-app .picker-fields{gap:9px 8px}
+#group-site #orbital-app .picker-fields select{font-size:16px;min-height:36px;padding:3px 7px}
+#group-site #orbital-app #family{width:76px}
+#group-site #orbital-app #orbital{min-width:0;max-width:100%;width:auto}
+#group-site #orbital-app #quantumN,#group-site #orbital-app #quantumL{width:51px}
+#group-site #orbital-app #quantumM{width:166px}
+#group-site #orbital-app .field-hint{font-size:10px}
+#group-site #orbital-app .selection-note{font-size:12px;margin-bottom:10px}
+#group-site #orbital-app .setup-actions{gap:9px}
+#group-site #orbital-app .setup-actions .iso{flex-basis:100%}
+#group-site #orbital-app .setup-actions .iso input{flex:1}
+#group-site #orbital-app .setup>summary #modelSummary{margin-left:9px}
 }
 
 #group-site #orbital-app{margin:.75rem 0 2rem;min-width:0}
