@@ -54,3 +54,6 @@
 #group-site .sv-lesson{padding:16px;margin-bottom:20px}
 #group-site .sv-workspace{gap:20px}
 @media(pointer:coarse){#group-site .sv-app button{min-height:44px}#group-site .sv-app select{height:44px;min-height:44px}}
+
+/* Keep model editors full width despite the legacy CMS mobile textarea reset. */
+#group-site .sv-app textarea{width:100%!important}

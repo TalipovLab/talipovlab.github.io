@@ -164,3 +164,6 @@
  #group-site .kinetics-app input:not([type=checkbox]):not([type=range]):not([type=file]),#group-site .kinetics-app select{min-height:44px}
  #group-site .kinetics-app button,#group-site .kin-file-button{min-height:44px}
 }
+
+/* Keep model editors full width despite the legacy CMS mobile textarea reset. */
+#group-site .kinetics-app textarea{width:100%!important}
