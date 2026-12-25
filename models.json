@@ -1,0 +1,1357 @@
+{
+  "format": "talipov-model-catalog",
+  "format_version": "1.0",
+  "date_modified": "2026-12-25",
+  "publisher": {
+    "name": "Talipov Lab",
+    "url": "https://talipovlab.github.io/"
+  },
+  "documentation_url": "https://talipovlab.github.io/model-examples.html#catalog-format",
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "description": "Public browser models and reproducible starting examples. This is a documentation catalog; it does not provide a remote calculation service. Query parameters select the examples already implemented by each model.",
+  "models": [
+    {
+      "id": "orbitals",
+      "name": "Hydrogen orbital explorer",
+      "summary": "Compare radial functions, real and complex angular factors, and probability-density isosurfaces for hydrogen.",
+      "url": "https://talipovlab.github.io/orbitals.html",
+      "calculation_location": "browser",
+      "requires_javascript_for_interaction": true,
+      "units": {
+        "length": "Bohr radius a0",
+        "spatial_wavefunction": "a0^(-3/2)",
+        "volume_probability_density": "a0^(-3)",
+        "radial_probability_density": "a0^(-1)"
+      },
+      "inputs": [
+        {
+          "key": "n",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8,
+          "description": "Principal quantum number."
+        },
+        {
+          "key": "l",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7,
+          "constraint": "l < n",
+          "description": "Orbital angular momentum quantum number."
+        },
+        {
+          "key": "basis",
+          "type": "string",
+          "enum": [
+            "real",
+            "complex"
+          ]
+        },
+        {
+          "key": "selection",
+          "type": "string",
+          "description": "A descriptor key for the chosen l and basis. Real p: real0=p_z, cos1=p_x, sin1=p_y. Complex: m-1, m0, m1, etc.; |m| <= l."
+        },
+        {
+          "key": "compare",
+          "type": "boolean",
+          "description": "Compare all 2l+1 states in this family. With complex states and density coloring, equal-density +/-m partners share a view."
+        },
+        {
+          "key": "P",
+          "type": "number",
+          "minimum": 0.3,
+          "maximum": 0.95,
+          "description": "Probability enclosed by the final density isosurface; display setting, not a physical boundary."
+        }
+      ],
+      "outputs": [
+        "Radial amplitude or probability curve",
+        "Angular sign/phase or probability diagram",
+        "Density isosurface, probability-density slice, and selected wavefunction equations"
+      ],
+      "limitations": [
+        "Single-electron hydrogen, Z=1; spin, fine structure and external fields are omitted.",
+        "Real nonzero-m combinations do not have one definite Lz. Phase is not an electron trajectory.",
+        "A surface threshold changes what is visible; diffuse probability exists outside it."
+      ],
+      "references": [
+        {
+          "title": "OpenStax: The Hydrogen Atom",
+          "url": "https://openstax.org/books/university-physics-volume-3/pages/8-1-the-hydrogen-atom"
+        },
+        {
+          "title": "NIST DLMF: Spherical harmonics",
+          "url": "https://dlmf.nist.gov/14.30"
+        }
+      ],
+      "link_parameters": {
+        "n": "integer, 1..8",
+        "l": "integer, 0..n-1",
+        "basis": "real or complex",
+        "selection": "descriptor key",
+        "compare": "true or false",
+        "radialMode": "amplitude, probability or squared",
+        "angular": "phase, sphere or polar",
+        "color": "phase or density",
+        "slice": "xz, yz or xy",
+        "cut": "true or false",
+        "nodes": "true or false",
+        "P": "enclosed probability fraction"
+      },
+      "examples": [
+        {
+          "id": "hydrogen-1s",
+          "title": "1s: spherical ground state",
+          "question": "How can a spherical orbital have a nonzero most-probable radius?",
+          "url": "https://talipovlab.github.io/orbitals.html?n=1&l=0&basis=real&selection=real0&compare=false&cut=false&slice=xz&radialMode=amplitude&color=phase&angular=phase",
+          "documentation_url": "https://talipovlab.github.io/orbitals.html#worked-orbital-examples",
+          "url_parameters": {
+            "n": 1,
+            "l": 0,
+            "basis": "real",
+            "selection": "real0",
+            "compare": "false",
+            "cut": "false",
+            "slice": "xz",
+            "radialMode": "amplitude",
+            "color": "phase",
+            "angular": "phase"
+          },
+          "parameters": {
+            "n": 1,
+            "l": 0,
+            "basis": "real",
+            "selection": "real0",
+            "m_is_definite": true,
+            "m_components": [
+              0
+            ],
+            "comparison_m_values": null,
+            "radial_node_count": 0,
+            "display_settings": {
+              "n": 1,
+              "l": 0,
+              "basis": "real",
+              "selection": "real0",
+              "compare": "false",
+              "cut": "false",
+              "slice": "xz",
+              "radialMode": "amplitude",
+              "color": "phase",
+              "angular": "phase",
+              "P": 0.8
+            }
+          },
+          "conditions": "n = 1; ℓ = 0; real basis.",
+          "expected_result": "The volume density is largest at the nucleus; the shell probability peaks at r = a0.",
+          "date_modified": "2026-12-25"
+        },
+        {
+          "id": "hydrogen-2s",
+          "title": "2s: a spherical radial node",
+          "question": "Where does a 2s wavefunction change sign?",
+          "url": "https://talipovlab.github.io/orbitals.html?n=2&l=0&basis=real&selection=real0&compare=false&cut=true&slice=xz&radialMode=amplitude&color=phase&angular=phase",
+          "documentation_url": "https://talipovlab.github.io/orbitals.html#2s-radial-node",
+          "url_parameters": {
+            "n": 2,
+            "l": 0,
+            "basis": "real",
+            "selection": "real0",
+            "compare": "false",
+            "cut": "true",
+            "slice": "xz",
+            "radialMode": "amplitude",
+            "color": "phase",
+            "angular": "phase"
+          },
+          "parameters": {
+            "n": 2,
+            "l": 0,
+            "basis": "real",
+            "selection": "real0",
+            "m_is_definite": true,
+            "m_components": [
+              0
+            ],
+            "comparison_m_values": null,
+            "radial_node_count": 1,
+            "display_settings": {
+              "n": 2,
+              "l": 0,
+              "basis": "real",
+              "selection": "real0",
+              "compare": "false",
+              "cut": "true",
+              "slice": "xz",
+              "radialMode": "amplitude",
+              "color": "phase",
+              "angular": "phase",
+              "P": 0.8
+            }
+          },
+          "conditions": "n = 2; ℓ = 0; real basis.",
+          "expected_result": "A spherical radial node lies at r = 2 a0; the state has no angular nodes.",
+          "date_modified": "2026-12-25",
+          "reference_result": {
+            "radial_node_a0": 2
+          }
+        },
+        {
+          "id": "hydrogen-2pz",
+          "title": "2p_z: lobes along z",
+          "question": "Where is the nodal plane of 2p_z?",
+          "url": "https://talipovlab.github.io/orbitals.html?n=2&l=1&basis=real&selection=real0&compare=false&cut=false&slice=xz&radialMode=amplitude&color=phase&angular=phase",
+          "documentation_url": "https://talipovlab.github.io/orbitals.html#p-orientations",
+          "url_parameters": {
+            "n": 2,
+            "l": 1,
+            "basis": "real",
+            "selection": "real0",
+            "compare": "false",
+            "cut": "false",
+            "slice": "xz",
+            "radialMode": "amplitude",
+            "color": "phase",
+            "angular": "phase"
+          },
+          "parameters": {
+            "n": 2,
+            "l": 1,
+            "basis": "real",
+            "selection": "real0",
+            "m_is_definite": true,
+            "m_components": [
+              0
+            ],
+            "comparison_m_values": null,
+            "radial_node_count": 0,
+            "display_settings": {
+              "n": 2,
+              "l": 1,
+              "basis": "real",
+              "selection": "real0",
+              "compare": "false",
+              "cut": "false",
+              "slice": "xz",
+              "radialMode": "amplitude",
+              "color": "phase",
+              "angular": "phase",
+              "P": 0.8
+            }
+          },
+          "conditions": "n = 2; ℓ = 1; real basis.",
+          "expected_result": "The plane z = 0 is nodal; the state has no radial nodes.",
+          "date_modified": "2026-12-25"
+        },
+        {
+          "id": "hydrogen-2px",
+          "title": "2p_x: lobes along x",
+          "question": "What changes when we turn a p orbital?",
+          "url": "https://talipovlab.github.io/orbitals.html?n=2&l=1&basis=real&selection=cos1&compare=false&cut=false&slice=xz&radialMode=amplitude&color=phase&angular=phase",
+          "documentation_url": "https://talipovlab.github.io/orbitals.html#p-orientations",
+          "url_parameters": {
+            "n": 2,
+            "l": 1,
+            "basis": "real",
+            "selection": "cos1",
+            "compare": "false",
+            "cut": "false",
+            "slice": "xz",
+            "radialMode": "amplitude",
+            "color": "phase",
+            "angular": "phase"
+          },
+          "parameters": {
+            "n": 2,
+            "l": 1,
+            "basis": "real",
+            "selection": "cos1",
+            "m_is_definite": false,
+            "m_components": [
+              -1,
+              1
+            ],
+            "comparison_m_values": null,
+            "radial_node_count": 0,
+            "display_settings": {
+              "n": 2,
+              "l": 1,
+              "basis": "real",
+              "selection": "cos1",
+              "compare": "false",
+              "cut": "false",
+              "slice": "xz",
+              "radialMode": "amplitude",
+              "color": "phase",
+              "angular": "phase",
+              "P": 0.8
+            }
+          },
+          "conditions": "n = 2; ℓ = 1; real basis.",
+          "expected_result": "The nodal plane is x = 0. The radial factor matches 2p_z; this real state combines m = +/-1.",
+          "date_modified": "2026-12-25"
+        },
+        {
+          "id": "hydrogen-2py",
+          "title": "2p_y: lobes along y",
+          "question": "Which slice shows the lobes of 2p_y?",
+          "url": "https://talipovlab.github.io/orbitals.html?n=2&l=1&basis=real&selection=sin1&compare=false&cut=false&slice=yz&radialMode=amplitude&color=phase&angular=phase",
+          "documentation_url": "https://talipovlab.github.io/orbitals.html#p-orientations",
+          "url_parameters": {
+            "n": 2,
+            "l": 1,
+            "basis": "real",
+            "selection": "sin1",
+            "compare": "false",
+            "cut": "false",
+            "slice": "yz",
+            "radialMode": "amplitude",
+            "color": "phase",
+            "angular": "phase"
+          },
+          "parameters": {
+            "n": 2,
+            "l": 1,
+            "basis": "real",
+            "selection": "sin1",
+            "m_is_definite": false,
+            "m_components": [
+              -1,
+              1
+            ],
+            "comparison_m_values": null,
+            "radial_node_count": 0,
+            "display_settings": {
+              "n": 2,
+              "l": 1,
+              "basis": "real",
+              "selection": "sin1",
+              "compare": "false",
+              "cut": "false",
+              "slice": "yz",
+              "radialMode": "amplitude",
+              "color": "phase",
+              "angular": "phase",
+              "P": 0.8
+            }
+          },
+          "conditions": "n = 2; ℓ = 1; real basis.",
+          "expected_result": "The y-z slice shows both lobes. The x-z plane is a nodal plane for this state.",
+          "date_modified": "2026-12-25"
+        },
+        {
+          "id": "hydrogen-complex-2p",
+          "title": "Complex 2p pair",
+          "question": "Can equal densities hide opposite angular momentum along z?",
+          "url": "https://talipovlab.github.io/orbitals.html?n=2&l=1&basis=complex&selection=m1&compare=true&cut=false&slice=xz&radialMode=amplitude&color=phase&angular=phase",
+          "documentation_url": "https://talipovlab.github.io/orbitals.html#complex-2p-pair",
+          "url_parameters": {
+            "n": 2,
+            "l": 1,
+            "basis": "complex",
+            "selection": "m1",
+            "compare": "true",
+            "cut": "false",
+            "slice": "xz",
+            "radialMode": "amplitude",
+            "color": "phase",
+            "angular": "phase"
+          },
+          "parameters": {
+            "n": 2,
+            "l": 1,
+            "basis": "complex",
+            "selection": "m1",
+            "m_is_definite": true,
+            "m_components": [
+              1
+            ],
+            "comparison_m_values": [
+              -1,
+              0,
+              1
+            ],
+            "radial_node_count": 0,
+            "display_settings": {
+              "n": 2,
+              "l": 1,
+              "basis": "complex",
+              "selection": "m1",
+              "compare": "true",
+              "cut": "false",
+              "slice": "xz",
+              "radialMode": "amplitude",
+              "color": "phase",
+              "angular": "phase",
+              "P": 0.8
+            }
+          },
+          "conditions": "n = 2; ℓ = 1; complex basis.",
+          "expected_result": "The m=+1 and m=-1 states have equal densities and Lz=+hbar and -hbar. Their spatial phases wind in opposite directions.",
+          "date_modified": "2026-12-25"
+        },
+        {
+          "id": "hydrogen-3dz2",
+          "title": "3d_z2: two nodal cones",
+          "question": "How do the lobes and ring belong to one orbital?",
+          "url": "https://talipovlab.github.io/orbitals.html?n=3&l=2&basis=real&selection=real0&compare=false&cut=false&slice=xz&radialMode=amplitude&color=phase&angular=polar",
+          "documentation_url": "https://talipovlab.github.io/orbitals.html#3dz2-cones",
+          "url_parameters": {
+            "n": 3,
+            "l": 2,
+            "basis": "real",
+            "selection": "real0",
+            "compare": "false",
+            "cut": "false",
+            "slice": "xz",
+            "radialMode": "amplitude",
+            "color": "phase",
+            "angular": "polar"
+          },
+          "parameters": {
+            "n": 3,
+            "l": 2,
+            "basis": "real",
+            "selection": "real0",
+            "m_is_definite": true,
+            "m_components": [
+              0
+            ],
+            "comparison_m_values": null,
+            "radial_node_count": 0,
+            "display_settings": {
+              "n": 3,
+              "l": 2,
+              "basis": "real",
+              "selection": "real0",
+              "compare": "false",
+              "cut": "false",
+              "slice": "xz",
+              "radialMode": "amplitude",
+              "color": "phase",
+              "angular": "polar",
+              "P": 0.8
+            }
+          },
+          "conditions": "n = 3; ℓ = 2; real basis.",
+          "expected_result": "Two nodal cones satisfy 2z^2=x^2+y^2. There are no radial nodes.",
+          "date_modified": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "id": "wavepacket",
+      "name": "1D Schrödinger wavepacket simulator",
+      "summary": "Follow a complex wavepacket in a chosen one-dimensional potential.",
+      "url": "https://talipovlab.github.io/wavepacket.html",
+      "calculation_location": "browser",
+      "requires_javascript_for_interaction": true,
+      "units": {
+        "system": "dimensionless; hbar=1",
+        "physical_conversion": "Choose m_ref and L0: E0=hbar^2/(m_ref L0^2), t0=hbar/E0. Entered coordinates and times are not automatically nm or fs."
+      },
+      "inputs": [
+        {
+          "key": "potential",
+          "type": "expression",
+          "description": "V(x), a fixed real potential."
+        },
+        {
+          "key": "packet",
+          "type": "string",
+          "enum": [
+            "gaussian",
+            "custom"
+          ]
+        },
+        {
+          "key": "x0",
+          "type": "number",
+          "description": "Initial packet center."
+        },
+        {
+          "key": "sigma",
+          "type": "positive number",
+          "description": "Initial standard deviation of |psi|^2."
+        },
+        {
+          "key": "p0",
+          "type": "number",
+          "description": "Carrier momentum."
+        },
+        {
+          "key": "chirp",
+          "type": "number",
+          "description": "Quadratic phase coefficient c in p0(x-x0)+c(x-x0)^2."
+        },
+        {
+          "key": "boundary",
+          "type": "string",
+          "enum": [
+            "infinite",
+            "absorbing",
+            "walls"
+          ]
+        }
+      ],
+      "outputs": [
+        "Probability-density and wavefunction plots",
+        "Mean position, width, energy and region probabilities",
+        "Wavefunction CSV snapshots and saved setups"
+      ],
+      "limitations": [
+        "The infinite-line mode is an exact Gaussian solution for a constant potential.",
+        "General potentials use a finite grid; absorbing edges are an approximation and hard walls reflect.",
+        "The potential is prescribed and static. These are one-particle models, not full molecular simulations."
+      ],
+      "references": [
+        {
+          "title": "Model, equations, real-system connections and numerical limits",
+          "url": "https://talipovlab.github.io/wavepacket.html#the_model"
+        }
+      ],
+      "link_parameters": {
+        "example": "free, coherent, squeezed, barrier, doublewell, box or interference",
+        "scenario": "For free: ordinary, focusing or outward"
+      },
+      "examples": [
+        {
+          "id": "free-spreading",
+          "title": "Ordinary free spreading",
+          "question": "Why does a free wavepacket spread?",
+          "url": "https://talipovlab.github.io/wavepacket.html?example=free&scenario=ordinary",
+          "documentation_url": "https://talipovlab.github.io/model-examples.html#free-spreading",
+          "url_parameters": {
+            "example": "free",
+            "scenario": "ordinary"
+          },
+          "parameters": {
+            "x0": -10,
+            "sigma": 1,
+            "p0": 2,
+            "chirp": 0,
+            "real": "exp(-x^2/4)",
+            "imag": "0",
+            "boundary": "infinite",
+            "absorbFraction": 0.2,
+            "absorbStrength": 4,
+            "view": "expand",
+            "potential": "0",
+            "xmin": -30,
+            "xmax": 30,
+            "n": 2049,
+            "mass": 1,
+            "dt": 0.005,
+            "end": 40,
+            "packet": "gaussian",
+            "regionA": -1,
+            "regionB": 1
+          },
+          "conditions": "V(x) = 0; infinite boundary; x₀ = -10, σ = 1, p₀ = 2, chirp = 0; t = 0–40.",
+          "expected_result": "No chirp (c = 0). A moving Gaussian broadens continuously.",
+          "date_modified": "2026-12-25"
+        },
+        {
+          "id": "free-focusing",
+          "title": "Chirped focusing",
+          "question": "Can a wavepacket get narrower without a force?",
+          "url": "https://talipovlab.github.io/wavepacket.html?example=free&scenario=focusing",
+          "documentation_url": "https://talipovlab.github.io/model-examples.html#free-focusing",
+          "url_parameters": {
+            "example": "free",
+            "scenario": "focusing"
+          },
+          "parameters": {
+            "x0": 0,
+            "sigma": 1,
+            "p0": 2,
+            "chirp": -0.5,
+            "real": "exp(-x^2/4)",
+            "imag": "0",
+            "boundary": "infinite",
+            "absorbFraction": 0.2,
+            "absorbStrength": 4,
+            "view": "expand",
+            "potential": "0",
+            "xmin": -6,
+            "xmax": 6,
+            "n": 2049,
+            "mass": 1,
+            "dt": 0.0025,
+            "end": 3,
+            "packet": "gaussian",
+            "regionA": -1,
+            "regionB": 1
+          },
+          "conditions": "V(x) = 0; infinite boundary; x₀ = 0, σ = 1, p₀ = 2, chirp = -0.5; t = 0–3.",
+          "expected_result": "Negative chirp (c = −0.5). The packet moves with p₀ = 2, narrows to width 0.447 at t = 0.8, then spreads.",
+          "date_modified": "2026-12-25",
+          "reference_result": {
+            "time": 0.8,
+            "width": 0.4472135954999579,
+            "mean_position": 1.6,
+            "model": "exact infinite-line Gaussian"
+          }
+        },
+        {
+          "id": "barrier-tunneling",
+          "title": "Barrier tunneling",
+          "question": "How does a packet split at a finite barrier?",
+          "url": "https://talipovlab.github.io/wavepacket.html?example=barrier",
+          "documentation_url": "https://talipovlab.github.io/model-examples.html#barrier-tunneling",
+          "url_parameters": {
+            "example": "barrier"
+          },
+          "parameters": {
+            "x0": -9,
+            "sigma": 1,
+            "p0": 2,
+            "chirp": 0,
+            "real": "exp(-x^2/4)",
+            "imag": "0",
+            "boundary": "absorbing",
+            "absorbFraction": 0.2,
+            "absorbStrength": 4,
+            "view": "expand",
+            "potential": "if(abs(x)<0.5,3,0)",
+            "xmin": -30,
+            "xmax": 30,
+            "n": 1025,
+            "mass": 1,
+            "dt": 0.005,
+            "end": 10,
+            "packet": "gaussian",
+            "regionA": -0.5,
+            "regionB": 0.5
+          },
+          "conditions": "V(x) = if(abs(x)<0.5,3,0); absorbing boundary; x₀ = -9, σ = 1, p₀ = 2, chirp = 0; t = 0–10.",
+          "expected_result": "A packet approaches a rectangular barrier from the left and splits into reflected and transmitted parts. Its mean energy is below the barrier height, but the packet contains a range of momenta. The probabilities on either side become scattering estimates only after the packets separate and before appreciable absorption at the edges. The shaded edge zones remove outgoing amplitude; the absorbed fraction is reported separately.",
+          "date_modified": "2026-12-25"
+        },
+        {
+          "id": "double-well",
+          "title": "A packet in a double well",
+          "question": "How does probability move between the two wells?",
+          "url": "https://talipovlab.github.io/wavepacket.html?example=doublewell",
+          "documentation_url": "https://talipovlab.github.io/model-examples.html#double-well",
+          "url_parameters": {
+            "example": "doublewell"
+          },
+          "parameters": {
+            "x0": -2,
+            "sigma": 0.63,
+            "p0": 0,
+            "chirp": 0,
+            "real": "exp(-x^2/4)",
+            "imag": "0",
+            "boundary": "walls",
+            "absorbFraction": 0.2,
+            "absorbStrength": 4,
+            "view": "expand",
+            "potential": "0.05*(x^2-4)^2",
+            "xmin": -10,
+            "xmax": 10,
+            "n": 1025,
+            "mass": 1,
+            "dt": 0.005,
+            "end": 40,
+            "packet": "gaussian",
+            "regionA": -0.3,
+            "regionB": 0.3
+          },
+          "conditions": "V(x) = 0.05*(x^2-4)^2; walls boundary; x₀ = -2, σ = 0.63, p₀ = 0, chirp = 0; t = 0–40.",
+          "expected_result": "A Gaussian starts in the left well. Probability evolves in the quartic double-well potential; this is not a stationary eigenstate or an isolated two-state approximation.",
+          "date_modified": "2026-12-25"
+        },
+        {
+          "id": "packet-interference",
+          "title": "Counterpropagating packets",
+          "question": "What happens when two coherent wavepackets overlap?",
+          "url": "https://talipovlab.github.io/wavepacket.html?example=interference",
+          "documentation_url": "https://talipovlab.github.io/model-examples.html#packet-interference",
+          "url_parameters": {
+            "example": "interference"
+          },
+          "parameters": {
+            "x0": 0,
+            "sigma": 1,
+            "p0": 0,
+            "chirp": 0,
+            "real": "exp(-(x+6)^2/4)*cos(2*(x+6))+exp(-(x-6)^2/4)*cos(-2*(x-6))",
+            "imag": "exp(-(x+6)^2/4)*sin(2*(x+6))+exp(-(x-6)^2/4)*sin(-2*(x-6))",
+            "boundary": "absorbing",
+            "absorbFraction": 0.2,
+            "absorbStrength": 4,
+            "view": "expand",
+            "potential": "0",
+            "xmin": -25,
+            "xmax": 25,
+            "n": 1025,
+            "mass": 1,
+            "dt": 0.005,
+            "end": 7,
+            "packet": "custom",
+            "regionA": -1,
+            "regionB": 1
+          },
+          "conditions": "V(x) = 0; absorbing boundary; custom initial wavefunction; real and imaginary expressions in the catalog; t = 0–7.",
+          "expected_result": "Two parts of one coherent wavefunction move toward each other, overlap to produce fringes, and pass through. This is single-particle superposition, not a collision between two interacting particles. Changing the relative phase shifts the interference fringes. Absorbing edges remove outgoing amplitude after it leaves the central region.",
+          "date_modified": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "id": "kinetics",
+      "name": "Direct kinetics solver",
+      "summary": "Convert a custom network of elementary mass-action reactions into concentration-versus-time curves.",
+      "url": "https://talipovlab.github.io/kinetics.html",
+      "calculation_location": "browser",
+      "requires_javascript_for_interaction": true,
+      "units": {
+        "physical_mode": "Time in s; concentrations in mol/L. A reaction of total order q uses rate constant units (mol/L)^(1-q) s^(-1).",
+        "scaled_mode": "Dimensionless or rescaled quantities; these are not measured chemical concentrations."
+      },
+      "inputs": [
+        {
+          "key": "mechanism",
+          "type": "text",
+          "description": "One elementary step per line; -> and <->; 0 denotes a source or sink."
+        },
+        {
+          "key": "rates",
+          "type": "array of nonnegative numbers",
+          "description": "One value per one-way reaction after reversible steps are expanded."
+        },
+        {
+          "key": "initial",
+          "type": "object",
+          "description": "Nonnegative initial values keyed by species name."
+        },
+        {
+          "key": "start,end",
+          "type": "number",
+          "description": "Integration interval, with end greater than start."
+        },
+        {
+          "key": "points",
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 2001
+        }
+      ],
+      "outputs": [
+        "Species concentration time curves",
+        "Phase-plane trajectories",
+        "Selected-time values, CSV data, plots and saved editable models"
+      ],
+      "limitations": [
+        "Well-mixed, constant-volume mass action with fixed rate constants; overall reactions need not be elementary steps.",
+        "No stochastic fluctuations, diffusion, temperature dynamics or automatic elemental-balance checks.",
+        "An exactly racemic state stays racemic in the deterministic chiral model."
+      ],
+      "references": [
+        {
+          "title": "Mechanism guide and assumptions",
+          "url": "https://talipovlab.github.io/kinetics.html#mechanism_guide"
+        }
+      ],
+      "link_parameters": {
+        "example": "lotka, brusselator, oregonator, chirality, consecutive, equilibrium, parallel, enzyme, dimer, stiff",
+        "scenario": "Zero-based integer index of an implemented scenario for that example."
+      },
+      "examples": [
+        {
+          "id": "consecutive-fast-first",
+          "title": "Consecutive: first step faster",
+          "question": "When does the intermediate accumulate?",
+          "url": "https://talipovlab.github.io/kinetics.html?example=consecutive&scenario=0",
+          "documentation_url": "https://talipovlab.github.io/model-examples.html#consecutive-fast-first",
+          "url_parameters": {
+            "example": "consecutive",
+            "scenario": 0
+          },
+          "parameters": {
+            "version": 1,
+            "start": 0,
+            "end": 10,
+            "points": 401,
+            "rtol": 1e-08,
+            "atol": 1e-12,
+            "mechanism": "A -> B\nB -> C",
+            "rates": [
+              10,
+              1
+            ],
+            "initial": {
+              "A": 1,
+              "B": 0,
+              "C": 0
+            },
+            "units": "physical"
+          },
+          "conditions": "k = 10, 1; initial: A = 1, B = 0, C = 0; t = 0–10. Time in s; initial concentrations in mol/L; rate-constant units follow reaction order.",
+          "expected_result": "k₁ = 10 and k₂ = 1: A quickly becomes B. The intermediate accumulates, then slowly drains into C.",
+          "date_modified": "2026-12-25"
+        },
+        {
+          "id": "consecutive-fast-second",
+          "title": "Consecutive: second step faster",
+          "question": "Why can an intermediate remain small?",
+          "url": "https://talipovlab.github.io/kinetics.html?example=consecutive&scenario=1",
+          "documentation_url": "https://talipovlab.github.io/model-examples.html#consecutive-fast-second",
+          "url_parameters": {
+            "example": "consecutive",
+            "scenario": 1
+          },
+          "parameters": {
+            "version": 1,
+            "start": 0,
+            "end": 10,
+            "points": 401,
+            "rtol": 1e-08,
+            "atol": 1e-12,
+            "mechanism": "A -> B\nB -> C",
+            "rates": [
+              1,
+              10
+            ],
+            "initial": {
+              "A": 1,
+              "B": 0,
+              "C": 0
+            },
+            "units": "physical"
+          },
+          "conditions": "k = 1, 10; initial: A = 1, B = 0, C = 0; t = 0–10. Time in s; initial concentrations in mol/L; rate-constant units follow reaction order.",
+          "expected_result": "k₁ = 1 and k₂ = 10: B is consumed almost as soon as it forms, so its peak stays small.",
+          "date_modified": "2026-12-25"
+        },
+        {
+          "id": "consecutive-equal",
+          "title": "Consecutive: equal rate constants",
+          "question": "When does the intermediate reach its maximum?",
+          "url": "https://talipovlab.github.io/kinetics.html?example=consecutive&scenario=2",
+          "documentation_url": "https://talipovlab.github.io/model-examples.html#consecutive-equal",
+          "url_parameters": {
+            "example": "consecutive",
+            "scenario": 2
+          },
+          "parameters": {
+            "version": 1,
+            "start": 0,
+            "end": 10,
+            "points": 401,
+            "rtol": 1e-08,
+            "atol": 1e-12,
+            "mechanism": "A -> B\nB -> C",
+            "rates": [
+              1,
+              1
+            ],
+            "initial": {
+              "A": 1,
+              "B": 0,
+              "C": 0
+            },
+            "units": "physical"
+          },
+          "conditions": "k = 1, 1; initial: A = 1, B = 0, C = 0; t = 0–10. Time in s; initial concentrations in mol/L; rate-constant units follow reaction order.",
+          "expected_result": "k₁ = k₂ = 1: B rises and falls on comparable time scales, with its maximum at 1 s.",
+          "date_modified": "2026-12-25",
+          "reference_result": {
+            "time_s": 1,
+            "B_mol_per_L": 0.36787944117144233,
+            "basis": "A0=1, B0=C0=0 and k1=k2=1 s^-1; B(t)=t exp(-t)."
+          }
+        },
+        {
+          "id": "chiral-amplification",
+          "title": "A tiny chiral imbalance",
+          "question": "Can identical rate constants amplify a small initial excess?",
+          "url": "https://talipovlab.github.io/kinetics.html?example=chirality&scenario=0",
+          "documentation_url": "https://talipovlab.github.io/model-examples.html#chiral-amplification",
+          "url_parameters": {
+            "example": "chirality",
+            "scenario": 0
+          },
+          "parameters": {
+            "version": 1,
+            "start": 0,
+            "end": 10,
+            "points": 401,
+            "rtol": 1e-08,
+            "atol": 1e-12,
+            "mechanism": "A + S -> 2 S\nA + R -> 2 R\nR + S -> D",
+            "rates": [
+              1,
+              1,
+              100
+            ],
+            "initial": {
+              "A": 1,
+              "S": 0.1,
+              "R": 0.10001,
+              "D": 0
+            },
+            "units": "physical"
+          },
+          "conditions": "k = 1, 1, 100; initial: A = 1, S = 0.1, R = 0.10001, D = 0; t = 0–10. Time in s; initial concentrations in mol/L; rate-constant units follow reaction order.",
+          "expected_result": "R₀ = 0.10001 and S₀ = 0.1: symmetric autocatalysis plus strong mutual inhibition amplifies the tiny initial R excess.",
+          "date_modified": "2026-12-25"
+        },
+        {
+          "id": "chiral-racemic",
+          "title": "Exactly racemic control",
+          "question": "Can this deterministic model choose a hand from exact symmetry?",
+          "url": "https://talipovlab.github.io/kinetics.html?example=chirality&scenario=2",
+          "documentation_url": "https://talipovlab.github.io/model-examples.html#chiral-racemic",
+          "url_parameters": {
+            "example": "chirality",
+            "scenario": 2
+          },
+          "parameters": {
+            "version": 1,
+            "start": 0,
+            "end": 10,
+            "points": 401,
+            "rtol": 1e-08,
+            "atol": 1e-12,
+            "mechanism": "A + S -> 2 S\nA + R -> 2 R\nR + S -> D",
+            "rates": [
+              1,
+              1,
+              100
+            ],
+            "initial": {
+              "A": 1,
+              "S": 0.1,
+              "R": 0.1,
+              "D": 0
+            },
+            "units": "physical"
+          },
+          "conditions": "k = 1, 1, 100; initial: A = 1, S = 0.1, R = 0.1, D = 0; t = 0–10. Time in s; initial concentrations in mol/L; rate-constant units follow reaction order.",
+          "expected_result": "R₀ = S₀ = 0.1: the deterministic equations preserve the symmetry, so enantiomeric excess stays zero.",
+          "date_modified": "2026-12-25"
+        },
+        {
+          "id": "lotka-cycle",
+          "title": "Lotka–Volterra cycle",
+          "question": "Does this orbit settle into an attracting limit cycle?",
+          "url": "https://talipovlab.github.io/kinetics.html?example=lotka&scenario=0",
+          "documentation_url": "https://talipovlab.github.io/model-examples.html#lotka-cycle",
+          "url_parameters": {
+            "example": "lotka",
+            "scenario": 0
+          },
+          "parameters": {
+            "version": 1,
+            "start": 0,
+            "end": 40,
+            "points": 1501,
+            "rtol": 1e-08,
+            "atol": 1e-12,
+            "mechanism": "Prey -> 2 Prey\nPrey + Predator -> 2 Predator\nPredator -> 0",
+            "rates": [
+              1,
+              1,
+              1
+            ],
+            "initial": {
+              "Prey": 1.5,
+              "Predator": 1
+            },
+            "units": "scaled",
+            "phase": [
+              "Prey",
+              "Predator"
+            ]
+          },
+          "conditions": "k = 1, 1, 1; initial: Prey = 1.5, Predator = 1; t = 0–40. Scaled units.",
+          "expected_result": "Prey₀ = 1.5 and Predator₀ = 1: predator growth follows the prey peak, tracing a closed orbit around (1, 1). The ideal Lotka–Volterra closed orbits are neutral, not attracting limit cycles.",
+          "date_modified": "2026-12-25"
+        },
+        {
+          "id": "bz-pulses",
+          "title": "Oregonator / BZ pulses",
+          "question": "How do feedback reactions generate repeated pulses?",
+          "url": "https://talipovlab.github.io/kinetics.html?example=oregonator&scenario=0",
+          "documentation_url": "https://talipovlab.github.io/model-examples.html#bz-pulses",
+          "url_parameters": {
+            "example": "oregonator",
+            "scenario": 0
+          },
+          "parameters": {
+            "version": 1,
+            "start": 0,
+            "end": 300,
+            "points": 1501,
+            "rtol": 1e-08,
+            "atol": 1e-12,
+            "mechanism": "Y -> X\nX + Y -> 0\nX -> 2 X + Z\n2 X -> 0\nZ -> Y",
+            "rates": [
+              0.04,
+              1,
+              1,
+              0.5,
+              0.05
+            ],
+            "initial": {
+              "X": 0.2,
+              "Y": 0.1,
+              "Z": 0.1
+            },
+            "units": "scaled",
+            "phase": [
+              "X",
+              "Z"
+            ]
+          },
+          "conditions": "k = 0.04, 1, 1, 0.5, 0.05; initial: X = 0.2, Y = 0.1, Z = 0.1; t = 0–300. Scaled units.",
+          "expected_result": "The reference scaled model uses a Z-to-Y feedback constant of 0.05. After the transient, pulses repeat roughly every 69 time units.",
+          "date_modified": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "id": "oligomers",
+      "name": "Multistate oligomer model",
+      "summary": "Explore the competition between electronic coupling, structural relaxation and terminal stabilization in a conjugated open chain.",
+      "url": "https://talipovlab.github.io/oligomers.html",
+      "calculation_location": "browser",
+      "requires_javascript_for_interaction": true,
+      "units": {
+        "energy": "Couplings V and end shifts delta are divided by reorganization energy lambda.",
+        "coordinate": "Collective relaxation coordinate, not physical distance or time.",
+        "charge": "Normalized site populations for one excess charge."
+      },
+      "inputs": [
+        {
+          "key": "n",
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 40
+        },
+        {
+          "key": "couplings",
+          "type": "array of numbers",
+          "description": "By separation: first nearest-neighbor, second next-nearest-neighbor, etc."
+        },
+        {
+          "key": "ends",
+          "type": "two numbers",
+          "description": "Left and right terminal energy shifts delta/lambda. Negative values stabilize the end."
+        }
+      ],
+      "outputs": [
+        "Ground-state charge distribution",
+        "Energy curves and optimized coordinate",
+        "Effective number of occupied units and exported results"
+      ],
+      "limitations": [
+        "This browser implementation uses an open chain.",
+        "Generic examples illustrate parameter effects; they are not fits to a particular molecular series.",
+        "A selected minimum is not an average over equivalent minima. The coordinate is not propagation time."
+      ],
+      "references": [
+        {
+          "title": "Multistate Parabolic Model (2024)",
+          "url": "https://doi.org/10.1021/acs.jpcc.4c02528"
+        },
+        {
+          "title": "Explanation of the model and literature applications",
+          "url": "https://talipovlab.github.io/oligomers.html#what_is_the_multistate_model"
+        }
+      ],
+      "link_parameters": {
+        "example": "balanced, weak, strong, oneend, twoends, longrange, pph, ppalkyl, ppalkoxy, porcation or poranion"
+      },
+      "examples": [
+        {
+          "id": "oligomer-uncapped",
+          "title": "Uncapped chain",
+          "question": "Where does charge sit when all units are equivalent?",
+          "url": "https://talipovlab.github.io/oligomers.html?example=balanced",
+          "documentation_url": "https://talipovlab.github.io/model-examples.html#oligomer-uncapped",
+          "url_parameters": {
+            "example": "balanced"
+          },
+          "parameters": {
+            "n": 8,
+            "couplings": [
+              -1
+            ],
+            "ends": [
+              0,
+              0
+            ]
+          },
+          "conditions": "N = 8; V/λ = [-1]; end shifts = [0, 0].",
+          "expected_result": "Equivalent monomer units compete between electronic coupling and structural relaxation. The lowest-energy charge distribution lies near the middle of the chain.",
+          "date_modified": "2026-12-25"
+        },
+        {
+          "id": "oligomer-one-end",
+          "title": "One stabilizing end",
+          "question": "How does an end-group energy shift move the charge?",
+          "url": "https://talipovlab.github.io/oligomers.html?example=oneend",
+          "documentation_url": "https://talipovlab.github.io/model-examples.html#oligomer-one-end",
+          "url_parameters": {
+            "example": "oneend"
+          },
+          "parameters": {
+            "n": 8,
+            "couplings": [
+              -1
+            ],
+            "ends": [
+              -2,
+              0
+            ]
+          },
+          "conditions": "N = 8; V/λ = [-1]; end shifts = [-2, 0].",
+          "expected_result": "Lowering the left terminal site energy draws charge toward that end. A negative end shift stabilizes a charge-localized state; left and right are kept in their physical order.",
+          "date_modified": "2026-12-25"
+        },
+        {
+          "id": "oligomer-two-ends",
+          "title": "Two stabilizing ends",
+          "question": "Can equivalent ends create equivalent minima?",
+          "url": "https://talipovlab.github.io/oligomers.html?example=twoends",
+          "documentation_url": "https://talipovlab.github.io/model-examples.html#oligomer-two-ends",
+          "url_parameters": {
+            "example": "twoends"
+          },
+          "parameters": {
+            "n": 8,
+            "couplings": [
+              -1
+            ],
+            "ends": [
+              -2,
+              -2
+            ]
+          },
+          "conditions": "N = 8; V/λ = [-1]; end shifts = [-2, -2].",
+          "expected_result": "Equivalent stabilizing ends can create two equally deep wells. The displayed charge distribution belongs to one minimum, not an average of the two; move the coordinate to inspect the other.",
+          "date_modified": "2026-12-25"
+        },
+        {
+          "id": "porphyrin-anion",
+          "title": "Published porphyrin-wire anion example",
+          "question": "How is a literature coupling ratio represented by the model?",
+          "url": "https://talipovlab.github.io/oligomers.html?example=poranion",
+          "documentation_url": "https://talipovlab.github.io/model-examples.html#porphyrin-anion",
+          "url_parameters": {
+            "example": "poranion"
+          },
+          "parameters": {
+            "n": 6,
+            "couplings": [
+              -0.83
+            ],
+            "ends": [
+              0,
+              0
+            ]
+          },
+          "conditions": "N = 6; V/λ = [-0.83]; end shifts = [0, 0].",
+          "expected_result": "Linear butadiyne-linked zinc-porphyrin radical anion. The reported fit gives |V| / λ = 0.83. Compare its charge distribution with the cation example for the same type of molecular backbone.",
+          "date_modified": "2026-12-25",
+          "reference": {
+            "url": "https://doi.org/10.1021/jacs.4c14161",
+            "parameter_basis": "Reported nearest-neighbor coupling ratio from the optical fit, with equal site energies. This tool displays a vertical gap at the selected ground-state coordinate; it does not redo the paper’s fitting procedure or simulate thermal polaron migration."
+          }
+        }
+      ]
+    },
+    {
+      "id": "symvb",
+      "name": "symvb browser laboratory",
+      "summary": "Read symbolic valence-bond worked results and run the corresponding small Python models in the browser.",
+      "url": "https://talipovlab.github.io/symvb.html",
+      "calculation_location": "browser",
+      "requires_javascript_for_interaction": true,
+      "units": {
+        "energy": "Model energy units; H2 uses |h| units with h=-1.",
+        "overlap": "Dimensionless orbital overlap s.",
+        "weights": "Chirgwin–Coulson structure weights, including the overlap metric."
+      },
+      "inputs": [
+        {
+          "key": "example",
+          "type": "string",
+          "enum": [
+            "h2",
+            "h2plus",
+            "allyl"
+          ]
+        },
+        {
+          "key": "code",
+          "type": "Python",
+          "description": "Editable Python script. Numerical settings are variables in the loaded code, not arbitrary URL parameters."
+        }
+      ],
+      "outputs": [
+        "Symbolic Hamiltonian and overlap matrices",
+        "Energies and structure weights for the selected model",
+        "Editable/downloadable Python code and calculation output"
+      ],
+      "limitations": [
+        "Small teaching models with stated basis restrictions; not ab initio potential-energy curves.",
+        "A run loads the Python runtime and packages from this site; read-only worked results do not require starting Python.",
+        "The allyl example is a covalent-only radical model, distinct from the allyl-anion model in the paper."
+      ],
+      "references": [
+        {
+          "title": "Symbolic Valence Bond Theory for Chemists: The symvb Package",
+          "url": "https://doi.org/10.1002/qua.70284"
+        },
+        {
+          "title": "symvb source and notebooks",
+          "url": "https://github.com/TalipovLab/symvb"
+        }
+      ],
+      "link_parameters": {
+        "example": "h2, h2plus or allyl"
+      },
+      "examples": [
+        {
+          "id": "symvb-h2",
+          "title": "H₂: covalent–ionic mixing",
+          "question": "Build two singlet structures and see how on-site electron repulsion changes their weights.",
+          "url": "https://talipovlab.github.io/symvb.html?example=h2",
+          "documentation_url": "https://talipovlab.github.io/model-examples.html#symvb-h2",
+          "url_parameters": {
+            "example": "h2"
+          },
+          "parameters": {
+            "U_value": 4.0,
+            "s_value": 0.25,
+            "h_value": -1.0
+          },
+          "conditions": "U_value = 4; s_value = 0.25; h_value = -1",
+          "expected_result": "A two-structure, on-site-repulsion teaching model. Energies are in |h| units; this is not an ab initio H₂ potential-energy curve.",
+          "date_modified": "2026-12-25",
+          "source_url": "https://github.com/TalipovLab/symvb/blob/master/examples/h2_hubbard_bond.py",
+          "worked_result": {
+            "equations": [
+              {
+                "label": "Hamiltonian in the covalent / ionic basis",
+                "tex": "\\left[\\begin{matrix}4 h s & 4 h\\\\4 h & 2 U + 4 h s\\end{matrix}\\right]"
+              },
+              {
+                "label": "Overlap matrix",
+                "tex": "\\left[\\begin{matrix}2 s^{2} + 2 & 4 s\\\\4 s & 2 s^{2} + 2\\end{matrix}\\right]"
+              },
+              {
+                "label": "Ground-state energy",
+                "tex": "E_{0} = -0.9541775"
+              },
+              {
+                "label": "Covalent and ionic weights",
+                "tex": "\\left[\\begin{matrix}0.809552\\\\0.190448\\end{matrix}\\right]"
+              }
+            ],
+            "text": "Covalent: 80.96% | Ionic: 19.04%\nWeights include the nonorthogonal overlap metric.\n"
+          },
+          "source_code": "import sympy as sp\nimport numpy as np\nfrom scipy.linalg import eigh\nfrom symvb import Molecule, FixedPsi, System\n\n# Change these parameters, then run again.\nU_value = 4\ns_value = 0.25\nh_value = -1\n\nm = Molecule(\n    zero_ii=True, interacting_orbs=['ab'],\n    subst={'h': ('H_ab',), 's': ('S_ab',)},\n    max_2e_centers=1,\n)\ncovalent = FixedPsi('aB')\ncovalent.add_str_det('bA', coef=1)\nionic = FixedPsi('aA')\nionic.add_str_det('bB', coef=1)\nH, S = System.from_structures(m, [covalent, ionic]).hamiltonian()\nh, s, U = sp.symbols('h s U')\n# Name the two on-site repulsion integrals explicitly.\nH = H.subs({sp.Symbol('T_aaaa'): U, sp.Symbol('T_bbbb'): U})\nshow_math('Hamiltonian in the covalent / ionic basis', H)\nshow_math('Overlap matrix', S)\n\nvalues = {h: h_value, s: s_value, U: U_value}\nHn = np.array(H.subs(values), dtype=float)\nSn = np.array(S.subs(values), dtype=float)\nenergies, vectors = eigh(Hn, Sn)\nc = vectors[:, 0]\nweights = c * (Sn @ c)\nshow_math('Ground-state energy', sp.Eq(sp.Symbol('E_0'), sp.Float(energies[0], 7)))\nshow_math('Covalent and ionic weights', sp.Matrix([float(x) for x in weights]).evalf(6))\nprint(f'Covalent: {100*weights[0]:.2f}% | Ionic: {100*weights[1]:.2f}%')\nprint('Weights include the nonorthogonal overlap metric.')\n"
+        },
+        {
+          "id": "symvb-h2plus",
+          "title": "H₂⁺: a one-electron bond",
+          "question": "Derive the bonding and antibonding energies for one electron shared by two orbitals.",
+          "url": "https://talipovlab.github.io/symvb.html?example=h2plus",
+          "documentation_url": "https://talipovlab.github.io/model-examples.html#symvb-h2plus",
+          "url_parameters": {
+            "example": "h2plus"
+          },
+          "parameters": {
+            "s_value": 0.2
+          },
+          "conditions": "s_value = 0.2",
+          "expected_result": "An effective one-electron model with equal site energies. Orbital overlap must satisfy |s| < 1; energies use the same units as h and eps.",
+          "date_modified": "2026-12-25",
+          "source_url": "https://github.com/TalipovLab/symvb/blob/master/examples/qualitative_vb/02_one_electron_bond.py",
+          "worked_result": {
+            "equations": [
+              {
+                "label": "Hamiltonian",
+                "tex": "\\left[\\begin{matrix}eps & h\\\\h & eps\\end{matrix}\\right]"
+              },
+              {
+                "label": "Overlap matrix",
+                "tex": "\\left[\\begin{matrix}1 & s\\\\s & 1\\end{matrix}\\right]"
+              },
+              {
+                "label": "Bonding energy",
+                "tex": "E_{+} = \\frac{eps + h}{s + 1}"
+              },
+              {
+                "label": "Antibonding energy",
+                "tex": "E_{-} = \\frac{- eps + h}{s - 1}"
+              }
+            ],
+            "text": "Bonding: -0.833333 at s = 0.2\nAntibonding: 1.250000 at s = 0.2\n"
+          },
+          "source_code": "import sympy as sp\nfrom symvb import Molecule, hamiltonian\nfrom symvb.fixed_psi import generate_dets\n\ns_value = 0.2\nm = Molecule(\n    zero_ii=False, interacting_orbs=['ab'],\n    subst={'h': ('H_ab',), 'eps': ('H_aa', 'H_bb'), 's': ('S_ab',)},\n)\nbasis = generate_dets(1, 0, 2)\nH, S = hamiltonian(m, basis, two_electron=False)\nh, s, eps, E = sp.symbols('h s eps E')\nshow_math('Hamiltonian', H)\nshow_math('Overlap matrix', S)\nroots = sp.solve((H - E*S).det(), E)\n# Identify the bonding branch at a specified physical reference point.\nreference = {h: -1, eps: 0, s: sp.Rational(1, 5)}\nroots.sort(key=lambda root: float(root.subs(reference)))\nshow_math('Bonding energy', sp.Eq(sp.Symbol('E_+'), sp.factor(roots[0])))\nshow_math('Antibonding energy', sp.Eq(sp.Symbol('E_-'), sp.factor(roots[1])))\nvalues = {h: -1, eps: 0, s: s_value}\nfor label, root in zip(['Bonding', 'Antibonding'], roots):\n    print(f'{label}: {float(root.subs(values)):.6f} at s = {s_value}')\n"
+        },
+        {
+          "id": "symvb-allyl",
+          "title": "Allyl radical: two resonance structures",
+          "question": "Construct two covalent Rumer structures and calculate their overlap, energies, and equal mixing weights.",
+          "url": "https://talipovlab.github.io/symvb.html?example=allyl",
+          "documentation_url": "https://talipovlab.github.io/model-examples.html#symvb-allyl",
+          "url_parameters": {
+            "example": "allyl"
+          },
+          "parameters": {
+            "s_value": 0.2
+          },
+          "conditions": "s_value = 0.2",
+          "expected_result": "Allyl radical, three orbitals and three electrons. This restricted covalent-only, one-electron model omits ionic structures and electron repulsion; it is distinct from the allyl-anion model in the symvb paper.",
+          "date_modified": "2026-12-25",
+          "source_url": "https://github.com/TalipovLab/symvb/blob/master/examples/qualitative_vb/05_allyl_radical_resonance.py",
+          "worked_result": {
+            "equations": [
+              {
+                "label": "Hamiltonian over R1 and R2",
+                "tex": "\\left[\\begin{matrix}2 h s & 4 h s\\\\4 h s & 2 h s\\end{matrix}\\right]"
+              },
+              {
+                "label": "Overlap over R1 and R2",
+                "tex": "\\left[\\begin{matrix}s^{2} + 2 & 2 s^{2} + 1\\\\2 s^{2} + 1 & s^{2} + 2\\end{matrix}\\right]"
+              },
+              {
+                "label": "Normalized structure overlap",
+                "tex": "\\frac{2 s^{2} + 1}{s^{2} + 2}"
+              },
+              {
+                "label": "Energy of one structure",
+                "tex": "\\frac{2 h s}{s^{2} + 2}"
+              },
+              {
+                "label": "Energy of the symmetric combination",
+                "tex": "\\frac{2 h s}{s^{2} + 1}"
+              },
+              {
+                "label": "Resonance stabilization: E(one) − E(mixed)",
+                "tex": "- \\frac{2 h s}{\\left(s^{2} + 1\\right) \\left(s^{2} + 2\\right)}"
+              },
+              {
+                "label": "R1 and R2 weights",
+                "tex": "\\left[\\begin{matrix}\\frac{1}{2}\\\\\\frac{1}{2}\\end{matrix}\\right]"
+              }
+            ],
+            "text": "E(one) = -0.196078\nE(mixed) = -0.384615\nStabilization = 0.188537 |h|\nAt s = 0 this restricted model is degenerate; the equal mixture is not unique.\n"
+          },
+          "source_code": "import sympy as sp\nfrom symvb import Molecule, FixedPsi, hamiltonian\nfrom symvb.system import chirgwin_coulson\n\ns_value = 0.2\nm = Molecule.chain(3, hubbard=False)\nR1 = FixedPsi('aBc', coupled_pairs=[(0, 1)])\nR2 = FixedPsi('aBc', coupled_pairs=[(1, 2)])\nH, S = hamiltonian(m, [R1, R2], two_electron=False)\nh, s = sp.symbols('h s')\nshow_math('Hamiltonian over R1 and R2', H)\nshow_math('Overlap over R1 and R2', S)\nshow_math('Normalized structure overlap', sp.simplify(S[0,1]/S[0,0]))\n\n# Symmetry gives equal coefficients for the bonding combination.\nc = sp.Matrix([1, 1])\nE_one = sp.simplify(H[0,0]/S[0,0])\nE_res = sp.simplify((c.T*H*c)[0]/(c.T*S*c)[0])\nresonance = sp.simplify(E_one - E_res)\nweights = chirgwin_coulson(c, S, simplify=True)\nshow_math('Energy of one structure', E_one)\nshow_math('Energy of the symmetric combination', E_res)\nshow_math('Resonance stabilization: E(one) − E(mixed)', resonance)\nshow_math('R1 and R2 weights', sp.Matrix(weights))\nvalues = {h: -1, s: s_value}\nprint(f'E(one) = {float(E_one.subs(values)):.6f}')\nprint(f'E(mixed) = {float(E_res.subs(values)):.6f}')\nprint(f'Stabilization = {float(resonance.subs(values)):.6f} |h|')\nprint('At s = 0 this restricted model is degenerate; the equal mixture is not unique.')\n"
+        }
+      ],
+      "software_version": "2.2.0"
+    }
+  ],
+  "example_count": 26
+}

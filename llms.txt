@@ -1,0 +1,22 @@
+# Talipov Lab
+
+> Computational chemistry research and educational browser models at New Mexico State University, led by Marat R. Talipov.
+
+## Research and people
+- [Research themes](https://talipovlab.github.io/research.html)
+- [Publications and DOI links](https://talipovlab.github.io/publications.html)
+- [People and student theses](https://talipovlab.github.io/people.html)
+
+## Model documentation and examples
+- [Example catalog](https://talipovlab.github.io/model-examples.html): questions, saved settings, expected behavior, units, and limitations.
+- [Machine-readable catalog](https://talipovlab.github.io/models.json): format talipov-model-catalog 1.0; five models and 26 starting examples. Links select supported presets; this is not a remote calculation API.
+- [Hydrogen orbital worked examples](https://talipovlab.github.io/orbitals.html#worked-orbital-examples): equations, phase conventions, radial nodes, and angular nodes.
+- [Wavepacket dynamics](https://talipovlab.github.io/wavepacket.html#the_model)
+- [Reaction kinetics](https://talipovlab.github.io/kinetics.html#mechanism_guide)
+- [Multistate oligomers](https://talipovlab.github.io/oligomers.html#what_is_the_multistate_model)
+- [Symbolic valence-bond laboratory](https://talipovlab.github.io/symvb.html)
+
+## Context
+- [Website workflow and AI disclosure](https://talipovlab.github.io/about-this-website.html)
+
+The interactive calculations use JavaScript. Their guides and worked explanations are available as ordinary HTML. Model assumptions and qualitative illustrations are distinguished from measured or fitted research results. Citation guidance and revision dates appear with the new examples. This optional index is navigation documentation; it makes no claim about search ranking or inclusion in an AI answer.
