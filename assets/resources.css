@@ -1,0 +1,53 @@
+/* Research resources; teaching retains its existing layout and simulations. */
+#group-site .wrap_research-resources{max-width:100%}
+#group-site .wrap_rh-intro{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;border-bottom:1px solid #ccd6c8;padding-bottom:1rem;margin-bottom:1.2rem;font-size:.92rem}
+#group-site .wrap_rh-nav{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;padding:.75rem 1rem;background:#f2f5ef;border-left:3px solid #416536;margin:1rem 0 2rem}
+#group-site .wrap_rh-nav p{margin:0}
+#group-site .wrap_rh-section{margin:2.5rem 0;scroll-margin-top:1rem}
+#group-site .wrap_rh-section h2{font-size:clamp(1.7rem,3vw,2.15rem);margin:0 0 .6rem}
+#group-site .wrap_rh-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin:1.3rem 0 1.6rem}
+#group-site .wrap_rh-entry{border-top:2px solid #b9c9b1;padding:1rem 0 0;min-width:0}
+#group-site .wrap_rh-entry h3{font-size:1.18rem;line-height:1.3;margin:.3rem 0 .7rem}
+#group-site .wrap_rh-entry p{margin:.5rem 0;font-size:.96rem;line-height:1.6}
+#group-site .wrap_rh-kind{font-size:.77rem;letter-spacing:.045em;text-transform:uppercase;color:#526b49}
+#group-site .wrap_rh-place,#group-site .wrap_rh-checked{color:#5a675c;font-size:.85rem}
+#group-site .wrap_rh-date{font-size:.94rem;font-weight:600;color:#315d25}
+#group-site .wrap_rh-note{font-size:.87rem;color:#5a675c}
+#group-site .wrap_research-resources a,#group-site .wrap_teaching-pathways a{color:#315d25;text-decoration:underline;text-underline-offset:3px}
+#group-site .wrap_rh-sources{border-top:1px solid #d7dfd2;padding-top:.6rem;max-width:70rem}
+#group-site .wrap_rh-sources p{margin:.55rem 0}
+#group-site .wrap_rh-source-description{color:#5a675c;font-size:.9rem}
+#group-site .wrap_rh-journals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2rem;margin-top:1rem}
+#group-site .wrap_rh-journal{border-top:1px solid #d7dfd2;padding:.8rem 0;min-width:0}
+#group-site .wrap_rh-journal p{margin:.3rem 0;font-size:.95rem}
+#group-site .wrap_rh-journal .wrap_rh-note{font-size:.85rem}
+#group-site .wrap_rh-policy{border-top:1px solid #ccd6c8;margin-top:2rem;padding-top:1rem;color:#5a675c;font-size:.9rem;max-width:68rem}
+#group-site .wrap_teaching-pathways{padding:1rem 1.2rem;margin:0 0 2rem;background:#f2f5ef;border-left:3px solid #416536}
+#group-site .wrap_teaching-pathways p{margin:.3rem 0}
+#group-site .wrap_rh-entry[hidden]{display:none!important}
+#group-site .rh-empty{font-size:.95rem;color:#5a675c;padding:.7rem 0}
+#group-site .review-notice{background:#f6f2e9;border-bottom:1px solid #d8cba9;padding:.45rem 1rem;text-align:center;font-size:.85rem;color:#59471e}
+@media(max-width:950px){#group-site .wrap_rh-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){#group-site .wrap_rh-list,#group-site .wrap_rh-journals{grid-template-columns:1fr;gap:1rem}#group-site .wrap_rh-section{margin:2rem 0}#group-site .wrap_rh-journals{gap:0}#group-site .wrap_rh-entry{padding-top:.8rem}#group-site .wrap_rh-intro{gap:.2rem}}
+/* A longer meeting directory uses compact rows, with optional local filters. */
+#group-site .wrap_rh-meetings{margin:1rem 0 1.5rem}
+#group-site .wrap_rh-conference{display:grid;grid-template-columns:10.5rem minmax(0,1.7fr) minmax(14rem,1fr);gap:1.4rem;border-top:1px solid #ccd6c8;padding:1rem 0;align-items:start}
+#group-site .wrap_rh-conference>div{min-width:0}
+#group-site .wrap_rh-conference h3{font-size:1.1rem;line-height:1.35;margin:0 0 .4rem}
+#group-site .wrap_rh-conference p{margin:0 0 .45rem;font-size:.92rem;line-height:1.55}
+#group-site .wrap_rh-meeting-when .wrap_rh-date{font-weight:650;font-size:.93rem}
+#group-site .wrap_rh-meeting-when .wrap_rh-kind{font-size:.72rem;line-height:1.5}
+#group-site .wrap_rh-conference .wrap_rh-place{font-size:.84rem}
+#group-site .wrap_rh-conference .wrap_rh-note,#group-site .wrap_rh-conference .wrap_rh-checked{font-size:.82rem}
+#group-site .wrap_rh-conference .wrap_rh-deadline{font-size:.86rem;font-weight:600;color:#315d25}
+#group-site .wrap_rh-meeting-count{font-size:.82rem;color:#5a675c;margin:.7rem 0}
+#group-site .rh-meeting-filters{display:flex;flex-wrap:wrap;align-items:end;gap:.6rem 1rem;margin:1.3rem 0 .7rem;padding:.8rem 1rem;background:#f3f5f0;border:1px solid #d6dfd1;border-radius:3px}
+#group-site .rh-meeting-filters label{display:flex;flex-direction:column;gap:.25rem;font-size:.8rem;line-height:1.3;font-weight:600;margin:0}
+#group-site .rh-meeting-filters input,#group-site .rh-meeting-filters select{box-sizing:border-box;min-height:2.25rem;height:2.25rem;padding:.35rem .5rem;font:400 .88rem/1.3 system-ui,sans-serif;background:#fff;color:#26332a;border:1px solid #9eaf96;border-radius:3px;margin:0;max-width:100%}
+#group-site .rh-meeting-filters input{width:30ch}
+#group-site .rh-meeting-filters select{width:18ch}
+#group-site .rh-meeting-filters button{font:500 .82rem/1.3 system-ui,sans-serif;padding:.4rem .65rem;min-height:2.25rem;background:#fff;border:1px solid #9eaf96;border-radius:3px;color:#315d25;cursor:pointer}
+#group-site .rh-meeting-filters :is(input,select,button):focus-visible{outline:2px solid #416536;outline-offset:3px}
+#group-site .wrap_rh-conference[hidden],#group-site .rh-empty[hidden]{display:none!important}
+@media(max-width:950px){#group-site .wrap_rh-conference{grid-template-columns:8.5rem minmax(0,1fr);gap:.4rem 1rem}#group-site .wrap_rh-meeting-status{grid-column:2}}
+@media(max-width:650px){#group-site .wrap_rh-conference{grid-template-columns:1fr;gap:.35rem;padding:1rem 0}#group-site .wrap_rh-meeting-status{grid-column:auto}#group-site .wrap_rh-meeting-when{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;flex-wrap:wrap}#group-site .wrap_rh-meeting-when .wrap_rh-kind{text-align:right}#group-site .rh-meeting-filters{display:grid;grid-template-columns:1fr 1fr;padding:.7rem;gap:.7rem}#group-site .rh-filter-search{grid-column:1/-1}#group-site .rh-meeting-filters input,#group-site .rh-meeting-filters select{width:100%}#group-site .rh-meeting-filters button{justify-self:start}}

@@ -16,6 +16,10 @@
 - [Multistate oligomers](https://talipovlab.github.io/oligomers.html#what_is_the_multistate_model)
 - [Symbolic valence-bond laboratory](https://talipovlab.github.io/symvb.html)
 
+## Learning and research resources
+- [Teaching](https://talipovlab.github.io/teaching.html): study guides, worked models, open textbooks, and reference data.
+- [Research resources](https://talipovlab.github.io/resources.html): dated conferences, external jobs and fellowships, official calendars and boards, and journals. Each call has a source and checked date; consult the live official notice.
+
 ## Context
 - [Website workflow and AI disclosure](https://talipovlab.github.io/about-this-website.html)
 
