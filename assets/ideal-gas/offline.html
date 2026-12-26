@@ -68,19 +68,111 @@
 #group-site.gas-page .page-intro .eyebrow p{margin:.2rem 0}
 @media(max-width:760px){#group-site #gas-app .gas-plots{grid-template-columns:1fr}#group-site #gas-app #gas-box{height:auto;aspect-ratio:1.5}#group-site #gas-app .gas-metrics{grid-template-columns:1fr 1fr}#group-site #gas-app .gas-diagnostics{grid-template-columns:1fr 1fr}#group-site #gas-app #gas-clock{margin-left:0}#group-site #gas-app .gas-example-bar select{max-width:100%}#group-site #gas-app #gas-speeds{height:210px}#group-site #gas-app #gas-pressure{height:180px}}
 @media(pointer:coarse){#group-site #gas-app button,#group-site #gas-app select,#group-site #gas-app .gas-file{min-height:44px}#group-site #gas-app input:not([type=checkbox]):not([type=file]){height:44px}#group-site #gas-app .gas-view-label{min-height:44px}}
-</style><body id="group-site"><main><p>Talipov Lab · offline edition</p><h1>From particle motion to gas pressure</h1><p>This file contains the simulation and guide. No connection is needed to run it.</p><div id="ideal-gas-model"></div><section class="gas-guide" aria-labelledby="gas-model-guide">
+
+/* Gas-page inline settings. Shared site styles and the solver are unchanged. */
+#group-site #gas-app .gas-stage{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);grid-template-areas:"picture controls" "caption controls";gap:0 clamp(1.5rem,4vw,3.8rem);align-items:center;margin:.5rem 0 1.6rem}
+#group-site #gas-app .gas-particle-view,#group-site #gas-app .gas-stage-controls{min-width:0}
+#group-site #gas-app .gas-particle-view{grid-area:picture}
+#group-site #gas-app .gas-stage-controls{grid-area:controls}
+#group-site #gas-app .gas-view-caption{grid-area:caption;min-width:0}
+#group-site #gas-app #gas-box{height:clamp(270px,26vw,350px)}
+#group-site #gas-app .gas-view-caption .gas-legend{justify-content:space-between;margin:.4rem 0}
+#group-site #gas-app .gas-kicker{font-size:.76rem;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:#526052;margin:0 0 .25rem}
+#group-site #gas-app .gas-inline-settings{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .35em;font-size:clamp(1.2rem,2.15vw,1.55rem);font-weight:400;line-height:1.9}
+#group-site #gas-app .gas-inline-phrase{display:inline-flex;align-items:baseline;gap:.28em;white-space:nowrap}
+#group-site #gas-app .gas-inline-settings input{width:3.6ch;min-width:44px;height:46px;min-height:44px;padding:.1rem .15rem;text-align:center;border:0;border-bottom:2px solid #6c875c;border-radius:3px 3px 0 0;background:#f1f5ec;font-weight:650;font-variant-numeric:tabular-nums;color:#315d25;appearance:textfield;-moz-appearance:textfield}
+#group-site #gas-app .gas-inline-settings input::-webkit-inner-spin-button,#group-site #gas-app .gas-inline-settings input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+#group-site #gas-app .gas-inline-settings #gas-inline-temperature{width:6.5ch}
+#group-site #gas-app .gas-inline-settings input:hover{background:#e7eedf;border-bottom-color:#315d25}
+#group-site #gas-app .gas-inline-settings input:focus-visible{background:#fff;outline:2px solid #2469a4;outline-offset:3px}
+#group-site #gas-app #gas-inline-help{margin:.45rem 0 .8rem;max-width:40ch}
+#group-site #gas-app .gas-transport{border:0;padding:.25rem 0;gap:.3rem .9rem}
+#group-site #gas-app #gas-play{font-weight:600;min-height:46px;min-width:100px;padding:.5rem 1.4rem}
+#group-site #gas-app button.gas-text-button{background:transparent;border:0;border-radius:0;padding:.35rem .1rem;color:#315d25;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;min-height:44px}
+#group-site #gas-app button.gas-text-button:hover{text-decoration-thickness:2px;background:transparent}
+#group-site #gas-app #gas-clock{font-size:.78rem;color:#526052;margin-left:0;white-space:nowrap}
+#group-site #gas-app .gas-experiment-actions{display:flex;gap:.4rem;flex-wrap:wrap;margin:.4rem 0}
+#group-site #gas-app .gas-experiment-actions:has(>button:not([hidden])){margin:.5rem 0}
+#group-site #gas-app .gas-pressures{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin:1.3rem 0 .75rem}
+#group-site #gas-app .gas-pressures>div{min-width:0}
+#group-site #gas-app .gas-pressures dt{font-size:.78rem;font-weight:400;color:#526052;margin:0 0 .3rem;line-height:1.4}
+#group-site #gas-app .gas-pressures dd{margin:0;padding:0;font-size:clamp(1.2rem,2.2vw,1.7rem);font-weight:550;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.2}
+#group-site #gas-app .gas-current-state{font-size:.8rem;color:#526052;line-height:1.7;margin:.65rem 0 .2rem}
+#group-site #gas-app .gas-current-state strong{font-weight:500;color:#26372c;white-space:nowrap;margin-left:.3em}
+#group-site #gas-app #gas-status{margin-top:.65rem;max-width:50ch}
+#group-site #gas-app .gas-edit-pending{font-size:.83rem;color:#75334e;margin:.3rem 0 .5rem}
+#group-site #gas-app .gas-edit-pending .gas-text-button{margin-left:.5rem;font-weight:600}
+#group-site #gas-app .gas-setup{border:0;border-top:1px solid #d5dfd0;border-bottom:1px solid #d5dfd0;border-radius:0;padding:.55rem 0;background:transparent;margin:0 0 1.5rem}
+#group-site #gas-app .gas-setup>summary{font-size:1rem;padding:.4rem 0}
+#group-site #gas-app .gas-setup-summary,#group-site #gas-app #gas-setup-summary{margin-left:.4rem;font-size:.8rem;font-weight:400}
+#group-site #gas-app .gas-setup-content{padding:.5rem 0 1rem;max-width:94ch}
+#group-site #gas-app .gas-setup-content h2{font-family:inherit;font-size:1rem;font-weight:600;letter-spacing:0;line-height:1.5;margin:1.25rem 0 .5rem}
+#group-site #gas-app .gas-setup-content>h2:first-child{margin-top:.3rem}
+#group-site #gas-app .gas-setup-content>form>h2:first-child{margin-top:.3rem}
+#group-site #gas-app .gas-prose{font-size:1rem}
+#group-site #gas-app .gas-setup-sentence{margin:0 0 .55rem;line-height:2.8;text-indent:0}
+#group-site #gas-app .gas-value{display:inline-flex;align-items:baseline;gap:.3em;white-space:nowrap}
+#group-site #gas-app .gas-choice{display:inline-block;max-width:100%;white-space:nowrap;vertical-align:baseline}
+#group-site #gas-app .gas-prose input[type=number],#group-site #gas-app .gas-prose select{display:inline-block;max-width:100%;height:44px;min-height:44px;min-width:44px;margin:0 .12em;padding:.12rem .25rem;border:0;border-bottom:2px solid #6c875c;border-radius:3px 3px 0 0;background:#f1f5ec;color:#315d25;font-weight:600;line-height:1.4;font-variant-numeric:tabular-nums;vertical-align:baseline}
+#group-site #gas-app .gas-prose input[type=number]{appearance:textfield;-moz-appearance:textfield;text-align:center}
+#group-site #gas-app .gas-prose input[type=number]::-webkit-inner-spin-button,#group-site #gas-app .gas-prose input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+#group-site #gas-app .gas-prose select{padding-right:1.5rem}
+#group-site #gas-app .gas-choice select{max-width:calc(100% - .6em)}
+#group-site #gas-app .gas-prose input[type=number]:hover,#group-site #gas-app .gas-prose select:hover{background:#e7eedf;border-bottom-color:#315d25}
+#group-site #gas-app .gas-prose input[type=number]:focus-visible,#group-site #gas-app .gas-prose select:focus-visible{background:white;outline:2px solid #2469a4;outline-offset:3px}
+#group-site #gas-app .gas-toggle{display:inline-flex;align-items:center;gap:.45em;min-height:44px;cursor:pointer;font-weight:400}
+#group-site #gas-app .gas-toggle input[type=checkbox]{width:18px;height:18px;margin:0}
+#group-site #gas-app .gas-repeatability{margin:.5rem 0 .9rem}
+#group-site #gas-app .gas-repeatability>summary{font-weight:500}
+#group-site #gas-app .gas-setup-apply{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem 1rem}
+#group-site #gas-app .gas-setup-apply button{font-weight:600}
+#group-site #gas-app #gas-setup-pending{color:#75334e}
+#group-site #gas-app .gas-example-description,#group-site #gas-app .gas-reference-description,#group-site #gas-app .gas-playback-description{margin-top:1.4rem}
+#group-site #gas-app .gas-scenarios button{border:0;border-bottom:1px solid transparent;border-radius:0;background:transparent;padding:.35rem .3rem;min-height:44px}
+#group-site #gas-app .gas-scenarios button[aria-pressed=true]{background:transparent;border-color:transparent;border-bottom-color:#315d25;font-weight:650}
+#group-site #gas-app .gas-scenarios button:hover{background:#f1f5ec}
+#group-site #gas-app .gas-actions{gap:.55rem 1rem}
+#group-site #gas-app .gas-actions a{text-decoration:underline;text-underline-offset:.2em}
+#group-site #gas-app .gas-quiet-actions .gas-file{display:inline-flex;align-items:center;min-height:44px;border:0;border-radius:0;background:transparent;padding:.35rem .1rem;text-decoration:underline;text-underline-offset:.2em}
+#group-site #gas-app button[aria-pressed=true]{background:#eef3e9;color:#315d25;border-color:#315d25;font-weight:600}
+#group-site #gas-app .gas-plots{grid-template-columns:1fr 1fr;gap:2.2rem;margin:1.4rem 0}
+#group-site #gas-app .gas-plots h2{font-family:inherit;font-size:1rem;font-weight:600;margin:0 0 .7rem}
+#group-site #gas-app #gas-speeds,#group-site #gas-app #gas-pressure{height:190px}
+#group-site #gas-app .gas-panel{padding:.3rem 0;margin:1rem 0 2rem}
+@media(max-width:900px){#group-site #gas-app .gas-stage{grid-template-columns:1fr 1fr;gap:1.5rem}#group-site #gas-app #gas-clock{flex-basis:100%}}
+@media(max-width:760px){
+  #group-site #gas-app .gas-stage{grid-template-columns:1fr;grid-template-areas:"picture" "controls" "caption";gap:1rem;margin:.2rem 0 1.3rem}
+  #group-site #gas-app #gas-box{height:auto;aspect-ratio:1.5}
+  #group-site #gas-app .gas-inline-settings{font-size:1.2rem;gap:0 .3em}
+  #group-site #gas-app .gas-stage-controls{padding:0}
+  #group-site #gas-app #gas-clock{flex-basis:auto;margin-left:auto}
+  #group-site #gas-app .gas-pressures{margin-top:1.1rem;gap:1rem}
+  #group-site #gas-app .gas-pressures dd{font-size:1.45rem}
+  #group-site #gas-app .gas-current-state br{display:none}
+  #group-site #gas-app .gas-current-state strong:first-of-type{margin-right:1em}
+  #group-site #gas-app #gas-setup-summary{display:block;margin-left:0}
+  #group-site #gas-app .gas-plots{grid-template-columns:1fr;gap:1.5rem}
+  #group-site #gas-app .gas-setup-sentence{line-height:3;margin-bottom:.65rem}
+  #group-site #gas-app .gas-prose select{font-size:.92rem;max-width:100%}
+  #group-site #gas-app .gas-toggle{font-size:.95rem}
+  #group-site #gas-app button,#group-site #gas-app select,#group-site #gas-app input:not([type=checkbox]),#group-site #gas-app .gas-file{min-height:44px}
+  #group-site #gas-app .gas-setup>summary{min-height:44px}
+  #group-site.gas-page .page-intro .eyebrow{font-size:10px;letter-spacing:.09em}
+}
+@media(max-width:360px){#group-site #gas-app .gas-inline-settings{font-size:1.08rem}#group-site #gas-app .gas-pressures dd{font-size:1.25rem}#group-site #gas-app .gas-transport{gap:.25rem .65rem}}
+</style><body id="group-site"><main><p>Talipov Lab · offline edition</p><h1>From particle motion to gas pressure</h1><p>This file contains the simulation and guide. No connection is needed to run it.</p><div id="ideal-gas-model"></div><section aria-labelledby="gas-model-guide" class="gas-guide">
 <h2 id="gas-model-guide">From individual impacts to pressure</h2>
 <p>A particle changes momentum when it hits a wall, and the wall receives the opposite impulse. Add those impacts over time and divide by wall area: you have pressure in pascals. With more particles, or a longer average, a macroscopic quantity emerges from the collisions.</p>
 <p>The particles move in a <strong>three-dimensional box</strong>. The picture projects their positions onto its width–height plane. Motion along the depth and impacts on the front and back walls are also calculated. Two dots can overlap in this projection while remaining separated in depth. The speed histogram uses all three velocity components.</p>
 <div class="gas-equations">
-<math display="block" aria-label="P V equals N k B T"><mi>P</mi><mi>V</mi><mo>=</mo><mi>N</mi><msub><mi>k</mi><mi>B</mi></msub><mi>T</mi></math>
-<math display="block" aria-label="K equals the sum of one half m times the three squared velocity components, equals three halves N k B T kinetic"><mi>K</mi><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mfrac><mi>m</mi><mn>2</mn></mfrac><mo>(</mo><msubsup><mi>v</mi><mrow><mi>x</mi><mo>,</mo><mi>i</mi></mrow><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>v</mi><mrow><mi>y</mi><mo>,</mo><mi>i</mi></mrow><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>v</mi><mrow><mi>z</mi><mo>,</mo><mi>i</mi></mrow><mn>2</mn></msubsup><mo>)</mo><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mi>N</mi><msub><mi>k</mi><mi>B</mi></msub><msub><mi>T</mi><mtext>kin</mtext></msub></math>
+<math aria-label="P V equals N k B T" display="block"><mi>P</mi><mi>V</mi><mo>=</mo><mi>N</mi><msub><mi>k</mi><mi>B</mi></msub><mi>T</mi></math>
+<math aria-label="K equals the sum of one half m times the three squared velocity components, equals three halves N k B T kinetic" display="block"><mi>K</mi><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mfrac><mi>m</mi><mn>2</mn></mfrac><mo>(</mo><msubsup><mi>v</mi><mrow><mi>x</mi><mo>,</mo><mi>i</mi></mrow><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>v</mi><mrow><mi>y</mi><mo>,</mo><mi>i</mi></mrow><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>v</mi><mrow><mi>z</mi><mo>,</mo><mi>i</mi></mrow><mn>2</mn></msubsup><mo>)</mo><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mi>N</mi><msub><mi>k</mi><mi>B</mi></msub><msub><mi>T</mi><mtext>kin</mtext></msub></math>
 </div>
-<p>Settings and measurements use <strong>SI units</strong>: kelvins, kilograms, metres, seconds, pascals, and joules. Nanometres (10<sup>−9</sup> m) and picoseconds (10<sup>−12</sup> s) keep dimensions and time readable. Speeds are in m/s; pressure is often shown in kPa. The example mass, 6.6335 × 10<sup>−26</sup> kg, is approximately that of an argon atom. Fixed internal scales help the calculation; saved setups and measurement exports carry physical SI values.</p>
+<p>Settings and measurements use <strong>SI units</strong>: kelvins, kilograms, metres, seconds, pascals, and joules. Nanometres (10<sup>−9</sup> m) and picoseconds (10<sup>−12</sup> s) keep dimensions and time readable. Speeds are in m/s; pressure is often shown in kPa. The example mass, 6.6335 × 10<sup>−26</sup> kg, is approximately that of an argon atom. Fixed internal scales help the calculation; saved setups and measurement exports carry physical SI values.</p><p>Particle mass can be entered in kg or atomic mass units (amu, also written u or Da). The two fields update together using the <a href="https://physics.nist.gov/cuu/pdf/all.pdf">NIST/CODATA atomic mass unit</a>. Calculations and saved setups use kg.</p>
 <p>Temperature is inferred from translational kinetic energy in the box frame. Away from equilibrium, this is an energy-based diagnostic rather than proof of a thermal state. Rapid compression can give different energies to motion along the three directions; the details panel shows their directional kinetic temperatures.</p>
 <h2 id="gas-normal-conditions">How many particles at normal conditions?</h2>
 <p>The setup panel can choose the initial particle count from the box volume:</p>
-<math display="block" aria-label="N equals P V divided by k B T"><mi>N</mi><mo>=</mo><mfrac><mrow><mi>P</mi><mi>V</mi></mrow><mrow><msub><mi>k</mi><mi>B</mi></msub><mi>T</mi></mrow></mfrac></math>
+<math aria-label="N equals P V divided by k B T" display="block"><mi>N</mi><mo>=</mo><mfrac><mrow><mi>P</mi><mi>V</mi></mrow><mrow><msub><mi>k</mi><mi>B</mi></msub><mi>T</mi></mrow></mfrac></math>
 <p>Here <strong>normal conditions means 273.15 K and 101,325 Pa</strong> (0 °C and 1 atm). A separate option uses IUPAC standard conditions for gases: 273.15 K and 100,000 Pa (1 bar). Both definitions are explicit because these terms are used differently across contexts.</p>
 <p>At 0 °C and 1 atm the ideal number density is about 2.69 × 10<sup>25</sup> particles/m<sup>3</sup>. A litre would contain about 2.69 × 10<sup>22</sup> particles. The default 30 × 20 × 10 nm box has volume 6 × 10<sup>−24</sup> m<sup>3</sup>, so its expected count is only <strong>161.2 particles</strong>. The nearest whole count, 161, gives an ideal reference pressure of about 101.2 kPa.</p>
 <p>The suggestion updates with width, height, depth, and reference conditions. Free expansion uses the initially accessible half-volume. The button applies the selected temperature and nearest whole particle count; it does not hold pressure fixed or impose a thermostat. The panel shows the rounding difference. Reduce the box dimensions if the suggested count exceeds the browser limit.</p>
@@ -97,12 +189,12 @@
 <p>Start all particles with the same speed. Freely passing particles keep that speed at fixed reflecting walls. Elastic sphere collisions can redistribute energy while preserving its total. Compare both scenarios to see why a thermal distribution needs a route to equilibration. At low density collisions are infrequent and relaxation takes time. The comparison curve does not force the sample to fit.</p>
 <h2 id="gas-speed-guide">Reading the speed distribution</h2>
 <p>At equilibrium the three velocity components have Gaussian distributions. Counting the directions available at each speed gives the Maxwell–Boltzmann speed density:</p>
-<math display="block" aria-label="f of v equals four pi times m over two pi k B T to the three halves, times v squared, times exp of minus m v squared over two k B T"><mi>f</mi><mo>(</mo><mi>v</mi><mo>)</mo><mo>=</mo><mn>4</mn><mi>π</mi><msup><mrow><mo>(</mo><mfrac><mi>m</mi><mrow><mn>2</mn><mi>π</mi><msub><mi>k</mi><mi>B</mi></msub><mi>T</mi></mrow></mfrac><mo>)</mo></mrow><mfrac><mn>3</mn><mn>2</mn></mfrac></msup><msup><mi>v</mi><mn>2</mn></msup><mo>exp</mo><mo>(</mo><mo>−</mo><mfrac><mrow><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><msub><mi>k</mi><mi>B</mi></msub><mi>T</mi></mrow></mfrac><mo>)</mo><mo>,</mo><mspace width=".5em"/><mi>v</mi><mo>≥</mo><mn>0</mn><mo>.</mo></math>
+<math aria-label="f of v equals four pi times m over two pi k B T to the three halves, times v squared, times exp of minus m v squared over two k B T" display="block"><mi>f</mi><mo>(</mo><mi>v</mi><mo>)</mo><mo>=</mo><mn>4</mn><mi>π</mi><msup><mrow><mo>(</mo><mfrac><mi>m</mi><mrow><mn>2</mn><mi>π</mi><msub><mi>k</mi><mi>B</mi></msub><mi>T</mi></mrow></mfrac><mo>)</mo></mrow><mfrac><mn>3</mn><mn>2</mn></mfrac></msup><msup><mi>v</mi><mn>2</mn></msup><mo>exp</mo><mo>(</mo><mo>−</mo><mfrac><mrow><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><msub><mi>k</mi><mi>B</mi></msub><mi>T</mi></mrow></mfrac><mo>)</mo><mo>,</mo><mspace width=".5em"></mspace><mi>v</mi><mo>≥</mo><mn>0</mn><mo>.</mo></math>
 <p>The histogram is a probability density in s/m: its bar areas add to one. It shows the current particles, so small samples will not trace a smooth curve. The reference uses the current kinetic temperature.</p>
 <h2 id="gas-method">How the calculation works</h2>
 <p>The simulation follows straight-line trajectories to the next wall or sphere contact, resolves that event, and continues. All three coordinates and velocities are evolved. Fixed walls reverse normal velocity. Equal-mass sphere collisions exchange normal components in the pair's center-of-mass frame. Contact times are calculated directly, without soft repulsion, overlap correction, or a hidden thermostat.</p>
 <p>Pressure is the sum of normal impulses on all six walls divided by their integrated surface area over the measurement interval. Moving-wall areas are included. The readout uses up to about 120 ps of impacts, and the plot about 40 ps. The ideal reference can differ during nonequilibrium transients and in the finite-sphere gas.</p>
-<math display="block" aria-label="Change in K equals Q plus W on"><mi>K</mi><mo>−</mo><msub><mi>K</mi><mn>0</mn></msub><mo>=</mo><mi>Q</mi><mo>+</mo><msub><mi>W</mi><mtext>on</mtext></msub></math>
+<math aria-label="Change in K equals Q plus W on" display="block"><mi>K</mi><mo>−</mo><msub><mi>K</mi><mn>0</mn></msub><mo>=</mo><mi>Q</mi><mo>+</mo><msub><mi>W</mi><mtext>on</mtext></msub></math>
 <p>Heat and work are recorded in joules from the actual particle energy changes at the thermal wall and piston. Their balance residual is reported separately. Playback deliberately slows the motion to tens of picoseconds per second of viewing time. Stepping and continuous playback use the same mechanics.</p>
 <h2 id="gas-limits">What this model leaves out</h2>
 <p>Ideal particles have no size or forces between them. Their drawn dots are markers. Optional elastic spheres have a collision radius of 0.1875 nm and a displayed occupied-volume fraction. They approximate a dilute gas but have an excluded-volume correction. The mass is argon-like; the sphere radius is a teaching parameter, not a fitted argon interaction.</p>
@@ -116,8 +208,7 @@
 <li><a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C7440371&amp;Units=SI">NIST Chemistry WebBook: argon</a> — atomic weight used to choose the approximate example mass.</li>
 </ul>
 <p><a href="https://talipovlab.github.io/teaching.html">Teaching resources</a> · <a href="https://talipovlab.github.io/software.html">Software and online tools</a> · <a href="https://talipovlab.github.io/model-examples.html#ideal-gas">Browse worked model examples</a></p>
-</section>
-<script>/* Talipov Lab gas model. Reduced-unit event mechanics; SI conversion in units.js.
+</section><script>/* Talipov Lab gas model. Reduced-unit event mechanics; SI conversion in units.js.
    Exact ballistic flight between hard-wall/hard-disk events, up to rounding.
    No finite-time force integration or overlap repair. */
 (function (host) {
@@ -417,42 +508,75 @@
       scenarios:[['off','No particle collisions',{model:'ideal'}],['reference','Elastic sphere collisions',{}],['thermalstart','Thermal starting speeds',{distribution:'maxwell'}]]}
   };
   root.innerHTML = `<div id="gas-app">
-    <div class="gas-example-bar"><label for="gas-example">Experiment</label><select id="gas-example" aria-label="Gas experiment"></select><span class="gas-note">3D gas · SI units · projected view</span></div>
-    <p id="gas-lesson" class="gas-lesson"></p><div id="gas-scenarios" class="gas-scenarios" role="group" aria-label="Experiment scenarios"></div>
-    <details class="gas-setup" open><summary>Model setup <span id="gas-setup-summary" class="gas-note"></span></summary>
-    <form id="gas-form"><div class="gas-fields">
-    <label>Particles, N<input id="gas-n" type="number" min="2" max="600" step="1" required></label>
-    <label>Initial T (K)<input id="gas-temperature" type="number" min="30" max="1500" step="any" required></label>
-    <label>Mass, m (kg)<input id="gas-mass" type="number" min="1.3267e-27" max="1.3267e-24" step="any" required></label>
-    <label>Width (nm)<input id="gas-width" type="number" min="20" max="40" step="any" required></label>
-    <label>Height (nm)<input id="gas-height" type="number" min="10" max="30" step="any" required></label>
-    <label>Depth (nm)<input id="gas-depth" type="number" min="5" max="40" step="any" required></label>
-    <label>Particles<select id="gas-model"><option value="ideal">Ideal · pass through</option><option value="disks">Elastic spheres · collide</option></select></label>
-    <label>Initial speeds<select id="gas-distribution"><option value="maxwell">Thermal distribution</option><option value="mono">All the same speed</option></select></label>
-    </div><div class="gas-form-footer"><button type="submit" class="gas-primary">Apply &amp; reset</button>
-    <label><input type="checkbox" id="gas-thermal">Thermal left wall</label>
-    <label id="gas-bath-label">Wall T (K) <input id="gas-bath" type="number" min="30" max="2400" step="any" style="width:8ch" required></label>
-    <details><summary>Repeatability &amp; limits</summary><label for="gas-seed">Random seed</label> <input id="gas-seed" type="number" min="1" max="2147483647" step="1" required><p class="gas-note">The same seed and setup reproduce the initial state and thermal-wall sequence. The example atomic mass is approximately argon. Optional spheres have radius 0.188 nm and allow at most 240 particles; their radius is a teaching parameter, not a fitted argon potential.</p></details>
-    </div></form>
-    <div class="gas-standard"><label for="gas-condition">Initial reference conditions</label><select id="gas-condition"><option value="normal">0 °C, 1 atm · normal conditions</option><option value="iupac">0 °C, 1 bar · IUPAC STP</option></select><button id="gas-use-condition" type="button">Use suggested particle count</button><p id="gas-count-suggestion" class="gas-note"></p></div></details>
-    <p id="gas-dirty" class="gas-warning" hidden>Settings have changed. Choose Apply &amp; reset to use them.</p><p id="gas-error" role="alert" hidden></p>
-    <div class="gas-transport"><button id="gas-play" class="gas-primary" type="button">Play</button><button id="gas-step" type="button">Step</button><button id="gas-reset" type="button">Reset</button><label>Playback<select id="gas-speed"><option value="1">10 ps/s</option><option value="2">20 ps/s</option><option value="4" selected>40 ps/s</option><option value="8">80 ps/s</option></select></label>
-    <button id="gas-remove" type="button" hidden>Remove partition</button><button id="gas-compress" type="button" hidden>Compress</button><button id="gas-expand" type="button" hidden>Expand</button><button id="gas-stop" type="button" hidden>Stop piston</button><span id="gas-clock">t = 0</span></div>
-    <div class="gas-metrics"><div><span>Kinetic temperature</span><strong id="gas-t">—</strong></div><div><span>Volume</span><strong id="gas-a">—</strong></div><div><span>Measured wall pressure</span><strong id="gas-p">—</strong></div><div><span>Ideal reference, N k<sub>B</sub> T / V</span><strong id="gas-pideal">—</strong></div></div>
-    <div class="gas-plots"><section><h2>Particles in the box</h2><canvas id="gas-box" role="img" aria-label="Projection of particles moving in a three-dimensional box; front and back wall collisions are included in the pressure measurement."></canvas>
-    <div class="gas-legend"><span>Slow <span class="gas-swatch"></span> fast</span><label class="gas-view-label"><input id="gas-trace" type="checkbox" checked>Trace one particle</label></div><p id="gas-box-note" class="gas-note"></p></section>
-    <div><section><h2>Speed distribution</h2><canvas id="gas-speeds" role="img" aria-label="Histogram of full three-dimensional particle speeds in meters per second, compared with the Maxwell–Boltzmann distribution."></canvas><div class="gas-legend"><span class="gas-line gas-green">Current particles</span><span class="gas-line gas-magenta">3D equilibrium reference</span></div><p id="gas-speed-note" class="gas-note"></p></section>
-    <section><h2>Pressure from wall impacts</h2><canvas id="gas-pressure" role="img" aria-label="Pressure in pascals from all six walls, versus time in seconds."></canvas><div class="gas-legend"><span class="gas-line gas-green">Wall impacts</span><span class="gas-line gas-magenta">N k<sub>B</sub> T / V</span></div></section></div></div>
-    <div class="gas-status-row"><p id="gas-status" role="status" aria-live="polite">Ready. Press Play to begin measuring pressure.</p><button id="gas-average" type="button">Restart pressure average</button></div>
-    <p id="gas-pressure-note" class="gas-note"></p><p id="gas-model-note" class="gas-warning" hidden></p>
+    <div class="gas-stage">
+      <section class="gas-particle-view" aria-label="Particle simulation">
+        <canvas id="gas-box" role="img" aria-label="Projection of particles moving in a three-dimensional box; front and back wall collisions are included in the pressure measurement."></canvas>
+      </section>
+      <div class="gas-stage-controls">
+        <p class="gas-kicker">Starting state</p>
+        <div class="gas-inline-settings" role="group" aria-label="Editable starting state">
+          <span class="gas-inline-phrase"><input id="gas-inline-n" form="gas-form" type="number" inputmode="numeric" min="2" max="600" step="1" required aria-label="Starting particle count" aria-describedby="gas-inline-help"> particles</span>
+          <span class="gas-inline-phrase">at <input id="gas-inline-temperature" form="gas-form" type="number" inputmode="decimal" min="30" max="1500" step="any" required aria-label="Starting temperature in kelvins" aria-describedby="gas-inline-help"> <span>K</span></span>
+        </div>
+        <p id="gas-inline-help" class="gas-note">Edit the underlined values, then apply to start a new run.</p>
+        <div id="gas-dirty" class="gas-edit-pending" hidden><span>Starting settings changed.</span> <button id="gas-apply-inline" class="gas-text-button" type="button">Apply &amp; reset</button></div>
+        <p id="gas-error" role="alert" hidden></p>
+        <div class="gas-transport"><button id="gas-play" class="gas-primary" type="button">Play</button><button id="gas-step" class="gas-text-button" type="button">Step</button><button id="gas-reset" class="gas-text-button" type="button">Reset</button><span id="gas-clock">t = 0</span></div>
+        <div class="gas-experiment-actions"><button id="gas-remove" type="button" hidden>Remove partition</button><button id="gas-compress" type="button" hidden>Compress</button><button id="gas-expand" type="button" hidden>Expand</button><button id="gas-stop" type="button" hidden>Stop piston</button></div>
+        <dl class="gas-pressures" aria-label="Gas pressure"><div><dt>Measured wall pressure</dt><dd id="gas-p">—</dd></div><div><dt>Ideal reference</dt><dd id="gas-pideal">—</dd></div></dl>
+        <p class="gas-current-state">Kinetic temperature <strong id="gas-t">—</strong><br>Volume <strong id="gas-a">—</strong></p>
+        <p id="gas-state-note" class="gas-note"></p>
+        <p id="gas-status" role="status" aria-live="polite">Ready. Press Play to begin measuring pressure.</p>
+      </div>
+      <div class="gas-view-caption"><div class="gas-legend"><span>Slow <span class="gas-swatch"></span> fast</span><span>3D motion · projected view</span></div><p id="gas-box-note" class="gas-note"></p></div>
+    </div>
+    <details id="gas-setup" class="gas-setup"><summary>Model setup <span id="gas-setup-summary" class="gas-note"></span></summary>
+      <div class="gas-setup-content">
+        <form id="gas-form" class="gas-prose" novalidate>
+          <h2>Starting state</h2>
+          <p class="gas-setup-sentence">Start with <span class="gas-value"><input id="gas-n" type="number" min="2" max="600" step="1" inputmode="numeric" aria-label="Number of particles" required> particles</span> at <span class="gas-value"><input id="gas-temperature" type="number" min="30" max="1500" step="any" inputmode="decimal" aria-label="Starting temperature (K)" required> K</span>.</p>
+          <p class="gas-setup-sentence">The box is <span class="gas-value"><input id="gas-width" type="number" min="20" max="40" step="any" inputmode="decimal" aria-label="Box width (nm)" required> nm wide</span>, <span class="gas-value"><input id="gas-height" type="number" min="10" max="30" step="any" inputmode="decimal" aria-label="Box height (nm)" required> nm high</span>, and <span class="gas-value"><input id="gas-depth" type="number" min="5" max="40" step="any" inputmode="decimal" aria-label="Box depth (nm)" required> nm deep</span>.</p>
+          <p class="gas-setup-sentence">Each particle has a mass of <span class="gas-value"><input id="gas-mass" type="number" min="1.3267e-27" max="1.3267e-24" step="any" aria-label="Particle mass (kg)" required> kg</span> <span class="gas-value">(<input id="gas-mass-amu" type="number" step="any" inputmode="decimal" aria-label="Particle mass (amu)" title="Unified atomic mass units, also written u or Da" required> amu)</span>.</p>
+          <p class="gas-setup-sentence">Particles <span class="gas-choice"><select id="gas-model" aria-label="Particle interactions"><option value="ideal">pass through one another</option><option value="disks">collide as elastic spheres</option></select>.</span> Their starting speeds use <span class="gas-choice"><select id="gas-distribution" aria-label="Initial speeds"><option value="maxwell">a thermal distribution</option><option value="mono">one shared speed</option></select>.</span></p>
+          <p class="gas-setup-sentence gas-thermal-sentence"><label class="gas-toggle"><input type="checkbox" id="gas-thermal"> Let the left wall exchange heat</label><span id="gas-bath-label"> at a fixed <span class="gas-value"><input id="gas-bath" type="number" min="30" max="2400" step="any" inputmode="decimal" aria-label="Thermal wall temperature (K)" required> K</span></span>.</p>
+          <details class="gas-repeatability"><summary>Repeatability &amp; limits</summary><p class="gas-setup-sentence">Reproduce the starting state with random seed <input id="gas-seed" type="number" min="1" max="2147483647" step="1" inputmode="numeric" aria-label="Random seed" required>.</p><p class="gas-note">The same seed and setup reproduce the initial state and thermal-wall sequence. The default mass is approximately argon. Optional spheres have radius 0.188 nm and allow at most 240 particles; their radius is a teaching parameter, not a fitted argon potential.</p></details>
+          <p class="gas-note">Apply these values to start a new run. The starting temperature sets the initial motion; the thermal wall can exchange heat during the run.</p>
+          <div class="gas-setup-apply"><button type="submit" class="gas-text-button">Apply &amp; reset</button><span id="gas-setup-pending" class="gas-note" hidden>Edits are not yet applied.</span></div>
+        </form>
+        <div class="gas-prose gas-example-description"><h2>Experiments</h2><p class="gas-setup-sentence">Load <select id="gas-example" aria-label="Gas experiment"></select> as a starting example.</p><p id="gas-lesson" class="gas-lesson"></p><div id="gas-scenarios" class="gas-scenarios" role="group" aria-label="Experiment scenarios"></div></div>
+        <div class="gas-prose gas-reference-description"><h2>Reference conditions</h2><p class="gas-setup-sentence">Match the initial density to <span class="gas-choice"><select id="gas-condition" aria-label="Initial reference conditions"><option value="normal">0 °C, 1 atm · normal conditions</option><option value="iupac">0 °C, 1 bar · IUPAC STP</option></select>.</span></p><p id="gas-count-suggestion" class="gas-note"></p><button id="gas-use-condition" class="gas-text-button" type="button">Use suggested particle count</button></div>
+        <div class="gas-prose gas-playback-description"><h2>Playback &amp; measurement</h2><p class="gas-setup-sentence">Advance the simulation at <span class="gas-choice"><select id="gas-speed" aria-label="Playback speed"><option value="1">10 ps/s</option><option value="2">20 ps/s</option><option value="4" selected>40 ps/s</option><option value="8">80 ps/s</option></select>.</span> <label class="gas-toggle"><input id="gas-trace" type="checkbox" checked> Trace one particle</label>.</p><button id="gas-average" class="gas-text-button" type="button">Restart pressure average</button></div>
+        <h2>Save &amp; share</h2><div class="gas-actions gas-quiet-actions"><a id="gas-direct-link" href="#ideal-gas-model">Open this setup directly</a><button id="gas-link" class="gas-text-button" type="button">Copy setup link</button><button id="gas-save" class="gas-text-button" type="button">Save setup</button><label class="gas-file">Open setup<input id="gas-open" type="file" accept=".json,application/json" aria-label="Open gas setup"></label><button id="gas-csv" class="gas-text-button" type="button">Download measurements CSV</button><a href="assets/ideal-gas/offline.html" id="gas-offline" download>Download offline version</a></div>
+      </div>
+    </details>
+    <p id="gas-model-note" class="gas-warning" hidden></p>
+    <div class="gas-plots">
+      <section><h2>Speed distribution</h2><canvas id="gas-speeds" role="img" aria-label="Histogram of full three-dimensional particle speeds in meters per second, compared with the Maxwell–Boltzmann distribution."></canvas><div class="gas-legend"><span class="gas-line gas-green">Current particles</span><span class="gas-line gas-magenta">3D equilibrium reference</span></div><p id="gas-speed-note" class="gas-note"></p></section>
+      <section><h2>Pressure from wall impacts</h2><canvas id="gas-pressure" role="img" aria-label="Pressure in pascals from all six walls, versus time in seconds."></canvas><div class="gas-legend"><span class="gas-line gas-green">Wall impacts</span><span class="gas-line gas-magenta">N k<sub>B</sub> T / V</span></div><p id="gas-pressure-note" class="gas-note"></p></section>
+    </div>
     <details class="gas-panel"><summary>Energy balance &amp; measurements</summary><div id="gas-diagnostics" class="gas-diagnostics"></div><p class="gas-note">Energy balance: K − K₀ − Q − W, in joules. Q is heat received from the thermal wall; W is work done on the gas by the piston. Positive values mean energy enters the gas. The three directional temperatures can differ during rapid compression. The pressure reference assumes an equilibrated, dilute gas.</p></details>
-    <div class="gas-actions"><a id="gas-direct-link" href="#ideal-gas-model">Open this setup directly</a><button id="gas-link" type="button">Copy setup link</button><button id="gas-save" type="button">Save setup</button><label class="gas-file">Open setup<input id="gas-open" type="file" accept=".json,application/json" aria-label="Open gas setup"></label><button id="gas-csv" type="button">Download measurements CSV</button><a href="assets/ideal-gas/offline.html" id="gas-offline" download>Download offline version</a></div>
-    </div>`;
+  </div>`;
   const $ = id => document.getElementById('gas-'+id);
   if (assetBase) $('offline').href = new URL('offline.html',assetBase).href;
   for (const [id,p] of Object.entries(presets)) $('example').add(new Option(p.name,id));
   const fields = ['n','temperature','mass','width','height','depth','model','distribution','bath','seed'];
   const fmt = (v,d=3) => v == null || !Number.isFinite(v) ? '—' : String(Number(v.toPrecision(d)));
+  // NIST 2022 CODATA unified atomic mass unit (kg); conversion is local.
+  const AMU_KG=1.66053906892e-27;
+  const massLimits={min:Number($('mass').min),max:Number($('mass').max)};
+  for (const edge of ['min','max']) $('mass-amu')[edge]=fmt(massLimits[edge]/AMU_KG,10);
+  function syncMass(source) {
+    const input=source==='amu'?$('mass-amu'):$('mass');
+    const value=input.value===''?NaN:Number(input.value);
+    massKg=source==='amu'?value*AMU_KG:value;
+    if(source==='amu')for(const edge of ['min','max']) {
+      if(value===Number($('mass-amu')[edge]))massKg=massLimits[edge];
+    }
+    const other=source==='amu'?$('mass'):$('mass-amu');
+    other.value=Number.isFinite(massKg)?fmt(source==='amu'?massKg:massKg/AMU_KG,10):'';
+  }
+  $('mass').addEventListener('input',()=>syncMass('kg'));
+  $('mass-amu').addEventListener('input',()=>syncMass('amu'));
   function errorText(e){
     const limits={mass:'Particle mass must be between 1.3267e-27 and 1.3267e-24 kg.',temperature:'Initial temperature must be between 30 and 1500 K.',bath:'Wall temperature must be between 30 and 2400 K.',width:'Width must be between 20 and 40 nm.',height:'Height must be between 10 and 30 nm.',depth:'Depth must be between 5 and 40 nm.'};
     const key=/^(mass|temperature|bath|width|height|depth) must be between/.exec(e.message)?.[1];
@@ -466,6 +590,7 @@
     return fmt(v,d)+' '+unit;
   }
   for(const option of $('speed').options)option.textContent=fmt(Number(option.value)*S.time*1e12,3)+' ps/s';
+  let massKg;
   let gas, applied, example = 'equilibrium', scenario = 'reference', pistonSpeed = .15;
   let playing = false, dirty = false, lastFrame = 0, lastReadout = 0, lastChart = 0;
   let trail = [], lastTrail = 0;
@@ -481,19 +606,34 @@
     $('stop').hidden = !gas.piston;
     $('bath-label').hidden = !$('thermal').checked;
     $('n').max = $('model').value === 'disks' ? 240 : 600;
+    $('inline-n').max = $('n').max;
+    $('setup-pending').hidden = !dirty;
     if (applied) $('direct-link').href = setupURL();
     updateSuggestion();
   }
   function readConfig() {
     const c = {...applied};
     for (const f of fields) c[f] = ['model','distribution'].includes(f) ? $(f).value : Number($(f).value);
-    c.temperature/=S.temperature;c.mass/=S.mass;c.bath/=S.temperature;
+    c.temperature/=S.temperature;c.mass=massKg/S.mass;c.bath/=S.temperature;
     for(const f of ['width','height','depth'])c[f]*=1e-9/S.length;
     c.dimension=3;
     c.thermal = $('thermal').checked;
     return c;
   }
-  function fill(c) {const si=U.toSI(c);for (const f of fields) $(f).value = ['model','distribution'].includes(f)?si[f]:fmt(['width','height','depth'].includes(f)?si[f]*1e9:si[f],8); $('thermal').checked = c.thermal; }
+  function fill(c) {
+    const si=U.toSI(c); massKg=si.mass;
+    for (const f of fields) $(f).value = ['model','distribution'].includes(f)?si[f]:fmt(['width','height','depth'].includes(f)?si[f]*1e9:si[f],f==='mass'?10:8);
+    $('mass-amu').value=fmt(massKg/AMU_KG,10);
+    $('thermal').checked = c.thermal; syncInline();
+  }
+  function syncInline() {
+    for (const f of ['n','temperature']) $('inline-'+f).value = $(f).value;
+    for (const f of [...fields,'mass-amu']) {
+      if (['model','distribution'].includes(f)) continue;
+      const minimum = f==='temperature'||f==='bath'?6.5:3.6;
+      $(f).style.width = Math.max(minimum,Math.min(16,$(f).value.length+1))+'ch';
+    }
+  }
   function updateSuggestion(){
     if(!applied)return;
     const r=U.suggested(readConfig(),$('condition').value),valid=Number.isFinite(r.expected)&&r.n>=2&&r.n<=r.maximum;
@@ -524,6 +664,7 @@
       const fresh = new Gas({...config,dimension:3}); pause(); gas = fresh; applied = {...gas.config};
       dirty = false; trail = []; lastTrail = 0; $('dirty').hidden = true; $('error').hidden = true;
       fill(applied); controls(); readouts(); drawAll();
+      $('state-note').textContent = (applied.model==='ideal'?'Ideal particles · pass through':'Elastic spheres · collide') + (applied.thermal?' · thermal left wall':'');
       $('setup-summary').textContent = ` · ${applied.n} particles · ${applied.model==='ideal'?'ideal':'elastic spheres'}`;
       status(message || 'Ready. Press Play to begin measuring pressure.');
       return true;
@@ -536,15 +677,29 @@
     $('example').value = id; $('lesson').textContent = p.lesson; scenarioButtons();
     init({...p.config,...s[2]});
   }
-  function markDirty() { pause(); dirty = true; $('dirty').hidden = false; controls(); }
+  function markDirty() { syncInline(); pause(); dirty = true; $('dirty').hidden = false; controls(); }
   $('example').addEventListener('change',()=>loadPreset($('example').value));
   $('form').addEventListener('input',markDirty);
-  $('form').addEventListener('submit',e=>{
-    e.preventDefault(); const c = readConfig();
+  function applySettings() {
+    for (const f of ['n','temperature']) {
+      if (!$('inline-'+f).reportValidity()) return;
+    }
+    if (!$('form').checkValidity()) {
+      $('setup').open = true;
+      for (const d of $('form').querySelectorAll('details')) d.open = true;
+      $('form').reportValidity(); return;
+    }
+    const c = readConfig();
     if (init(c,'Your settings are applied. Press Play to begin.')) {
       scenario = 'custom'; scenarioButtons(); controls();
     }
-  });
+  }
+  $('form').addEventListener('submit',e=>{ e.preventDefault(); applySettings(); });
+  $('apply-inline').addEventListener('click',applySettings);
+  for (const f of ['n','temperature']) {
+    $('inline-'+f).addEventListener('input',()=>{ $(f).value = $('inline-'+f).value; markDirty(); });
+    $('inline-'+f).addEventListener('keydown',e=>{ if (e.key==='Enter') {e.preventDefault(); applySettings();} });
+  }
   $('play').addEventListener('click',()=>{
     playing = !playing; $('play').textContent = playing ? 'Pause' : 'Play'; lastFrame = 0;
     status(playing ? 'Running. Pressure is measured from wall impacts.' : 'Paused.');

@@ -67,3 +67,95 @@
 #group-site.gas-page .page-intro .eyebrow p{margin:.2rem 0}
 @media(max-width:760px){#group-site #gas-app .gas-plots{grid-template-columns:1fr}#group-site #gas-app #gas-box{height:auto;aspect-ratio:1.5}#group-site #gas-app .gas-metrics{grid-template-columns:1fr 1fr}#group-site #gas-app .gas-diagnostics{grid-template-columns:1fr 1fr}#group-site #gas-app #gas-clock{margin-left:0}#group-site #gas-app .gas-example-bar select{max-width:100%}#group-site #gas-app #gas-speeds{height:210px}#group-site #gas-app #gas-pressure{height:180px}}
 @media(pointer:coarse){#group-site #gas-app button,#group-site #gas-app select,#group-site #gas-app .gas-file{min-height:44px}#group-site #gas-app input:not([type=checkbox]):not([type=file]){height:44px}#group-site #gas-app .gas-view-label{min-height:44px}}
+
+/* Gas-page inline settings. Shared site styles and the solver are unchanged. */
+#group-site #gas-app .gas-stage{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);grid-template-areas:"picture controls" "caption controls";gap:0 clamp(1.5rem,4vw,3.8rem);align-items:center;margin:.5rem 0 1.6rem}
+#group-site #gas-app .gas-particle-view,#group-site #gas-app .gas-stage-controls{min-width:0}
+#group-site #gas-app .gas-particle-view{grid-area:picture}
+#group-site #gas-app .gas-stage-controls{grid-area:controls}
+#group-site #gas-app .gas-view-caption{grid-area:caption;min-width:0}
+#group-site #gas-app #gas-box{height:clamp(270px,26vw,350px)}
+#group-site #gas-app .gas-view-caption .gas-legend{justify-content:space-between;margin:.4rem 0}
+#group-site #gas-app .gas-kicker{font-size:.76rem;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:#526052;margin:0 0 .25rem}
+#group-site #gas-app .gas-inline-settings{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .35em;font-size:clamp(1.2rem,2.15vw,1.55rem);font-weight:400;line-height:1.9}
+#group-site #gas-app .gas-inline-phrase{display:inline-flex;align-items:baseline;gap:.28em;white-space:nowrap}
+#group-site #gas-app .gas-inline-settings input{width:3.6ch;min-width:44px;height:46px;min-height:44px;padding:.1rem .15rem;text-align:center;border:0;border-bottom:2px solid #6c875c;border-radius:3px 3px 0 0;background:#f1f5ec;font-weight:650;font-variant-numeric:tabular-nums;color:#315d25;appearance:textfield;-moz-appearance:textfield}
+#group-site #gas-app .gas-inline-settings input::-webkit-inner-spin-button,#group-site #gas-app .gas-inline-settings input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+#group-site #gas-app .gas-inline-settings #gas-inline-temperature{width:6.5ch}
+#group-site #gas-app .gas-inline-settings input:hover{background:#e7eedf;border-bottom-color:#315d25}
+#group-site #gas-app .gas-inline-settings input:focus-visible{background:#fff;outline:2px solid #2469a4;outline-offset:3px}
+#group-site #gas-app #gas-inline-help{margin:.45rem 0 .8rem;max-width:40ch}
+#group-site #gas-app .gas-transport{border:0;padding:.25rem 0;gap:.3rem .9rem}
+#group-site #gas-app #gas-play{font-weight:600;min-height:46px;min-width:100px;padding:.5rem 1.4rem}
+#group-site #gas-app button.gas-text-button{background:transparent;border:0;border-radius:0;padding:.35rem .1rem;color:#315d25;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;min-height:44px}
+#group-site #gas-app button.gas-text-button:hover{text-decoration-thickness:2px;background:transparent}
+#group-site #gas-app #gas-clock{font-size:.78rem;color:#526052;margin-left:0;white-space:nowrap}
+#group-site #gas-app .gas-experiment-actions{display:flex;gap:.4rem;flex-wrap:wrap;margin:.4rem 0}
+#group-site #gas-app .gas-experiment-actions:has(>button:not([hidden])){margin:.5rem 0}
+#group-site #gas-app .gas-pressures{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin:1.3rem 0 .75rem}
+#group-site #gas-app .gas-pressures>div{min-width:0}
+#group-site #gas-app .gas-pressures dt{font-size:.78rem;font-weight:400;color:#526052;margin:0 0 .3rem;line-height:1.4}
+#group-site #gas-app .gas-pressures dd{margin:0;padding:0;font-size:clamp(1.2rem,2.2vw,1.7rem);font-weight:550;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.2}
+#group-site #gas-app .gas-current-state{font-size:.8rem;color:#526052;line-height:1.7;margin:.65rem 0 .2rem}
+#group-site #gas-app .gas-current-state strong{font-weight:500;color:#26372c;white-space:nowrap;margin-left:.3em}
+#group-site #gas-app #gas-status{margin-top:.65rem;max-width:50ch}
+#group-site #gas-app .gas-edit-pending{font-size:.83rem;color:#75334e;margin:.3rem 0 .5rem}
+#group-site #gas-app .gas-edit-pending .gas-text-button{margin-left:.5rem;font-weight:600}
+#group-site #gas-app .gas-setup{border:0;border-top:1px solid #d5dfd0;border-bottom:1px solid #d5dfd0;border-radius:0;padding:.55rem 0;background:transparent;margin:0 0 1.5rem}
+#group-site #gas-app .gas-setup>summary{font-size:1rem;padding:.4rem 0}
+#group-site #gas-app .gas-setup-summary,#group-site #gas-app #gas-setup-summary{margin-left:.4rem;font-size:.8rem;font-weight:400}
+#group-site #gas-app .gas-setup-content{padding:.5rem 0 1rem;max-width:94ch}
+#group-site #gas-app .gas-setup-content h2{font-family:inherit;font-size:1rem;font-weight:600;letter-spacing:0;line-height:1.5;margin:1.25rem 0 .5rem}
+#group-site #gas-app .gas-setup-content>h2:first-child{margin-top:.3rem}
+#group-site #gas-app .gas-setup-content>form>h2:first-child{margin-top:.3rem}
+#group-site #gas-app .gas-prose{font-size:1rem}
+#group-site #gas-app .gas-setup-sentence{margin:0 0 .55rem;line-height:2.8;text-indent:0}
+#group-site #gas-app .gas-value{display:inline-flex;align-items:baseline;gap:.3em;white-space:nowrap}
+#group-site #gas-app .gas-choice{display:inline-block;max-width:100%;white-space:nowrap;vertical-align:baseline}
+#group-site #gas-app .gas-prose input[type=number],#group-site #gas-app .gas-prose select{display:inline-block;max-width:100%;height:44px;min-height:44px;min-width:44px;margin:0 .12em;padding:.12rem .25rem;border:0;border-bottom:2px solid #6c875c;border-radius:3px 3px 0 0;background:#f1f5ec;color:#315d25;font-weight:600;line-height:1.4;font-variant-numeric:tabular-nums;vertical-align:baseline}
+#group-site #gas-app .gas-prose input[type=number]{appearance:textfield;-moz-appearance:textfield;text-align:center}
+#group-site #gas-app .gas-prose input[type=number]::-webkit-inner-spin-button,#group-site #gas-app .gas-prose input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+#group-site #gas-app .gas-prose select{padding-right:1.5rem}
+#group-site #gas-app .gas-choice select{max-width:calc(100% - .6em)}
+#group-site #gas-app .gas-prose input[type=number]:hover,#group-site #gas-app .gas-prose select:hover{background:#e7eedf;border-bottom-color:#315d25}
+#group-site #gas-app .gas-prose input[type=number]:focus-visible,#group-site #gas-app .gas-prose select:focus-visible{background:white;outline:2px solid #2469a4;outline-offset:3px}
+#group-site #gas-app .gas-toggle{display:inline-flex;align-items:center;gap:.45em;min-height:44px;cursor:pointer;font-weight:400}
+#group-site #gas-app .gas-toggle input[type=checkbox]{width:18px;height:18px;margin:0}
+#group-site #gas-app .gas-repeatability{margin:.5rem 0 .9rem}
+#group-site #gas-app .gas-repeatability>summary{font-weight:500}
+#group-site #gas-app .gas-setup-apply{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem 1rem}
+#group-site #gas-app .gas-setup-apply button{font-weight:600}
+#group-site #gas-app #gas-setup-pending{color:#75334e}
+#group-site #gas-app .gas-example-description,#group-site #gas-app .gas-reference-description,#group-site #gas-app .gas-playback-description{margin-top:1.4rem}
+#group-site #gas-app .gas-scenarios button{border:0;border-bottom:1px solid transparent;border-radius:0;background:transparent;padding:.35rem .3rem;min-height:44px}
+#group-site #gas-app .gas-scenarios button[aria-pressed=true]{background:transparent;border-color:transparent;border-bottom-color:#315d25;font-weight:650}
+#group-site #gas-app .gas-scenarios button:hover{background:#f1f5ec}
+#group-site #gas-app .gas-actions{gap:.55rem 1rem}
+#group-site #gas-app .gas-actions a{text-decoration:underline;text-underline-offset:.2em}
+#group-site #gas-app .gas-quiet-actions .gas-file{display:inline-flex;align-items:center;min-height:44px;border:0;border-radius:0;background:transparent;padding:.35rem .1rem;text-decoration:underline;text-underline-offset:.2em}
+#group-site #gas-app button[aria-pressed=true]{background:#eef3e9;color:#315d25;border-color:#315d25;font-weight:600}
+#group-site #gas-app .gas-plots{grid-template-columns:1fr 1fr;gap:2.2rem;margin:1.4rem 0}
+#group-site #gas-app .gas-plots h2{font-family:inherit;font-size:1rem;font-weight:600;margin:0 0 .7rem}
+#group-site #gas-app #gas-speeds,#group-site #gas-app #gas-pressure{height:190px}
+#group-site #gas-app .gas-panel{padding:.3rem 0;margin:1rem 0 2rem}
+@media(max-width:900px){#group-site #gas-app .gas-stage{grid-template-columns:1fr 1fr;gap:1.5rem}#group-site #gas-app #gas-clock{flex-basis:100%}}
+@media(max-width:760px){
+  #group-site #gas-app .gas-stage{grid-template-columns:1fr;grid-template-areas:"picture" "controls" "caption";gap:1rem;margin:.2rem 0 1.3rem}
+  #group-site #gas-app #gas-box{height:auto;aspect-ratio:1.5}
+  #group-site #gas-app .gas-inline-settings{font-size:1.2rem;gap:0 .3em}
+  #group-site #gas-app .gas-stage-controls{padding:0}
+  #group-site #gas-app #gas-clock{flex-basis:auto;margin-left:auto}
+  #group-site #gas-app .gas-pressures{margin-top:1.1rem;gap:1rem}
+  #group-site #gas-app .gas-pressures dd{font-size:1.45rem}
+  #group-site #gas-app .gas-current-state br{display:none}
+  #group-site #gas-app .gas-current-state strong:first-of-type{margin-right:1em}
+  #group-site #gas-app #gas-setup-summary{display:block;margin-left:0}
+  #group-site #gas-app .gas-plots{grid-template-columns:1fr;gap:1.5rem}
+  #group-site #gas-app .gas-setup-sentence{line-height:3;margin-bottom:.65rem}
+  #group-site #gas-app .gas-prose select{font-size:.92rem;max-width:100%}
+  #group-site #gas-app .gas-toggle{font-size:.95rem}
+  #group-site #gas-app button,#group-site #gas-app select,#group-site #gas-app input:not([type=checkbox]),#group-site #gas-app .gas-file{min-height:44px}
+  #group-site #gas-app .gas-setup>summary{min-height:44px}
+  #group-site.gas-page .page-intro .eyebrow{font-size:10px;letter-spacing:.09em}
+}
+@media(max-width:360px){#group-site #gas-app .gas-inline-settings{font-size:1.08rem}#group-site #gas-app .gas-pressures dd{font-size:1.25rem}#group-site #gas-app .gas-transport{gap:.25rem .65rem}}
