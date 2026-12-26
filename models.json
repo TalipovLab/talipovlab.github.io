@@ -1351,6 +1351,246 @@
         }
       ],
       "software_version": "2.2.0"
+    },
+    {
+      "id": "ideal-gas",
+      "name": "Gas laboratory in SI units",
+      "summary": "Explore gas pressure, free expansion, piston work, thermal walls, and elastic collisions in a self-contained three-dimensional particle simulation with SI units.",
+      "url": "https://talipovlab.github.io/ideal-gas.html",
+      "calculation_location": "browser",
+      "requires_javascript_for_interaction": true,
+      "units": {
+        "system": "SI",
+        "length": "m (nm in controls)",
+        "volume": "m^3",
+        "temperature": "K",
+        "mass": "kg",
+        "time": "s (ps in readouts)",
+        "speed": "m/s",
+        "pressure": "Pa (kPa in readouts)",
+        "energy": "J"
+      },
+      "inputs": [
+        {
+          "key": "n",
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 600,
+          "constraint": "at most 240 with hard-sphere collisions"
+        },
+        {
+          "key": "temperature",
+          "type": "number",
+          "minimum": 30,
+          "maximum": 1500,
+          "unit": "K"
+        },
+        {
+          "key": "mass",
+          "type": "number",
+          "minimum": 1.3267e-27,
+          "maximum": 1.3267e-24,
+          "unit": "kg"
+        },
+        {
+          "key": "model",
+          "type": "string",
+          "enum": [
+            "ideal",
+            "disks"
+          ]
+        }
+      ],
+      "outputs": [
+        "Particle animation",
+        "Measured wall pressure and ideal reference",
+        "3D speed histogram and thermal reference",
+        "Kinetic energy, heat, work, and conservation residual"
+      ],
+      "limitations": [
+        "Genuine three-dimensional classical mechanics displayed as a two-dimensional projection.",
+        "Ideal point particles do not thermalize at stationary reflecting walls.",
+        "Finite elastic spheres depart from the ideal equation of state; no attractions, rotations, vibrations or quantum statistics."
+      ],
+      "references": [
+        {
+          "title": "OpenStax: Pressure, Temperature, and RMS Speed",
+          "url": "https://openstax.org/books/university-physics-volume-2/pages/2-2-pressure-temperature-and-rms-speed"
+        },
+        {
+          "title": "OpenStax: Distribution of Molecular Speeds",
+          "url": "https://openstax.org/books/university-physics-volume-2/pages/2-4-distribution-of-molecular-speeds"
+        }
+      ],
+      "link_parameters": {
+        "example": "equilibrium, expansion, piston, thermal or relaxation",
+        "scenario": "a scenario key for the chosen experiment",
+        "setup": "JSON object produced by Copy setup link"
+      },
+      "examples": [
+        {
+          "id": "gas-equilibrium",
+          "title": "Gas at equilibrium",
+          "question": "How do wall impacts produce pressure?",
+          "url": "https://talipovlab.github.io/ideal-gas.html?example=equilibrium#ideal-gas-model",
+          "documentation_url": "https://talipovlab.github.io/ideal-gas.html#gas-experiments",
+          "url_parameters": {
+            "example": "equilibrium"
+          },
+          "parameters": {
+            "units": "SI",
+            "config": {
+              "dimension": 3,
+              "n": 160,
+              "mass": 6.6335e-26,
+              "temperature": 300,
+              "width": 3e-08,
+              "height": 2e-08,
+              "depth": 1e-08,
+              "model": "ideal",
+              "distribution": "maxwell",
+              "partition": false,
+              "thermal": false,
+              "bath": 600,
+              "seed": 271828
+            },
+            "piston_speed_m_s": 37.48194862130891
+          },
+          "conditions": "T = 300 K; N = 160; mass = 6.6335e-26 kg; box 30 × 20 × 10 nm; ideal point particles.",
+          "expected_result": "Time-averaged wall pressure approaches the kinetic-theory value; finite samples fluctuate.",
+          "date_modified": "2026-12-25"
+        },
+        {
+          "id": "gas-expansion",
+          "title": "Free expansion",
+          "question": "Does a gas cool when a partition is removed?",
+          "url": "https://talipovlab.github.io/ideal-gas.html?example=expansion#ideal-gas-model",
+          "documentation_url": "https://talipovlab.github.io/ideal-gas.html#gas-experiments",
+          "url_parameters": {
+            "example": "expansion"
+          },
+          "parameters": {
+            "units": "SI",
+            "config": {
+              "dimension": 3,
+              "n": 160,
+              "mass": 6.6335e-26,
+              "temperature": 300,
+              "width": 3e-08,
+              "height": 2e-08,
+              "depth": 1e-08,
+              "model": "ideal",
+              "distribution": "maxwell",
+              "partition": true,
+              "thermal": false,
+              "bath": 600,
+              "seed": 271828
+            },
+            "piston_speed_m_s": 37.48194862130891,
+            "action": "Select Remove partition, then Play."
+          },
+          "conditions": "Ideal particles; N = 160; T = 300 K; volume doubles from 3e-24 to 6e-24 m³.",
+          "expected_result": "Particle speeds and kinetic energy remain unchanged; the gas occupies both halves.",
+          "date_modified": "2026-12-25"
+        },
+        {
+          "id": "gas-piston",
+          "title": "Insulated piston",
+          "question": "Why does compression heat the gas?",
+          "url": "https://talipovlab.github.io/ideal-gas.html?example=piston#ideal-gas-model",
+          "documentation_url": "https://talipovlab.github.io/ideal-gas.html#gas-experiments",
+          "url_parameters": {
+            "example": "piston"
+          },
+          "parameters": {
+            "units": "SI",
+            "config": {
+              "dimension": 3,
+              "n": 120,
+              "mass": 6.6335e-26,
+              "temperature": 300,
+              "width": 3e-08,
+              "height": 2e-08,
+              "depth": 1e-08,
+              "model": "disks",
+              "distribution": "maxwell",
+              "partition": false,
+              "thermal": false,
+              "bath": 600,
+              "seed": 271828
+            },
+            "piston_speed_m_s": 37.48194862130891,
+            "action": "Select Compress, then Play."
+          },
+          "conditions": "120 elastic spheres; initial T = 300 K; inward wall speed about 37.5 m/s; volume halves to 3e-24 m³.",
+          "expected_result": "Compression adds mechanical work and raises kinetic energy; no heat is supplied in this preset.",
+          "date_modified": "2026-12-25"
+        },
+        {
+          "id": "gas-thermal",
+          "title": "Thermal contact at one wall",
+          "question": "How does a heat reservoir change the gas?",
+          "url": "https://talipovlab.github.io/ideal-gas.html?example=thermal#ideal-gas-model",
+          "documentation_url": "https://talipovlab.github.io/ideal-gas.html#gas-experiments",
+          "url_parameters": {
+            "example": "thermal"
+          },
+          "parameters": {
+            "units": "SI",
+            "config": {
+              "dimension": 3,
+              "n": 160,
+              "mass": 6.6335e-26,
+              "temperature": 300,
+              "width": 3e-08,
+              "height": 2e-08,
+              "depth": 1e-08,
+              "model": "ideal",
+              "distribution": "maxwell",
+              "partition": false,
+              "thermal": true,
+              "bath": 600,
+              "seed": 271828
+            },
+            "piston_speed_m_s": 37.48194862130891
+          },
+          "conditions": "160 ideal particles; initial T = 300 K; left wall T = 600 K.",
+          "expected_result": "Thermal wall encounters exchange heat; the sample approaches the wall temperature over time.",
+          "date_modified": "2026-12-25"
+        },
+        {
+          "id": "gas-relaxation",
+          "title": "Collisions redistribute energy",
+          "question": "Will an equal-speed sample develop a thermal distribution?",
+          "url": "https://talipovlab.github.io/ideal-gas.html?example=relaxation#ideal-gas-model",
+          "documentation_url": "https://talipovlab.github.io/ideal-gas.html#gas-experiments",
+          "url_parameters": {
+            "example": "relaxation"
+          },
+          "parameters": {
+            "units": "SI",
+            "config": {
+              "dimension": 3,
+              "n": 160,
+              "mass": 6.6335e-26,
+              "temperature": 300,
+              "width": 3e-08,
+              "height": 2e-08,
+              "depth": 1e-08,
+              "model": "disks",
+              "distribution": "mono",
+              "partition": false,
+              "thermal": false,
+              "bath": 600,
+              "seed": 271828
+            },
+            "piston_speed_m_s": 37.48194862130891
+          },
+          "conditions": "160 elastic spheres with equal initial speeds and random directions; fixed reflecting walls.",
+          "expected_result": "Sphere collisions broaden the speed sample while conserving total energy. Turning collisions off preserves the equal-speed distribution.",
+          "date_modified": "2026-12-25"
+        }
+      ]
     }
   ],
   "example_count": 26

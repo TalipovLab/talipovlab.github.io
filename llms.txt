@@ -9,12 +9,14 @@
 
 ## Model documentation and examples
 - [Example catalog](https://talipovlab.github.io/model-examples.html): questions, saved settings, expected behavior, units, and limitations.
-- [Machine-readable catalog](https://talipovlab.github.io/models.json): format talipov-model-catalog 1.0; five models and 26 starting examples. Links select supported presets; this is not a remote calculation API.
+- [Machine-readable catalog](https://talipovlab.github.io/models.json): format talipov-model-catalog 1.0; six models and 31 starting examples. Links select supported presets; this is not a remote calculation API.
 - [Hydrogen orbital worked examples](https://talipovlab.github.io/orbitals.html#worked-orbital-examples): equations, phase conventions, radial nodes, and angular nodes.
 - [Wavepacket dynamics](https://talipovlab.github.io/wavepacket.html#the_model)
 - [Reaction kinetics](https://talipovlab.github.io/kinetics.html#mechanism_guide)
 - [Multistate oligomers](https://talipovlab.github.io/oligomers.html#what_is_the_multistate_model)
 - [Symbolic valence-bond laboratory](https://talipovlab.github.io/symvb.html)
+
+- [Gas laboratory in SI units](https://talipovlab.github.io/ideal-gas.html): ideal particles, hard-sphere collisions, measured pressure, free expansion, piston work, and thermal walls.
 
 ## Learning and research resources
 - [Teaching](https://talipovlab.github.io/teaching.html): study guides, worked models, open textbooks, and reference data.
