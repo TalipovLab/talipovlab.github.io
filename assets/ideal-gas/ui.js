@@ -80,6 +80,11 @@
   const AMU_KG=1.66053906892e-27;
   const massLimits={min:Number($('mass').min),max:Number($('mass').max)};
   for (const edge of ['min','max']) $('mass-amu')[edge]=fmt(massLimits[edge]/AMU_KG,10);
+  function massText(value,input) {
+    const text=fmt(value,5), rounded=Number(text);
+    // Retain enough digits at a limit to keep the displayed input valid.
+    return (input.min!==''&&rounded<Number(input.min))||(input.max!==''&&rounded>Number(input.max))?fmt(value,10):text;
+  }
   function syncMass(source) {
     const input=source==='amu'?$('mass-amu'):$('mass');
     const value=input.value===''?NaN:Number(input.value);
@@ -88,7 +93,7 @@
       if(value===Number($('mass-amu')[edge]))massKg=massLimits[edge];
     }
     const other=source==='amu'?$('mass'):$('mass-amu');
-    other.value=Number.isFinite(massKg)?fmt(source==='amu'?massKg:massKg/AMU_KG,10):'';
+    other.value=Number.isFinite(massKg)?massText(source==='amu'?massKg:massKg/AMU_KG,other):'';
   }
   $('mass').addEventListener('input',()=>syncMass('kg'));
   $('mass-amu').addEventListener('input',()=>syncMass('amu'));
@@ -137,8 +142,8 @@
   }
   function fill(c) {
     const si=U.toSI(c); massKg=si.mass;
-    for (const f of fields) $(f).value = ['model','distribution'].includes(f)?si[f]:fmt(['width','height','depth'].includes(f)?si[f]*1e9:si[f],f==='mass'?10:8);
-    $('mass-amu').value=fmt(massKg/AMU_KG,10);
+    for (const f of fields) $(f).value = ['model','distribution'].includes(f)?si[f]:fmt(['width','height','depth'].includes(f)?si[f]*1e9:si[f],f==='mass'?5:8);
+    $('mass-amu').value=massText(massKg/AMU_KG,$('mass-amu'));
     $('thermal').checked = c.thermal; syncInline();
   }
   function syncInline() {
