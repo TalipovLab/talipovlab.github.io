@@ -243,6 +243,23 @@
       "deadline_label": "Applications due 4 July 2027"
     },
     {
+      "id": "iccb-2027",
+      "name": "International Conference on Chemical Bonding (ICCB)",
+      "place": "Kauai, Hawaii, USA",
+      "start": "2027-08-14",
+      "end": "2027-08-18",
+      "timezone": "Pacific/Honolulu",
+      "region": "North America",
+      "kind": "Conference",
+      "url": "https://iccb.netlify.app/iccb2027",
+      "verification_url": "https://iccb.netlify.app/iccb2027",
+      "registration_url": "https://iccb.netlify.app/iccbregistration",
+      "registration_requested_by": "2027-01-04",
+      "checked": "2026-12-25",
+      "summary": "Chemical bonding, aromaticity, electronic structure, and structure–property relationships, joining theory and experiment.",
+      "note": "Registration is open. Organizers request registration and payment by 4 January 2027. Arrival and on-site registration: 13 August."
+    },
+    {
       "id": "cctc5-2027",
       "name": "CCTC #5 · Chemical Concepts from Theory and Computation",
       "place": "Telluride, Colorado, USA",
